@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0b1c72">
+  <title>Envíos · Ay Compro POS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img class="brand-logo-img" src="assets/logo.png" alt="Ay Compro"></div><div><h1>Envíos</h1><p>Paqueterías y costos</p></div></div>
+    <div class="nav-title">CUENTAS</div>
+    <a class="nav-link" href="accounts.html">🏦 Cuentas bancarias</a>
+    <a class="nav-link active" href="shipping.html">📦 Envíos</a>
+    <a class="nav-link" href="pos.html#pos">🛒 Punto de venta</a>
+    <a class="nav-link" href="pos.html#orders">📋 Pedidos</a>
+    <a class="nav-link" href="pos.html">← Volver al POS</a>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="master"><input disabled placeholder="Administración de métodos de envío"></div><span id="apiStatus" class="status">Verificando API...</span></header>
+    <section class="content shipping-admin-section">
+      <div class="hero"><span class="pill">ENVÍOS</span><h2>Métodos de envío</h2><p class="muted">Crea y administra paqueterías con costo, descripción y miniatura para usarlas en Punto de venta y Pedidos.</p></div>
+      <div class="grid grid2 account-management-grid">
+        <div class="card">
+          <h3 id="shippingFormTitle">Nuevo envío</h3>
+          <form class="clean-form" id="shippingForm">
+            <input type="hidden" id="shippingId" name="id">
+            <div class="field"><label>Nombre del envío</label><input name="name" required placeholder="Ej. Estafeta terrestre"></div>
+            <div class="field"><label>Costo de envío</label><input name="default_cost" type="number" min="0" step="0.01" placeholder="Ej. 180"></div>
+            <div class="field"><label>Descripción</label><textarea name="description" rows="4" placeholder="Ej. Entrega estimada de 2 a 4 días hábiles"></textarea></div>
+            <div class="field"><label>Miniatura / foto de paquetería (opcional)</label><input id="shippingLogoFile" type="file" accept="image/*"></div>
+            <div id="selectedShippingLogoBox" class="selected-account-logo-box hidden">
+              <div class="account-mini-preview"><img id="selectedShippingLogoImg" alt="Miniatura de envío seleccionada"></div>
+              <div><b id="selectedShippingLogoTitle">Miniatura seleccionada</b><p class="muted" id="selectedShippingLogoMeta">Se adjuntará al método de envío.</p></div>
+              <button class="btn small dark" id="clearSelectedShippingLogo" type="button">Quitar</button>
+            </div>
+            <div class="form-actions-inline">
+              <button class="btn green" type="submit">Guardar envío</button>
+              <button class="btn dark" id="clearShippingForm" type="button">Limpiar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Vista previa del envío</h3>
+          <p class="muted">La miniatura se renderiza en los selectores del punto de venta y pedidos.</p>
+          <div class="shipping-preview-card" id="shippingPreviewCard">
+            <div class="shipping-preview-thumb" id="shippingPreviewThumb">📦</div>
+            <div>
+              <b id="shippingPreviewName">Nuevo envío</b>
+              <small id="shippingPreviewCarrier">Selecciona una miniatura de paquetería o sube una imagen.</small>
+              <p id="shippingPreviewDescription">Aquí verás la descripción del envío.</p>
+              <div class="shipping-preview-price" id="shippingPreviewPrice">$0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card account-logo-library-card">
+        <div class="section-head-inline">
+          <div>
+            <h3>Banco de miniaturas de envíos</h3>
+            <p class="muted">Guarda paqueterías y sus fotos para reutilizarlas en tus métodos de envío.</p>
+          </div>
+          <button class="btn" id="newShippingLogoLibraryBtn" type="button">+ Crear miniatura de envío</button>
+        </div>
+        <form id="shippingLogoLibraryForm" class="clean-form account-logo-library-form hidden">
+          <input type="hidden" id="shippingLogoLibraryId">
+          <div class="field"><label>Nombre de miniatura</label><input id="shippingLogoLibraryName" placeholder="Ej. Estafeta rojo" required></div>
+          <div class="field"><label>Paquetería</label><input id="shippingLogoLibraryCarrier" placeholder="Ej. Estafeta"></div>
+          <div class="field"><label>Imagen</label><input id="shippingLogoLibraryFile" type="file" accept="image/*"></div>
+          <div class="form-actions-inline">
+            <button class="btn green" type="submit">Guardar miniatura</button>
+            <button class="btn dark" id="cancelShippingLogoLibraryEdit" type="button">Cancelar</button>
+          </div>
+        </form>
+        <div id="shippingLogoLibraryRows" class="account-logo-library-grid"></div>
+      </div>
+      <div class="card">
+        <h3>Envíos registrados</h3>
+        <p class="muted">Puedes editar, eliminar y reutilizar sus miniaturas dentro del punto de venta y pedidos.</p>
+        <div id="shippingRows"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toastContainer" class="toastbox"></div>
+<script type="module" src="js/shipping.js"></script>
+<div class="ay-watermark">AY COMPRO.COM.MX</div>
+<script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

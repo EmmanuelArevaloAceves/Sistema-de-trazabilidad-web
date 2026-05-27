@@ -1,0 +1,9 @@
+V327 - Envia peso en 0 usa peso máximo de caja
+
+Cambios:
+- En el modal de Generar guía, Peso final kg queda por default en 0.00.
+- Al cambiar de caja, el peso se conserva/regresa a 0.00 para usar la regla automática.
+- Si el peso final se deja en 0, al cotizar/generar se manda el peso máximo configurado en la caja.
+- Si la caja no tiene peso máximo, se usa el peso vacío de la caja.
+- Si tampoco tiene peso vacío, se usa 1 kg como respaldo para evitar error de Envia.
+- Se agregó respaldo en backend para aplicar la misma regla aunque el frontend mande 0.

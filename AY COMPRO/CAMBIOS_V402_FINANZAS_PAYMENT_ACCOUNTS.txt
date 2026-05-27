@@ -1,0 +1,28 @@
+V402 - Finanzas / payment_accounts
+
+Se agregó un módulo nuevo en la plataforma online: frontend/finanzas.html con botón nuevo desde home.html.
+
+Backend nuevo:
+- /api/finance/accounts
+- /api/finance/accounts/:id
+- /api/finance/expenses
+- /api/finance/fixed-expenses
+
+Migraciones seguras:
+- Nuevas columnas en payment_accounts:
+  card_image_url, is_credit, credit_limit, current_period_start, current_period_end, payment_due_date, finance_notes.
+- Nueva tabla payment_account_expenses para gastos variables asociados a una payment_account.
+- Nueva tabla payment_account_fixed_expenses para gastos fijos mensuales asociados a una payment_account.
+
+Comportamiento:
+- Permite crear/editar payment_accounts desde Finanzas.
+- Permite subir logo/miniatura y una imagen de tarjeta para el desplegable.
+- Muestra miniatura de banco + miniatura de tarjeta junto al nombre.
+- Muestra terminación con puntitos y últimos 4 dígitos.
+- Calcula gasto variable dentro del periodo configurado.
+- Suma gastos fijos activos al gasto final mensual.
+- Si is_credit está activo, calcula crédito disponible = credit_limit - total proyectado.
+- Guarda gastos con nombre, descripción, monto y facturado sí/no.
+- Guarda gastos fijos con nombre, descripción, monto, facturado sí/no, día del mes y activo/inactivo.
+
+No se reemplazó el módulo viejo de accounts.html; sigue funcionando.

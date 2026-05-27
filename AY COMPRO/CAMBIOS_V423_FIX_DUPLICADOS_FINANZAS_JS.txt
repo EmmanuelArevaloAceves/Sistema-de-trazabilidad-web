@@ -1,0 +1,11 @@
+V423 Fix duplicados finanzas.js
+
+Correcciones:
+- Se corrigió el error:
+  Uncaught SyntaxError: Unexpected identifier 'renderStats'
+- La causa era una duplicación accidental:
+  function renderStatsfunction renderStats()
+- También se corrigió otra duplicación detectada:
+  async function removeItemasync function removeItem()
+- Se validó sintaxis completa con node --check.
+- Se conserva la edición de gastos, gastos fijos y pagos agregada en V421.

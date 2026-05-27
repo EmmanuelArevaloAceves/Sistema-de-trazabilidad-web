@@ -1,0 +1,13 @@
+V326 - Envia: colonia correcta usando dirección del cliente
+
+Corrección realizada:
+- El autocompletado por CP ya no fuerza la primera colonia que devuelve Envia/Geocodes cuando el cliente ya trae una colonia real dentro de address_line.
+- Calle y número se sigue tomando exclusivamente de customer_street / street.
+- Colonia se toma como sugerencia desde address_line, por ejemplo:
+  CURICAVERI 61 - FELIX IRETA, MORELIA - CP 58070 -> FELIX IRETA
+- Ciudad y estado se siguen autocompletando por CP.
+- Si no existe colonia sugerida en address_line, entonces se usa la colonia devuelta por Envia/Geocodes.
+- Se evita usar address_line para llenar ciudad o estado, solo como pista de colonia.
+
+Archivos modificados:
+- frontend/js/app.js

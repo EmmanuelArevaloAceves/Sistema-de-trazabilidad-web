@@ -1,0 +1,13 @@
+V317 - Auditoría PDF en A4 sin cortes
+
+Cambios realizados:
+1. Se reescribió la descarga de Auditoría PDF para usar hojas A4 en formato horizontal.
+2. El contenido se pagina automáticamente antes de imprimir/guardar PDF.
+3. Las estadísticas se plasman igual que en la página, conservando tarjetas, gráficas, KPIs, barras y textos.
+4. Si una tarjeta o gráfica no cabe en la hoja actual, se mueve completa a la siguiente hoja.
+5. Se agregó contextualización debajo de cada bloque de auditoría.
+6. Se corrigió el tamaño de las gráficas en PDF para que no se corten ni se deformen.
+7. Se ocultan controles interactivos durante la impresión para que el PDF salga limpio.
+
+Archivo modificado:
+- frontend/js/home-general-stats.js

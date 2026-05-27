@@ -1,0 +1,5 @@
+V340
+- El scanner móvil ahora bloquea la lectura inmediatamente al detectar un código para evitar dobles escaneos.
+- Pausa la cámara en el instante de la lectura y muestra el overlay de producto.
+- Agrega cooldown de mismo código para evitar relectura si el QR sigue enfrente de la cámara.
+- Si la lectura no es de inventario, reanuda la cámara automáticamente después de una pausa corta.

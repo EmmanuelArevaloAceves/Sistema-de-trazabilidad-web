@@ -1,0 +1,8 @@
+CAMBIOS_TOKEN_PEDIDOS
+
+- Corregido el botón Guardar cambios en Pedidos.
+- Antes usaba fetch directo sin Authorization Bearer, por eso el backend respondía "Token requerido".
+- Ahora usa apiPatch('/orders/:id/status', FormData, true), que automáticamente agrega el token guardado en localStorage.
+- También se corrigió eliminación de marcas para usar apiDelete con token.
+
+Después de subir a Railway: redeploy y hacer hard refresh en navegador (Ctrl + F5).

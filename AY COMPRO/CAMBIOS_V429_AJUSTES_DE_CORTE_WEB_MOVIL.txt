@@ -1,0 +1,33 @@
+V429 Ajustes de corte Web + Móvil
+
+Nuevo:
+- Tabla payment_account_cycle_adjustments.
+- Endpoints backend para crear, editar y borrar ajustes de corte.
+- Cálculo de tarjeta de crédito ahora puede sumar ajustes al saldo al corte / pago para no generar intereses sin alterar el saldo actual.
+- Web:
+  - Nueva pestaña “Ajustes de corte”.
+  - Botón “+ Ajuste corte” en el desplegable de cada tarjeta.
+  - Modal para crear/editar ajuste.
+- Móvil:
+  - Botón “⚖️ Ajuste” en tarjetas de crédito.
+  - Modal para crear ajuste.
+  - Panel de ajustes dentro de detalles.
+
+Uso recomendado para AMEX:
+- Si el saldo actual ya cuadra, pero el saldo a pagar no:
+  - affects_statement_balance = 1
+  - affects_current_balance = 0
+- Así sube/baja el pago para no generar intereses sin mover la deuda total.
+
+Archivos modificados:
+- backend/src/services/setupService.js
+- backend/src/services/financeService.js
+- backend/src/controllers/financeController.js
+- backend/src/routes/financeRoutes.js
+- frontend/finanzas.html
+- frontend/js/finanzas.js
+- frontend/js/phone-finanzas.js
+
+Validación:
+- node --check ejecutado en todos los JS.
+- Resultado: 0 errores de sintaxis.

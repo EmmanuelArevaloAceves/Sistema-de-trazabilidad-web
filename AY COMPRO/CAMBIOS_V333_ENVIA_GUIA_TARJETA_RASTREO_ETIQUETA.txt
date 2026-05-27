@@ -1,0 +1,29 @@
+V333 - Envia.com: guía generada, etiqueta y rastreo integrados al pedido
+
+Cambios:
+1. Al generar guía, el backend guarda la respuesta completa de Envia y extrae:
+   - shipmentId
+   - trackingNumber
+   - folio
+   - carrier
+   - service
+   - label PDF
+   - trackUrl
+   - totalPrice
+   - currentBalance
+   - currency
+   - weight
+2. El pedido se marca automáticamente como EN_CAMINO cuando la guía se genera correctamente.
+3. Se guardan los datos en columnas del pedido y también en la tabla envia_shipments.
+4. La tarjeta Envia.com del pedido muestra tracking, paquetería, servicio, costo, etiqueta y rastreo.
+5. El botón Etiqueta / guía usa el PDF real de Envia si ya existe.
+6. El botón Etiqueta / guía se pinta en azul cuando ya hay guía generada y muestra el tag Paquetería generada.
+7. Se agrega botón Rastreo con el link real de Envia.
+8. El modal deja de mostrar JSON crudo al generar y ahora muestra una tarjeta de confirmación.
+
+Archivos principales:
+- frontend/js/app.js
+- frontend/css/styles.css
+- backend/src/services/enviaService.js
+- backend/src/services/setupService.js
+- docs/migracion_v333_envia_guias_detalladas.sql

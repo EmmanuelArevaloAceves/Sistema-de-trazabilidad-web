@@ -1,0 +1,12 @@
+V305 - Fix estado pagado con total final en $0.00
+
+Cambios realizados:
+1. Se corrigió la lógica de Pagado / No pagado en POS escritorio.
+2. Se corrigió la lógica de Pagado / No pagado en POS móvil.
+3. Si el total final del pedido queda en $0.00 por descuento, sucursal o ajuste, entonces $0.00 pagado cuenta como PAGADO.
+4. El cálculo ahora toma el total final después del descuento, no el total anterior del pedido.
+5. Al editar descuento y total pagado en el pedido abierto, los tags de saldo y pago se actualizan en vivo correctamente.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/js/phone-pos.js

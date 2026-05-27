@@ -1,0 +1,7 @@
+V244
+- Se agregó umbral inteligente al loader global.
+- Si la petición termina muy rápido, el loader ya no aparece.
+- Si la petición tarda un poco más de lo normal, el loader se despliega automáticamente.
+- Umbral aplicado: ~420 ms.
+- Visible mínimo: ~220 ms para evitar parpadeos bruscos.
+- Esto hace que cargas pequeñas se sientan instantáneas y sólo se muestre el emergente cuando realmente aporta contexto visual al usuario.

@@ -1,0 +1,8 @@
+V377 - Push real en segundo plano
+
+- Corrige confusión entre notificación local y push real.
+- Si VAPID no está configurado, el botón avisa que solo funcionará con la app abierta.
+- Si VAPID sí está listo, registra/repara la suscripción PushManager.
+- Agrega prueba real POST /api/pwa-notifications/test.
+- Agrega diagnóstico extendido con suscripciones recientes.
+- Service worker actualizado a v377.

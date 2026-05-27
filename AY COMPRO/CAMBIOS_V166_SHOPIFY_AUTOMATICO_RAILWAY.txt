@@ -1,0 +1,21 @@
+V166 - Sincronización automática Shopify verificada y reforzada
+
+Cambios realizados:
+1. Se reforzó el programador automático de Shopify para que corra desde el backend en Railway.
+2. Ya no depende de tener la pantalla del POS abierta.
+3. Se agregó zona horaria configurable por Railway:
+   SHOPIFY_SCHEDULER_TZ=America/Mexico_City
+   También respeta TZ si ya existe.
+4. El programador revisa cada minuto las programaciones activas.
+5. Evita iniciar otra sincronización automática si ya hay una manual/automática corriendo.
+6. Si encuentra jobs viejos pegados más de 6 horas, los marca como ERROR para no bloquear futuras sincronizaciones.
+7. Agregué endpoint interno:
+   GET /api/shopify/scheduler-status
+8. La pantalla de Shopify ahora muestra:
+   - Programador automático activo/inactivo.
+   - Zona horaria usada.
+   - Hora actual del backend para Shopify.
+9. La nota bajo la hora de programación explica que la hora depende de SHOPIFY_SCHEDULER_TZ/TZ de Railway.
+
+Variable recomendada en Railway:
+SHOPIFY_SCHEDULER_TZ=America/Mexico_City

@@ -1,0 +1,40 @@
+V378 - Detector de productos semejantes por imagen
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/css/styles.css
+
+Qué se agregó:
+1. Botón nuevo dentro de Productos > Buscador de productos:
+   - 📷 Detectar semejantes por imagen
+
+2. Panel de búsqueda visual:
+   - Tomar foto / subir imagen desde celular.
+   - Vista previa de la imagen de referencia.
+   - Resultados en tarjetas con porcentaje aproximado de similitud.
+   - Clic en resultado abre la ficha del producto.
+
+3. Funcionamiento técnico:
+   - Consulta productos desde /api/products?limit=10000&page=1.
+   - Usa las miniaturas guardadas en la BD/bucket mediante thumbnail.
+   - Compara visualmente en el navegador usando canvas:
+     * color promedio
+     * histograma de color
+     * cuadrícula 3x3 de color
+     * hash perceptual simple
+   - No requiere nuevas variables de Railway.
+   - No requiere instalar paquetes nuevos.
+   - No usa todavía una API externa tipo Google Lens; es una primera versión local/híbrida para prueba.
+
+Notas importantes:
+- Funciona mejor si las fotos de productos tienen fondo similar y buena iluminación.
+- Si una imagen del bucket no permite leerse o falla, se omite y sigue con las demás.
+- Para una versión más exacta se recomienda después agregar embeddings visuales con una base vectorial.
+
+V381 FIX DEPLOY:
+- Se restauró el ZIP desde la versión original subida por el usuario.
+- Solo se conservaron los cambios visuales del buscador por imagen en pos.html, app.js y styles.css.
+- Se eliminó el package-lock raíz para que Railway no ejecute npm ci en la raíz.
+- Se eliminó el script install anidado que intentaba entrar a una ruta incorrecta.
+- Se agregó railway-start.js para detectar el backend real y arrancarlo sin tocar la lógica existente.

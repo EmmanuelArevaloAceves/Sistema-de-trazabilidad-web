@@ -1,0 +1,32 @@
+V405 - Categoría / Auto
+
+Cambios:
+1. El apartado antes llamado Categoría / Tallas ahora aparece como Categoría / Auto.
+2. Se conserva la automatización de tallas por jerarquía completa.
+3. Se agregan automatizaciones por rama para:
+   - Identificador de descripción/regla
+   - Precio base automático
+   - Precio de descuento automático
+   - Precio mayorista automático
+   - Descripción automática completa
+4. Se crea automáticamente la tabla category_auto_rules al cargar catálogos.
+5. La regla más específica gana: subsubsubsubcategoría > subsubsubcategoría > subsubcategoría > subcategoría > categoría.
+6. En Agregar Producto, al seleccionar la rama de categoría, se rellenan automáticamente descripción, precio base, precio de descuento y precio mayorista si existe una automatización para esa rama.
+7. En la visualización de reglas actuales se agregó botón Ver para abrir un modal con la descripción completa.
+
+Archivos tocados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/js/add-product.js
+- frontend/css/styles.css
+- backend/src/services/catalogService.js
+- backend/src/controllers/catalogController.js
+- backend/src/routes/catalogRoutes.js
+
+No se tocaron:
+- Railway/package
+- login
+- POS/carrito/pedidos
+- Shopify
+- sincronizaciones
+- buscador visual

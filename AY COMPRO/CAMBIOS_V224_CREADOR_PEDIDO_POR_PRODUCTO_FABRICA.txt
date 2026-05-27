@@ -1,0 +1,20 @@
+V224 - Producto POS a fábrica: creador de pedido por producto
+
+Cambios realizados:
+- En el apartado Fábrica > Producto POS se eliminó el creador global inferior.
+- Cada producto ahora tiene su propio desplegable con:
+  - información del producto,
+  - variaciones,
+  - editor completo,
+  - creador de pedido de fábrica,
+  - apartados de producción,
+  - archivos por apartado.
+- Cada producto tiene botón Crear pedido / Guardado / Enviado.
+- Al guardar la captura del pedido, el botón cambia a Guardado en verde.
+- Cada producto tiene botón Enviar para mandarlo directo a PROCESO/Procesando.
+- El envío conserva la lógica de fábrica: asigna producto POS, gorra general, cantidad, apartados y descuento/movimiento de inventario de fábrica.
+
+Archivos modificados:
+- frontend/factory-product-picker.html
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

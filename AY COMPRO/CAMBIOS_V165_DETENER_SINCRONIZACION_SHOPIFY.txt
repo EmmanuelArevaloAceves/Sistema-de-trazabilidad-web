@@ -1,0 +1,10 @@
+V165 - Botón para detener sincronización Shopify
+
+Cambios:
+1. Se agregó endpoint POST /api/shopify/sync/cancel/:id para solicitar la cancelación del job activo.
+2. El backend conserva una bandera de cancelación y detiene la sincronización al terminar el producto actual.
+3. Si el proceso ya no está activo, marca el run como CANCELADO para evitar estados pegados.
+4. La pantalla de Shopify ahora tiene botón "Detener sincronización".
+5. El botón se activa cuando existe un job en proceso y se desactiva al completar, cancelar o fallar.
+6. El progreso muestra estado CANCELANDO/CANCELADO y la razón de cancelación.
+7. Si recargas la página, el POS retoma el polling del job activo guardado en localStorage.

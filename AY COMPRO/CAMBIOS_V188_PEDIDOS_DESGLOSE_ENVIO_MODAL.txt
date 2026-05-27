@@ -1,0 +1,16 @@
+V188 - Pedidos: desglose por subcategoría, envío editable y mejora visual de modales
+
+Incluye:
+1) En pedidos, se agregó un desglose de piezas por subcategoría dentro del detalle de cada pedido.
+2) Ahora se puede cambiar el envío de un pedido desde el selector "Envío" y al guardar:
+   - se actualiza shipping_method_id
+   - se recalcula el costo con el default_cost del método elegido
+   - se actualiza el total del pedido
+   - si se deja vacío, el pedido queda sin envío y con costo 0.
+3) Se mejoró la apariencia visual de los modales:
+   - fondo con blur
+   - tarjetas con mejor sombra y borde
+   - header sticky más limpio
+   - mejor imagen general del modal de agregar productos al pedido.
+4) Se añadió el dato subcategory_name a los items del pedido para poder renderizar el desglose.
+5) Se conserva el flujo actual de agregar productos a pedido, scanner/cámara, llave maestra y documentos.

@@ -1,0 +1,13 @@
+V273 - Corrección POS modal / carrito temporal
+
+Cambios realizados:
+1. El modal de selección de producto del POS ahora queda por encima del modal de agregar productos al pedido/carrito temporal.
+2. Al agregar una selección desde el POS normal, ya no se cierra el producto.
+3. Al agregar una selección desde el carrito temporal de pedido, ya no se cierra el producto.
+4. Se conserva la cantidad y el precio especial escritos dentro del desplegable/modal por producto y variación.
+5. Al cambiar entre tallas/variaciones, se guardan los valores escritos y se restauran al regresar a esa misma variación.
+6. Se conserva el valor al usar precio mayorista, cantidad +/-, escritura manual y agregar al carrito.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/css/styles.css

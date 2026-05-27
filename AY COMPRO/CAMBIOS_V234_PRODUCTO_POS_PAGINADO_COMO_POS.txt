@@ -1,0 +1,16 @@
+V234 - Producto POS en Fábrica con paginación como POS de ventas
+
+Cambios:
+- El buscador Producto POS de Fábrica ahora usa la misma lógica base del POS de ventas:
+  limit=500, page actual y filtros por querystring.
+- Ya no intenta cargar todos los productos juntos ni se limita a 200.
+- Agregué paginación:
+  Anterior / números de página / Siguiente.
+- El contador muestra:
+  total de productos encontrados + página actual + total de páginas.
+- Cualquier cambio de filtros o búsqueda vuelve a página 1.
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

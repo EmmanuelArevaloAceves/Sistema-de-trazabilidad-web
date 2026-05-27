@@ -1,0 +1,20 @@
+V225 - Producto POS a fábrica: creador en pantalla superpuesta, DST y pasos de hilo visuales
+
+Cambios realizados:
+- El creador de pedido por producto ya no se abre como desplegable largo hacia abajo.
+- Ahora se abre como pantalla/modal superpuesta, similar al selector de ramas.
+- Cada producto mantiene su botón Crear pedido / Guardado / Enviado.
+- Al subir un DST desde el creador de pedido POS:
+  - Se extrae el nombre del archivo y se coloca en Nombre de diseño.
+  - Se extraen medidas X/Y.
+  - Se calcula área.
+  - Se extraen puntadas totales.
+  - Se generan pasos de color según cambios/bloques del DST.
+  - Se llenan puntadas por paso.
+- El selector de hilo/color de cada paso ahora muestra el color visual, nombre, SKU, RGB y cantidad, en estilo moderno como el formulario de subir pedido.
+- Se conservan los archivos DST/DGT/foto en el borrador del producto para enviarlos al pedido de fábrica.
+- El botón Enviar sigue mandando el pedido a procesando con la lógica de fábrica.
+
+Archivos tocados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

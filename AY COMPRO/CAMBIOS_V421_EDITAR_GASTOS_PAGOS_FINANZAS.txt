@@ -1,0 +1,27 @@
+V421 Editar gastos y pagos en Finanzas
+
+Cambios:
+- En la tabla de Gastos variables y fijos se agregó botón Editar por cada registro.
+- En la tabla de Pagos se agregó botón Editar por cada registro.
+- Al editar un gasto se abre el mismo modal de creación, pero cargado con la información existente:
+  - nombre
+  - descripción
+  - monto
+  - fecha/hora
+  - facturado sí/no
+  - día del mes si es gasto fijo
+  - activo si es gasto fijo
+- Al editar un pago se abre el mismo modal de creación, pero cargado con:
+  - nombre
+  - monto
+  - fecha/hora
+  - método/origen
+  - tipo de pago
+  - descripción
+- Al guardar desde modo edición se usa PATCH:
+  - /api/finance/expenses/:id
+  - /api/finance/fixed-expenses/:id
+  - /api/finance/payments/:id
+- Al guardar desde modo nuevo se conserva POST como antes.
+- Después de editar se recarga la información financiera y se mantiene abierta la cuenta correspondiente.
+- Las transferencias internas no se editan directamente porque el backend mantiene ambas cuentas cuadradas; si se requiere corregir una transferencia, se debe borrar y crear de nuevo.

@@ -1,0 +1,16 @@
+V222 - Producto POS como apartado independiente de fábrica
+
+Cambios:
+- Se creó el nuevo apartado factory-product-picker.html en el menú de Fábrica: "🔎 Producto POS".
+- El buscador de productos POS ya no aparece dentro de Nuevo pedido; Nuevo pedido queda para pedidos manuales.
+- El nuevo apartado Producto POS conserva el flujo completo:
+  1. Buscar producto con filtros estilo POS.
+  2. Abrir desplegable del producto con toda su información.
+  3. Ver variaciones, SKU, color, talla, stock y precio.
+  4. Abrir el editor completo del producto.
+  5. Usar el producto para crear el pedido de fábrica.
+  6. Enviar el pedido a fábrica usando la lógica existente, dejándolo en proceso.
+- Se mejoró la estética del buscador para que se vea más moderno y parecido al POS.
+- Se agregó búsqueda rápida con debounce y caché temporal para evitar recargar lo mismo varias veces.
+- No se agregó lógica de Shopify, QR ni borrador en este apartado.
+- No se modificó base de datos.

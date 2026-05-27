@@ -1,0 +1,7 @@
+V320 - Fix Envia.com modal guía
+
+Cambios:
+- El modal de Generar guía elimina cualquier modal anterior antes de abrir.
+- Se fuerza a abrir como overlay fixed encima de toda la aplicación.
+- Se corrige z-index, scroll interno y cierre al tocar fuera.
+- Se evita que el modal quede al final del contenido/scroll.

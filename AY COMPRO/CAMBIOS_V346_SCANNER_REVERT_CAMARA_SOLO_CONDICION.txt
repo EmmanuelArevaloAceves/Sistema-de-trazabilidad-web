@@ -1,0 +1,8 @@
+V346 - Scanner móvil: cámara revertida y solo corrección de condición
+
+- Se dejó la configuración de cámara como estaba antes de los cambios que provocaban Permission denied.
+- Se conserva solo la corrección de condición:
+  * Si está activo “Agregar cantidad post escaneo”, no se ejecuta el +1 automático.
+  * El input se rellena silenciosamente para que no dispare el autosubmit antes de capturar cantidad.
+  * La subida de inventario solo ocurre después de capturar la cantidad del modal.
+- No se modificó la lógica de permisos ni selección de cámara.

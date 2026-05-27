@@ -1,0 +1,36 @@
+V322 - POS Cajas + modal de creación/edición + Envia desde SQL
+
+Cambios realizados:
+1. Se agregó en el sidebar de POS el apartado "Cajas" dentro de POS / pedidos.
+2. Al entrar a Cajas se muestra un listado de cajas registradas en SQL.
+3. Se agregó botón "+ Nueva caja" que abre un modal centrado para crear cajas.
+4. El modal permite capturar:
+   - nombre
+   - descripción
+   - largo cm
+   - ancho cm
+   - alto cm
+   - peso vacío kg
+   - peso máximo kg
+   - tipo de paquete
+   - activa
+   - predeterminada
+5. Se puede editar y eliminar cajas desde el listado.
+6. El modal de Generar guía ahora carga las cajas desde SQL y ya no desde valores fijos/localStorage.
+7. El modal de Generar guía incluye campos editables para datos del destinatario; si el cliente viene incompleto, se dejan en blanco para capturarlos.
+8. Se añadió liga "Crear o editar cajas" dentro del modal de guía para saltar directo al apartado Cajas.
+9. Backend: nuevas rutas:
+   - GET /api/envia/boxes
+   - POST /api/envia/boxes
+   - PATCH /api/envia/boxes/:id
+   - DELETE /api/envia/boxes/:id
+10. Backend: se crea automáticamente la tabla shipping_boxes si no existe.
+11. Backend: la cotización/generación acepta datos de destinatario capturados manualmente desde el modal.
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/css/styles.css
+- backend/src/services/enviaService.js
+- backend/src/controllers/enviaController.js
+- backend/src/routes/enviaRoutes.js

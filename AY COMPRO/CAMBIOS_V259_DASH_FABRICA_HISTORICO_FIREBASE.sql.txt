@@ -1,0 +1,30 @@
+V259 - Dashboard fábrica lee histórico Firebase
+
+Cambios:
+- Dashboard de fábrica ahora intenta leer la tabla firebase_orders_history si existe.
+- Si la tabla no existe, el dashboard no se cae; simplemente muestra datos del sistema actual.
+- Se combina la producción semanal de:
+  - factory_orders (sistema actual)
+  - firebase_orders_history (histórico importado desde Firebase)
+- Se agregó una gráfica nueva: Producción histórica por semana.
+- La gráfica tiene filtros:
+  - Última semana
+  - Último mes
+  - Último año
+  - Todo
+- En cada punto se muestra el total de piezas por semana.
+- Al hacer clic en un punto se abre el desglose con pedidos actuales + pedidos Firebase.
+- La gráfica muestra totales separados internamente:
+  - piezas históricas Firebase
+  - piezas sistema actual
+- No modifica inventario ni pedidos operativos.
+
+Importante:
+- Para que aparezca la información histórica debes ejecutar primero el SQL de importación:
+  aycompro_firebase_orders_history_import.sql
+
+Archivos modificados:
+- backend/src/services/factoryService.js
+- frontend/factory-dashboard.html
+- frontend/js/factory-dashboard.js
+- frontend/css/styles.css

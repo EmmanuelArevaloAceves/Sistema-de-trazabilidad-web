@@ -1,0 +1,21 @@
+V218 - Checks en acciones masivas + WhatsApp con archivos
+
+1. Acciones masivas
+- Los checkboxes de la vista previa ahora también gobiernan los botones superiores:
+  * Aumentar stock
+  * Cambiar precio
+  * Borrar inventario filtrado
+  * Exportar fotos
+- Si hay productos seleccionados, la acción se aplica solo a esos productos seleccionados.
+- Si no hay productos seleccionados, la acción se aplica a todo el filtro actual.
+- Se agregó texto aclaratorio en el contador de selección.
+- Las confirmaciones/toasts ahora indican si se está trabajando sobre seleccionados o sobre todo el filtro.
+
+2. WhatsApp en pedidos
+- Se volvió a preparar la factura PDF y la imagen de cuenta bancaria antes de enviar.
+- El botón intenta primero compartir con archivos adjuntos mediante Web Share API, como la versión anterior.
+- Si el navegador no permite compartir archivos, abre WhatsApp Web con el texto y deja botones para abrir la factura y la cuenta para adjuntarlas manualmente.
+- Se conserva el texto corto del pedido y se copia al portapapeles como respaldo.
+
+3. Validación
+- Se validó sintaxis de frontend y backend con node --check.

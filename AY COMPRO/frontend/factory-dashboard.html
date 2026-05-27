@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370"><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0b1c72"/><title>Ay Compro | Fábrica</title><link href="css/styles.css" rel="stylesheet"/><script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app factory-page">
+<aside class="sidebar">
+  <div class="brand"><div class="logo"><img alt="Ay Compro" class="brand-logo-img" src="assets/logo.png"/></div><div><h1>Ay Compro</h1><p>Fábrica MySQL</p></div></div>
+  <div class="nav-title">FÁBRICA</div>
+  <a class="nav-btn page-link" href="home.html"><span class="nav-emoji">🏠</span><span class="nav-text">Home</span></a>
+  <a class="nav-btn active page-link" href="factory-dashboard.html"><span class="nav-emoji">📊</span><span class="nav-text">Dash fábrica</span></a>
+  <a class="nav-btn page-link" href="factory-new-order.html"><span class="nav-emoji">➕</span><span class="nav-text">Nuevo pedido</span></a>
+  <a class="nav-btn page-link" href="factory-orders.html"><span class="nav-emoji">📄</span><span class="nav-text">Pedidos en proceso</span></a>
+  <a class="nav-btn page-link" href="factory-finished.html"><span class="nav-emoji">✅</span><span class="nav-text">Pedidos terminados</span></a>
+  <a class="nav-btn page-link" href="factory-inventory.html"><span class="nav-emoji">📦</span><span class="nav-text">Inventario</span></a>
+  <a class="nav-btn page-link" href="factory-catalogs.html"><span class="nav-emoji">🎨</span><span class="nav-text">Catálogos</span></a>
+  <a class="nav-btn page-link" href="pos.html#dashboard"><span class="nav-emoji">🛒</span><span class="nav-text">POS</span></a>
+</aside>
+<main class="main">
+<header class="topbar"><button id="sidebarToggle" class="sidebar-toggle" type="button" title="Menú">☰</button><div class="master"><input id="factorySearch" placeholder="Buscar pedido, operador, producto o material"/></div><a class="topbtn home-general" href="home.html">Home general</a><div class="session-chip"><img data-session-photo src="assets/logo.png" alt="Usuario"><span data-session-name>Emmanuel Arevalo</span></div></header>
+<section class="content">
+  <div class="hero factory-hero-pro"><span class="pill">DASH DE FÁBRICA</span><h2>Producción, materiales e inventario</h2><p class="muted">Vista mejorada con resumen ejecutivo, indicadores semanales y accesos rápidos para operar fábrica más rápido.</p></div>
+  <div id="factoryOverviewStrip" class="factory-overview-strip"></div>
+
+  <section class="card factory-status-card"><div class="chart-card-head"><div><h3>Filtro de pedidos por estado</h3><p class="muted">Consulta rápidamente cuántos pedidos hay en cada estado y abre su resumen.</p></div><select id="factoryStatusFilter"><option value="">Todos los estados</option><option value="CREADO">Creado</option><option value="PROCESANDO">Procesando</option><option value="TERMINADO">Terminado</option><option value="CANCELADO">Cancelado</option></select></div><div id="factoryStatusResults" class="factory-list"></div></section>
+  <div id="factoryKpis" class="factory-kpis"></div>
+  <div class="factory-section-intro compact"><div><span class="pill subtle">ACCESOS RÁPIDOS</span><h3>Herramientas principales</h3><p class="muted">Accede directo a los apartados más usados de fábrica.</p></div></div>
+  <div class="factory-quick-links">
+    <a href="factory-new-order.html">➕ Crear pedido</a><a href="factory-orders.html">📄 En proceso</a><a href="factory-finished.html">✅ Terminados</a><a href="factory-inventory.html">📦 Inventario</a><a href="factory-catalogs.html">🎨 Catálogos</a>
+  </div>
+  <div class="factory-section-intro compact"><div><span class="pill subtle">ANÁLISIS</span><h3>Indicadores y listas operativas</h3><p class="muted">Controla alertas, materiales, producción y desempeño desde un solo lugar.</p></div></div>
+  <div class="factory-grid factory-grid-pro">
+    <div class="card factory-wide"><div id="shortageAlerts" class="factory-list"></div></div>
+    <div class="card"><div id="topDesigns" class="factory-list"></div></div>
+    <div class="card"><div id="topEvas" class="factory-list"></div></div>
+    <div class="card"><div id="topThreads" class="factory-list"></div></div>
+    <div class="card"><div id="wasteList" class="factory-list"></div></div>
+    <div class="card factory-wide"><div id="combinedProduction" class="factory-list"></div></div>
+    <div class="card"><div id="weeklyProduction" class="factory-list"></div></div>
+    <div class="card"><div id="operatorList" class="factory-list"></div></div>
+    <div class="card"><div class="chart-card-head"><h3>Pedidos recientes</h3><button id="seedFactoryDemo" class="btn" type="button">Crear demo</button></div><div id="factoryOrders" class="factory-list"></div></div>
+    <div class="card"><div id="materialList" class="factory-list"></div></div>
+    <div class="card factory-wide"><div id="topFactoryProducts" class="factory-list"></div></div>
+  </div>
+</section></main></div>
+<div id="chartDrilldown" class="chart-drilldown">
+  <div class="chart-drilldown-panel">
+    <div class="chart-drilldown-head">
+      <div>
+        <h3 id="chartDrilldownTitle">Desglose</h3>
+        <p id="chartDrilldownSubtitle" class="muted"></p>
+      </div>
+      <button id="chartDrilldownClose" class="btn ghost" type="button">Cerrar</button>
+    </div>
+    <div id="chartDrilldownBody"></div>
+  </div>
+</div>
+<div id="toastContainer"></div><script type="module" src="js/factory-sidebar.js"></script><script>
+(function(){
+  function user(){try{return JSON.parse(localStorage.getItem('AY_SESSION_USER')||'null') || JSON.parse(localStorage.getItem('AY_HOME_SESSIONS')||'[]')[0] || {name:'Emmanuel Arevalo',photo_url:'assets/logo.png'}}catch{return {name:'Emmanuel Arevalo',photo_url:'assets/logo.png'}}}
+  const u=user(); document.querySelectorAll('[data-session-name]').forEach(x=>x.textContent=u.name||'Usuario'); document.querySelectorAll('[data-session-photo]').forEach(x=>{x.src=u.photo_url||u.photo||'assets/logo.png'; x.onerror=()=>{x.src='assets/logo.png'}});
+})();
+</script><script type="module" src="js/factory-dashboard.js"></script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body></html>

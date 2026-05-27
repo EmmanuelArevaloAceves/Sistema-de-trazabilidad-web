@@ -1,0 +1,15 @@
+V297 - Tags en predesplegable del visualizador móvil de pedidos
+
+Corrección real solicitada:
+1. Los tags ahora aparecen en la tarjeta cerrada/predesplegable del pedido móvil.
+2. En el predesplegable se muestran como cuadritos del lado derecho:
+   - Estado del pedido
+   - Deuda / saldo pendiente
+   - Estado de pago
+3. Se mantienen también dentro del desplegable abierto.
+4. Se mejoró el diseño de los selectores internos de estado y pago.
+5. Se agregó responsividad para que en teléfono los tags bajen ordenados si no caben.
+
+Archivos modificados:
+- frontend/js/phone-pos.js
+- frontend/css/styles.css

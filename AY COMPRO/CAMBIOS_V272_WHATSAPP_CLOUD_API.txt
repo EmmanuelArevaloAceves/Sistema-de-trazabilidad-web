@@ -1,0 +1,23 @@
+V272 - WhatsApp Cloud API automático
+
+Cambios:
+- Se agregó backend para WhatsApp Cloud API:
+  backend/src/services/whatsappService.js
+  backend/src/controllers/whatsappController.js
+  backend/src/routes/whatsappRoutes.js
+- Se registró ruta:
+  POST /api/whatsapp/send-order/:orderId
+- En el modal de WhatsApp ahora hay dos botones:
+  WhatsApp Web: mantiene el comportamiento manual anterior.
+  Enviar automático: manda texto + adjuntos activos por WhatsApp Cloud API.
+- Los adjuntos se respetan:
+  Si quitas factura con X, no se manda factura.
+  Si quitas cuenta con X, no se manda cuenta.
+- El frontend sube factura/cuenta a /api/assets/upload antes de enviarlos por API.
+
+Requiere variables de Railway:
+- WHATSAPP_ENABLED=true
+- WHATSAPP_API_VERSION=v22.0
+- WHATSAPP_ACCESS_TOKEN
+- WHATSAPP_PHONE_NUMBER_ID
+- PUBLIC_BASE_URL

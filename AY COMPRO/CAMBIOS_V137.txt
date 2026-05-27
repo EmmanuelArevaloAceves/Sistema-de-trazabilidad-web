@@ -1,0 +1,8 @@
+V137 - Corrección npm audit
+
+- Se eliminó la dependencia vulnerable xlsx.
+- Se reemplazó la importación Excel por exceljs.
+- Se mantiene importación masiva desde .xlsx y .csv.
+- Se conserva lectura de imágenes incrustadas en .xlsx cuando vienen en columnas imagen_1 / imagen_2.
+- Se actualizó multer a 2.x para quitar advertencia de versión 1.x.
+- El importador ya no acepta .xls antiguo; guardar como .xlsx o .csv.

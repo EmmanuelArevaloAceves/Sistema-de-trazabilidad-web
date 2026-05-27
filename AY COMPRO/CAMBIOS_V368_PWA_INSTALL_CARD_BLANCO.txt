@@ -1,0 +1,10 @@
+V368 - Corrección tarjeta instalar PWA móvil
+
+- La tarjeta/burbuja de "Instalar app" ahora renderiza en blanco aunque el sistema esté en dark mode.
+- Se subió la tarjeta por encima del low bar para que no quede tapada ni debajo de la navegación inferior.
+- En modo standalone/app instalada se oculta la tarjeta de instalación.
+- Se actualizó el service worker/cache a V368 para forzar que el teléfono tome los nuevos estilos.
+
+Archivos modificados:
+- frontend/css/styles.css
+- frontend/service-worker.js

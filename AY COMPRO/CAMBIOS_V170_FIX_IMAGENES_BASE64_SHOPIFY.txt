@@ -1,0 +1,8 @@
+V170 - Fix definitivo de imágenes Shopify
+
+- Shopify estaba rechazando URLs con espacios/caracteres especiales como "HOUSTON ASTROS V2 2.png".
+- Ahora el backend descarga cada imagen desde Railway/S3 y se la manda a Shopify como attachment base64.
+- Se codifican correctamente las URLs internas antes de leerlas.
+- Las imágenes válidas se agregan también a productos ya existentes que antes quedaron sin foto.
+- Si una imagen está corrupta, vacía, responde placeholder SVG o no responde como image/*, se omite sin tumbar el producto.
+- El historial mantiene producto, color/variante, ruta de imagen y detalle del error.

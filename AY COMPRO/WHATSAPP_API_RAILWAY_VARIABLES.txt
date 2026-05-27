@@ -1,0 +1,13 @@
+Variables necesarias en Railway para WhatsApp Cloud API:
+
+WHATSAPP_ENABLED=true
+WHATSAPP_API_VERSION=v22.0
+WHATSAPP_ACCESS_TOKEN=PEGAR_TOKEN_PERMANENTE_DE_META
+WHATSAPP_PHONE_NUMBER_ID=PEGAR_PHONE_NUMBER_ID
+WHATSAPP_BUSINESS_ACCOUNT_ID=PEGAR_WABA_ID_OPCIONAL
+PUBLIC_BASE_URL=https://TU_DOMINIO_PUBLICO
+
+Notas:
+- PUBLIC_BASE_URL debe ser el dominio público desde donde WhatsApp puede descargar PDFs/imágenes.
+- Ejemplo: https://aycompro-pos-web-production.up.railway.app
+- El envío sin plantilla solo funciona dentro de la ventana de servicio de 24 horas después de que el cliente te escribió.

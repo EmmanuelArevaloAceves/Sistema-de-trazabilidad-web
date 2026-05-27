@@ -1,0 +1,33 @@
+V404 - Categoría / talla con jerarquía completa
+
+Cambios:
+1. En la pantalla Categoría / talla ahora se pueden crear reglas para:
+   - Categoría
+   - Subcategoría
+   - Subsubcategoría
+   - Subsubsubcategoría
+   - Subsubsubsubcategoría
+
+2. La tabla category_size_rules ahora soporta columnas opcionales:
+   - subcategory_id
+   - subsubcategory_id
+   - subsubsubcategory_id
+   - subsubsubsubcategory_id
+
+3. La automatización de variaciones ahora respeta jerarquía:
+   - Si existen reglas en la subcategoría más baja seleccionada, usa esas.
+   - Si no hay reglas en ese nivel, sube al nivel anterior.
+   - Si hay reglas específicas abajo, ignora las reglas superiores.
+
+4. Al cambiar la rama de categoría en alta de producto, las variaciones automáticas anteriores se recalculan con la rama más específica. Las variaciones agregadas manualmente no se borran.
+
+5. También se actualizó la pantalla de edición de producto para que las tallas permitidas sigan la rama completa del producto.
+
+Archivos principales modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/js/add-product.js
+- frontend/js/product.js
+- backend/src/services/catalogService.js
+- factory_pos.sql
+- docs/migracion_v15_categoria_talla.sql

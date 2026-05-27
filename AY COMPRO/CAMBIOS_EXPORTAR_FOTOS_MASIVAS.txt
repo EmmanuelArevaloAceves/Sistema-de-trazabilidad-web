@@ -1,0 +1,15 @@
+Cambios: Exportar fotos desde Acciones masivas
+
+1. Se agregó botón "Exportar fotos" en Acciones masivas.
+2. El botón respeta los filtros seleccionados: categoría, subcategoría, subsubcategoría, subsubsubcategoría, talla y rango de cantidad mínima/máxima.
+3. Si no hay filtros, exporta todas las fotos de productos.
+4. Deduplica por nombre de archivo: si la misma imagen aparece repetida, solo la baja una vez.
+5. Genera un archivo ZIP desde el navegador.
+6. Se agregó endpoint backend POST /api/products/export-images-list para entregar la lista limpia de imágenes.
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- backend/src/routes/productRoutes.js
+- backend/src/controllers/productController.js
+- backend/src/services/productService.js

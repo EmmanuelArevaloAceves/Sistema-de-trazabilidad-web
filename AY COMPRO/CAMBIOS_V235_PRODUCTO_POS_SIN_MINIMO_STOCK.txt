@@ -1,0 +1,14 @@
+V235 - Producto POS en Fábrica sin mínimo de stock por defecto
+
+Corrección:
+- El filtro "Piezas mín." ya NO trae valor 1 por defecto.
+- Antes eso ocultaba todos los productos con stock 0, por eso aparecían ~1,000 en vez de ~5,000.
+- Ahora queda igual que el POS de ventas: si no escribes mínimo, muestra todos los productos.
+- Si quieres filtrar por stock, escribes manualmente el mínimo.
+- Se conserva la paginación de 500 productos por página.
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/factory-product-picker.html
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

@@ -1,0 +1,8 @@
+V298 - Desglose por subcategorías y tallas en pedidos móvil
+
+Cambios realizados:
+- Se agregó un nuevo cuadro en el visualizador de pedidos móvil.
+- El cuadro aparece antes de la sección de productos del pedido.
+- Muestra desglose por subcategoría con total de piezas por subcategoría.
+- Dentro de cada subcategoría muestra cada talla con su cantidad de piezas.
+- Conserva el estilo de tarjetas del visualizador móvil.

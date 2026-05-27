@@ -1,0 +1,41 @@
+V427 Fix saldo en cuentas de débito
+
+Problema corregido:
+- En cuentas/tarjetas de débito, al registrar un pago/ingreso no se reflejaba como saldo actual.
+- La lógica anterior trataba la cuenta de débito parecido a deuda:
+  egresos - ingresos
+  y por eso un ingreso podía quedar en 0 o no verse como saldo.
+
+Nueva lógica para débito:
+- Saldo actual = ingresos/pagos - egresos/gastos
+- Ingresos = payment_account_payments
+- Egresos = payment_account_expenses + payment_account_fixed_expenses activos
+- Si hay periodo manual, se filtran ingresos y egresos por el mismo rango.
+- Si no hay periodo manual, toma todo el historial registrado.
+
+Campos expuestos:
+- current_balance
+- debit_balance
+- current_debt también se mantiene con el saldo de débito para compatibilidad visual con la interfaz actual.
+- available_credit en débito refleja el saldo disponible, no crédito.
+
+Cambios visuales:
+- En web, las cuentas de débito ya dicen “Saldo actual” en lugar de “Gasto”.
+- En el desplegable web de una cuenta de débito se muestran:
+  ingresos registrados
+  egresos registrados
+  saldo = ingresos - egresos
+- En móvil, las cuentas de débito muestran:
+  saldo actual
+  ingresos
+  egresos
+  fórmula: ingresos - egresos
+
+Archivos modificados:
+- backend/src/services/financeService.js
+- frontend/js/finanzas.js
+- frontend/js/phone-finanzas.js
+
+Validación:
+- node --check ejecutado en todos los archivos .js del proyecto.
+- Resultado: 0 errores de sintaxis.

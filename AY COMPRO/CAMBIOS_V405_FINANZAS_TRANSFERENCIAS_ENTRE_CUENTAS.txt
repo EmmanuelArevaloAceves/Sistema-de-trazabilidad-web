@@ -1,0 +1,39 @@
+V405 - Finanzas: transferencias/pagos entre payment_accounts desde Agregar gasto
+
+Objetivo:
+- En el modal de Agregar gasto se agregó un campo opcional para seleccionar otra payment_account destino.
+- Si se selecciona una cuenta destino, el sistema genera un movimiento doble:
+  1) En la cuenta origen: registra el gasto/salida.
+  2) En la cuenta destino: registra automáticamente un pago/entrada con payment_kind = internal_transfer_in.
+
+Backend:
+- payment_account_expenses ahora soporta:
+  - transfer_to_payment_account_id
+  - transfer_payment_id
+  - is_internal_transfer
+- Nueva tabla de auditoría:
+  - payment_account_transfers
+- createExpense() valida que la cuenta destino exista y que no sea la misma cuenta origen.
+- deleteExpense() elimina también el pago destino ligado cuando el gasto era transferencia interna.
+- getFinanceAccount() ahora devuelve nombres de origen/destino para mostrar transferencias claramente.
+
+Frontend:
+- finanzas.html: el modal Agregar gasto ahora incluye “Pagar / transferir a otra payment account”.
+- finanzas.js: al abrir el modal se cargan todas las payment_accounts excepto la cuenta origen.
+- En tablas de gastos y pagos se muestra si el movimiento fue transferencia interna.
+
+Cómo se interpreta:
+- Cuenta origen: el monto sale como gasto.
+- Cuenta destino: el monto entra como pago.
+- Para tarjetas de crédito, el pago destino reduce deuda/saldo pendiente dentro de la simulación real.
+- Para cuentas débito, queda como entrada/pago en el historial financiero de esa cuenta.
+
+Prueba sugerida:
+1. Entrar a Finanzas.
+2. Abrir una tarjeta/cuenta origen.
+3. Clic en + Gasto.
+4. Capturar nombre, monto y seleccionar una payment_account destino.
+5. Guardar.
+6. Verificar que el gasto aparece en la cuenta origen como transferencia a la cuenta destino.
+7. Verificar que en la cuenta destino aparece un pago/entrada desde la cuenta origen.
+8. Verificar que la simulación recalcula deuda y crédito disponible.

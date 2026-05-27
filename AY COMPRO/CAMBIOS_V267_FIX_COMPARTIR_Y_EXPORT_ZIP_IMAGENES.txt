@@ -1,0 +1,22 @@
+V267 - Fix compartir producto + exportar ZIP de imágenes filtradas
+
+Correcciones:
+- Se corrigió el error:
+  ReferenceError: imgUrl is not defined
+- El botón verde de compartir ahora resuelve URLs de imagen con una función propia.
+
+Nuevo:
+- En Productos se agregó botón:
+  🖼️ Exportar fotos filtradas
+- Exporta un ZIP con las imágenes principales de los productos encontrados por el filtro actual.
+- Usa el mismo filtro activo de productos:
+  categorías, precios, stock, búsqueda, fechas, ancho/alto de imagen, medida inversa.
+- El backend genera el ZIP directamente.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/pos.html
+- frontend/css/styles.css
+- backend/src/services/productService.js
+- backend/src/controllers/productController.js
+- backend/src/routes/productRoutes.js

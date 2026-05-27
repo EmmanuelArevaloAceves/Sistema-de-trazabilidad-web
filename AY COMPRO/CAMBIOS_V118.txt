@@ -1,0 +1,4 @@
+CAMBIOS V118
+- POS móvil > Pedidos: el desplegable ahora muestra los datos completos del pedido.
+- Se agregaron datos completos de cliente, envío, repartidor, método/cuenta de pago, notas, comprobante, totales, productos, variaciones y pasos/indicaciones cuando existan en la API.
+- Se mantiene la edición rápida de piezas y precio al final del desplegable.

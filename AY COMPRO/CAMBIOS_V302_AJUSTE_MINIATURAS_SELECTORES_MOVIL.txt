@@ -1,0 +1,14 @@
+V302 - Ajuste fino de miniaturas en selectores móviles
+
+Cambios:
+1. Cuentas de pago: ahora el selector usa las miniaturas reales del catálogo de cuentas.
+   Prioridad: logo_url -> render_image_url -> image_url -> thumbnail.
+2. Envíos: ahora el selector usa las miniaturas reales del catálogo de envíos.
+   Prioridad: image_url -> logo_url -> render_image_url -> url -> thumbnail.
+3. Chofer: el selector ahora usa el mismo cuadro visual, pero con emoji grande de camión 🚚.
+4. Sucursal: el selector ahora usa el mismo cuadro visual, pero con emoji grande de sucursal 🏬.
+5. Se mantuvo el estilo agradable/redondeado de todos los seleccionadores.
+
+Archivos modificados:
+- frontend/js/phone-pos.js
+- frontend/css/styles.css

@@ -1,0 +1,17 @@
+V408 - Categoría / Auto: múltiples automatizaciones por rama
+
+- Se quitó la regla de tomar únicamente la última automatización creada/actualizada.
+- Ahora se conservan y muestran todas las automatizaciones que coinciden con la rama más específica seleccionada.
+- Si existe una sola automatización para la rama, se aplica automáticamente.
+- Si existen varias automatizaciones para la misma rama, se muestran como botones para elegir cuál aplicar.
+- Al elegir una automatización, se respetan sus propios precios: base, descuento y mayoreo.
+- Si solo hay una descripción distinta entre las automatizaciones, se coloca automáticamente.
+- Si hay varias descripciones distintas, el sistema muestra botones con el texto/preview de cada descripción para que el usuario elija.
+- La generación automática de variaciones ya no copia precios de otra automatización cuando hay varias opciones.
+- Se mantiene la jerarquía de rama: usa la rama más baja/específica disponible y no mezcla reglas superiores cuando ya hay reglas en la rama más baja.
+
+Archivos tocados:
+- frontend/js/add-product.js
+- frontend/css/styles.css
+
+No se tocó POS, pedidos, inventario, Shopify, Railway, login, backend ni buscador visual.

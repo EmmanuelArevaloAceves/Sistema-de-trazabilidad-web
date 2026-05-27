@@ -1,0 +1,7 @@
+V338 - Shopify pedidos solo proyectar
+
+- Agrega checkbox junto al botón Sincronizar Shopify: Solo proyectar pedidos Shopify sin descontar inventario.
+- Si el checkbox está activo, importa/proyecta los pedidos con status SHOPIFY pero no actualiza product_variations.qty.
+- Los items se guardan en el pedido con stock_snapshot y stock_discounted=0.
+- Las notas del pedido indican que fue importado en modo solo proyectar.
+- El resumen de sincronización devuelve projected_only y project_only.

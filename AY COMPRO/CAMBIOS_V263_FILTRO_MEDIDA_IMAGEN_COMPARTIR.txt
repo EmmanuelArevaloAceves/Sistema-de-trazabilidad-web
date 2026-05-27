@@ -1,0 +1,20 @@
+V263 - Filtro por medida de imagen principal + compartir producto
+
+Cambios:
+- En Productos se agregaron filtros:
+  - Ancho img principal px
+  - Alto img principal px
+  - Medida inversa: Devolver los que NO tienen esa medida
+- El filtro revisa la imagen principal del producto.
+- Se agregan automáticamente columnas a product_images:
+  - image_width
+  - image_height
+- Las nuevas imágenes subidas guardan su ancho y alto automáticamente.
+- El filtro puede comparar medidas ya registradas en esas columnas.
+- Si activas 'Medida inversa', devuelve productos con medida diferente o sin medida registrada.
+- En la tabla de productos se agregó botón 'Compartir':
+  - intenta compartir la imagen principal + nombre usando el share nativo del navegador.
+  - si no puede adjuntar imagen, abre WhatsApp con el nombre y link de la imagen.
+
+Nota:
+- Para productos viejos, las medidas se llenarán en nuevas subidas de imagen. Si ya tienes miles de imágenes antiguas sin medidas guardadas, primero habría que hacer un proceso de recalculo/backfill para que el filtro exacto las detecte todas.

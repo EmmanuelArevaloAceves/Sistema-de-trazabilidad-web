@@ -1,0 +1,35 @@
+V260 - Dashboard fábrica adaptado al formato real de firebase_orders_history
+
+Corrección:
+- El dashboard de fábrica ya lee el formato de tabla que se creó manualmente:
+  firebase_id
+  order_number
+  order_sku
+  title
+  cap_name
+  color_name
+  status
+  total_qty
+  finished_qty
+  order_date
+  order_day
+  order_week
+  operator_name
+  operator_email
+  photo_url
+  raw_json
+- Antes el backend buscaba columnas del primer formato:
+  numero, sku, titulo_visible, estado, terminado_cantidad, etc.
+- Por eso aunque la tabla ya tenía datos, la gráfica histórica no renderizaba.
+- Ahora se hacen aliases internos para que el dashboard siga funcionando:
+  order_number -> numero
+  order_sku -> sku
+  title -> titulo_visible / nombre_diseno
+  cap_name -> gorra_name
+  status -> estado
+  finished_qty/total_qty -> total_pieces
+- La gráfica "Producción histórica por semana" debe mostrar los pedidos importados junto con los nuevos.
+- No se modificó base de datos.
+
+Archivo modificado:
+- backend/src/services/factoryService.js

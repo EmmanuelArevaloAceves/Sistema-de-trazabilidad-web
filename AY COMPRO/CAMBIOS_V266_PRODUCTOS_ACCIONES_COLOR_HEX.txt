@@ -1,0 +1,14 @@
+V266 - Ajuste tabla productos
+
+Cambios:
+- En la tabla de Productos, la columna Color ya no muestra el nombre del color.
+- Ahora solo muestra el círculo/hex para ahorrar espacio.
+- Se agregó botón verde de Compartir antes de Shopify.
+- El botón Compartir queda tamaño icono, similar al QR, sin texto.
+- Se mantiene el orden:
+  Compartir | Shopify | QR | Borrador
+- Se ajustó CSS para que no se encimen los botones.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/css/styles.css

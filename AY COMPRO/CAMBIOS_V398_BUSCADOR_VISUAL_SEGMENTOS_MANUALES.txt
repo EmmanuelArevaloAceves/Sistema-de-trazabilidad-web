@@ -1,0 +1,16 @@
+V398 - Buscador visual por segmentos manuales
+
+Cambios:
+1. Ya no se decide automáticamente entre gorra/manga larga/manga corta/jersey para evitar choques.
+2. El usuario sube una foto y después elige uno de cinco botones:
+   - Manga larga
+   - Manga corta
+   - Gorra
+   - Jersey
+   - Juvenil
+3. Cada botón fuerza su propia lógica y filtrado en BD.
+4. Se conserva la lógica fina de gorras y la lógica que ya funcionaba para manga larga.
+5. Manga corta, jersey y juvenil quedan como rutas separadas para poder perfeccionarlas sin romper gorras ni manga larga.
+6. El texto del nombre de archivo de WhatsApp ya no se usa como filtro, para evitar fechas falsas como 2026-05-15.
+7. El texto manual sigue siendo opcional y se usa como filtro adicional si se escribe.
+8. No se tocaron backend, Railway, package.json, base de datos, inventario, pedidos, bucket ni sincronizaciones.

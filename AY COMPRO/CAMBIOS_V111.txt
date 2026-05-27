@@ -1,0 +1,13 @@
+AY COMPRO FÁBRICA - V111
+
+Corrección aplicada:
+- Se corrigió el problema donde el botón móvil "Reenviar a proceso" podía marcar 404.
+- Se agregaron alias backend para reenviar: /resend, /reenviar y /reopen.
+- Se reforzó api.js para no usar por error el puerto del Live Server 5500/5501 como API guardada en localStorage.
+- La pantalla mobile de fábrica conserva: terminar pedido con cantidad/foto/admin y reenviar terminados a proceso.
+
+IMPORTANTE PARA PROBAR:
+1. Cierra el backend anterior.
+2. Inicia nuevamente backend con INICIAR_BACKEND.bat o npm start dentro de backend.
+3. Recarga el navegador con Ctrl + F5.
+4. Si sigue usando API vieja, abre consola y ejecuta: localStorage.removeItem('AYCOMPRO_API_BASE')

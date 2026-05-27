@@ -1,0 +1,10 @@
+V184 - Fix scanner POS SKU repetido / cambio de SKU
+
+Cambios aplicados:
+- El scanner del punto de venta ya no bloquea lecturas repetidas del mismo SKU.
+- Se limpia el input inmediatamente después de tomar la lectura para evitar mezcla entre SKU A y SKU B.
+- Se normaliza el SKU escaneado quitando saltos de línea, tabuladores y caracteres invisibles.
+- Se evita que dos lecturas se procesen al mismo tiempo.
+- Si el SKU no está en los 500 productos cargados en pantalla, el POS hace una búsqueda exacta/remota en la base completa antes de marcarlo como no encontrado.
+- El control de stock también considera variaciones encontradas por búsqueda remota.
+- Enter del scanner físico ahora procesa de inmediato sin duplicar eventos.

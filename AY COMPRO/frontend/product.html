@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0b1c72">
+  <title>Editar producto</title>
+  <link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img class="brand-logo-img" src="assets/logo.png" alt="Ay Compro"></div><div><h1>Producto</h1><p>Detalle editable</p></div></div>
+    <a class="nav-link" href="pos.html#products">← Volver a productos</a>
+    <a class="nav-link" href="pos.html#pos">🛒 Punto de venta</a>
+    <a class="nav-link" href="add-product.html">+ Nuevo producto</a>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="master"><input disabled placeholder="Edición de producto"></div><span id="apiStatus" class="status">API conectada</span></header>
+    <section class="content">
+      <div class="hero"><span class="pill">ENDPOINT EDITABLE</span><h2 id="title">Producto</h2><p class="muted">Edita el producto. Las variaciones internas usan el color asignado al producto.</p></div>
+      <div class="edit-layout">
+        <form id="productForm" class="card">
+          <h3>Información general</h3>
+          <div class="field"><label>Nombre</label><input name="name" required></div>
+          <div class="field"><label>Descripción</label><textarea name="description" rows="4"></textarea></div>
+          <div class="grid grid2">
+            <div class="field"><label>Precio base</label><input name="base_price" type="number" step="0.01"></div>
+            <div class="field"><label>Color del producto</label><select id="productColor"></select></div>
+          </div>
+          <div id="productColorPreview" class="color-preview muted">Selecciona un color.</div>
+          <div class="grid grid3">
+            <div class="field"><label>Categoría</label><select name="category_id" id="category"></select></div>
+            <div class="field"><label>Subcategoría</label><select name="subcategory_id" id="subcategory"></select></div>
+            <div class="field"><label>Subsubcategoría</label><select name="subsubcategory_id" id="subsubcategory"></select></div><div class="field"><label>Subsubsubcategoría</label><select name="subsubsubcategory_id" id="subsubsubcategory"></select></div><div class="field"><label>Subsubsubsubcategoría</label><select name="subsubsubsubcategory_id" id="subsubsubsubcategory"></select></div>
+          </div>
+          <button class="btn">Guardar cambios</button>
+        </form>
+        <div class="card"><h3>Galería del producto</h3><p class="muted">Administra fotos. La primera será la miniatura.</p><form id="imageForm" class="image-uploader"><input id="imageInput" type="file" name="gallery" accept="image/*" multiple><button class="btn" type="submit">+ Agregar imágenes</button></form><div id="gallery" class="image-grid manage-gallery"></div></div>
+      </div>
+      <div class="card">
+        <div class="products-head"><h3>Variaciones internas del producto</h3><button class="btn green" id="toggleVarForm" type="button">+ Agregar variación</button></div>
+        <form id="variationForm" class="variation-form hidden">
+          <p class="muted">No se selecciona color aquí. Se toma el color del producto.</p>
+          <div class="grid grid3">
+            <div class="field"><label>Tag talla</label><select name="size_tag_id" id="vSizeTag" required></select></div>
+            <div class="field"><label>Talla</label><select name="size_id" id="vSize" required></select></div>
+            <div class="field"><label>Subtalla</label><select name="sub_size_id" id="vSubSize"></select></div>
+            <div class="field"><label>Stock inicial</label><input name="qty" type="number" value="0" required></div>
+            <div class="field"><label>Precio</label><input name="price" type="number" step="0.01" required></div>
+            <div class="field"><label>Precio mayorista</label><input name="wholesale_price" type="number" step="0.01" placeholder="Opcional"></div>
+          </div>
+          <button class="btn green">Guardar variación</button>
+        </form>
+        <div class="table-wrap"><table class="table"><thead><tr><th>SKU</th><th>Color del producto</th><th>Tag talla</th><th>Talla</th><th>Subtalla</th><th>Stock</th><th>Precio</th><th>Mayoreo</th><th>QR para imprimir/leer</th></tr></thead><tbody id="variationRows"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toastContainer" class="toastbox"></div>
+<script type="module" src="js/product.js"></script>
+<script>document.querySelectorAll('.brand').forEach(b=>b.addEventListener('click',()=>{const app=document.querySelector('.app'); const side=document.querySelector('.sidebar'); if(app) app.classList.toggle('sidebar-collapsed'); if(side) side.classList.toggle('collapsed');}));</script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

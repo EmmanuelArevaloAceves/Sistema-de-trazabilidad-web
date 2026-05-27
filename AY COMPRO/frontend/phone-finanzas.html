@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="es"><head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=406"><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <meta name="theme-color" content="#0b1c72"/><title>Ay Compro | Finanzas móvil</title><link href="css/styles.css" rel="stylesheet"/><script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=406">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ay Compro"><meta name="format-detection" content="telephone=no"><meta name="application-name" content="Ay Compro">
+  <style>
+.phone-finance-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 2px}.phone-finance-tabs button{border:1px solid #dbe7ff;background:#fff;color:#334155;border-radius:999px;padding:10px 8px;font-weight:1000;white-space:nowrap;box-shadow:0 8px 18px rgba(8,28,91,.07);font-size:12px}.phone-finance-tabs button.active{background:#0b5cff;color:#fff;border-color:#0b5cff}.phone-finance-panel{display:none}.phone-finance-panel.active{display:block}.phone-finance-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phone-finance-kpi{background:#fff;border:1px solid #dbe7ff;border-radius:20px;padding:13px;box-shadow:0 10px 25px rgba(8,28,91,.06)}.phone-finance-kpi small{display:block;color:#64748b;font-size:11px;font-weight:1000}.phone-finance-kpi b{display:block;color:#06133c;font-size:18px;margin-top:3px}.phone-finance-card{background:#fff;border:1px solid #dbe7ff;border-radius:24px;overflow:hidden;box-shadow:0 16px 42px rgba(8,28,91,.08);margin-bottom:14px;padding-bottom:12px}.phone-finance-card-head{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:14px}.phone-finance-thumbs{display:flex;align-items:center}.phone-finance-thumb{width:48px;height:36px;border-radius:13px;background:#eaf2ff;border:1px solid #d7e5ff;overflow:hidden;display:grid;place-items:center;font-weight:1000;color:#0b1c72}.phone-finance-thumb img{width:100%;height:100%;object-fit:cover}.phone-finance-thumb.card-img{margin-left:-16px;background:#102a5f;color:#fff}.phone-finance-title b{display:block;color:#06133c;font-size:15px}.phone-finance-title small{display:block;color:#64748b;font-weight:900;margin-top:2px}.phone-finance-amount{text-align:right}.phone-finance-amount small{display:block;color:#64748b;font-size:10px;font-weight:1000}.phone-finance-amount b{display:block;color:#08216f;font-size:16px}.phone-finance-expand{display:none;margin:10px 12px 0;border:1px solid #e6efff;padding:14px;background:linear-gradient(180deg,#f8fbff,#fff);border-radius:22px}.phone-finance-card.open .phone-finance-expand{display:block}.phone-card-visual{position:relative;min-height:208px;border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,#06255f,#0a77bd);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.phone-card-visual.has-img{background-size:cover;background-position:center}.phone-card-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.12));pointer-events:none}.phone-card-visual>*{position:relative;z-index:1}.phone-card-visual h3{margin:0;font-size:21px}.phone-card-visual p{margin:5px 0;font-weight:900}.phone-card-visual .big{font-size:24px;margin-top:16px}.phone-finance-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.phone-finance-mini{background:#fff;border:1px solid #dbe7ff;border-radius:16px;padding:10px}.phone-finance-mini small{display:block;color:#64748b;font-weight:1000;font-size:10px}.phone-finance-mini b{display:block;color:#06133c;font-size:14px;margin-top:2px}.phone-finance-actions,.phone-finance-flow-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.phone-finance-actions .wide,.phone-finance-flow-actions .wide{grid-column:1/-1}.phone-finance-btn{border:0;border-radius:16px;padding:12px 10px;font-weight:1000;background:#0b5cff;color:#fff}.phone-finance-btn.ghost{background:#eef4ff;color:#0b1c72}.phone-finance-btn.green{background:#16a34a;color:#fff}.phone-finance-btn.dark{background:#0f172a;color:#fff}.phone-finance-btn.red{background:#fee2e2;color:#991b1b}.phone-finance-list{display:grid;gap:10px}.phone-finance-row{background:#fff;border:1px solid #e6efff;border-radius:18px;padding:12px}.phone-finance-row b{color:#06133c}.phone-finance-row small{display:block;color:#64748b;font-weight:800;margin-top:3px}.phone-badge{display:inline-flex;border-radius:999px;padding:5px 8px;background:#dcfce7;color:#166534;font-weight:1000;font-size:11px}.phone-badge.no{background:#fee2e2;color:#991b1b}.phone-badge.blue{background:#dbeafe;color:#1d4ed8}.phone-finance-modal{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(2,8,23,.56);z-index:2147483100;padding:0}.phone-finance-modal.open{display:flex}.phone-finance-sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px;box-shadow:0 -28px 70px rgba(0,0,0,.35)}.phone-finance-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.phone-finance-sheet-head h3{margin:0;color:#06133c}.phone-finance-form{display:grid;gap:10px}.phone-finance-form label{font-size:12px;color:#475569;font-weight:1000}.phone-finance-form input,.phone-finance-form select,.phone-finance-form textarea{width:100%;border:1px solid #dbe7ff;border-radius:15px;padding:12px;background:#fff;font:inherit}.phone-finance-form textarea{min-height:82px}.phone-form-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phone-form-full{grid-column:1/-1}.phone-nice-checks{display:flex;gap:8px;flex-wrap:wrap}.phone-nice-check{display:flex;align-items:center;gap:8px;border:1px solid #dbe7ff;border-radius:16px;padding:10px;background:#fff;font-weight:900}.phone-nice-check input{accent-color:#0b5cff;width:18px;height:18px}.phone-credit-only{display:none}.phone-finance-form.is-credit .phone-credit-only{display:block}.phone-file-preview{width:82px;height:52px;border-radius:14px;background:#eef4ff;border:1px solid #dbe7ff;object-fit:cover;display:none;margin-top:6px}.phone-finance-denied{padding:18px;text-align:center}.phone-finance-tablelike{display:grid;gap:10px}.phone-cycle-card{background:#fff;border:1px solid #dbe7ff;border-radius:18px;padding:12px}.phone-cycle-card .line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eef3ff;padding-top:7px;margin-top:7px;color:#334155;font-weight:800}.phone-small-muted{color:#64748b;font-weight:800;font-size:12px}.phone-card .phone-finance-actions:first-child{margin-top:0}.phone-apple-switch{position:relative;display:inline-flex;align-items:center;min-width:52px;width:52px;height:30px}.phone-apple-switch input{display:none}.phone-apple-switch span{position:absolute;inset:0;border-radius:999px;background:#cbd5e1;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);transition:.2s}.phone-apple-switch span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.25);transition:.2s}.phone-apple-switch input:checked+span{background:#34c759}.phone-apple-switch input:checked+span:before{transform:translateX(22px)}.phone-finance-card.inactive{opacity:.58;background:#f8fafc}.phone-apple-row{justify-content:space-between}.phone-finance-full-card{padding:12px}.phone-finance-full-card .phone-card-visual{margin-bottom:8px}.phone-finance-launcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.phone-finance-launcher .phone-finance-btn{padding:14px 10px;font-size:15px}.phone-finance-detail-link{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 4px;color:#06133c;font-weight:1000;background:none;border:0}.phone-finance-detail-link b{font-size:16px}.phone-detail-panel-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}.phone-detail-panel-actions .phone-finance-btn{font-size:14px}.phone-finance-card-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:0 4px}.phone-finance-card-summary small{display:block;color:#64748b;font-weight:900}.phone-finance-card-summary b{display:block;color:#06133c;font-size:16px}.phone-finance-footer-spacer{height:8px}@media(max-width:380px){.phone-finance-kpis,.phone-finance-mini-grid,.phone-finance-actions,.phone-form-grid-2,.phone-finance-tabs,.phone-finance-flow-actions,.phone-detail-panel-actions,.phone-finance-launcher{grid-template-columns:1fr}.phone-finance-card-head{grid-template-columns:62px 1fr}.phone-finance-amount{grid-column:2;text-align:left}}
+  
+.phone-modal-open .phone-bottom{display:none!important}
+.phone-finance-card.phone-finance-full-card{padding:12px 12px 16px;border-radius:26px}
+.phone-finance-full-card .phone-card-visual{min-height:214px;border-radius:22px;background-size:cover;background-position:center}
+.phone-finance-full-card .phone-card-visual:after{background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.06))}
+.phone-finance-launcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.phone-finance-launcher .phone-finance-btn{font-size:16px;padding:15px 10px;border-radius:16px}
+.phone-finance-detail-link{font-size:16px;padding:8px 4px;margin:4px 0 0}
+.phone-finance-expand{background:#fff;border:1px solid #dbe7ff;border-radius:24px;margin:12px 0 0;padding:14px}
+.phone-detail-panel-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.phone-ledger-panel{display:none;margin-top:10px}
+.phone-ledger-panel.open{display:grid;gap:10px}
+.phone-ledger-day{background:#eef4ff;border:1px solid #dbe7ff;border-radius:18px;padding:10px 12px;color:#0b1c72;font-weight:1000}
+.phone-ledger-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e6efff;border-radius:18px;padding:12px}
+.phone-ledger-entry b{display:block;color:#06133c}
+.phone-ledger-entry small{display:block;color:#64748b;font-weight:850;margin-top:3px}
+.phone-ledger-entry strong{white-space:nowrap;color:#08216f}
+.phone-ledger-entry.out strong{color:#166534}
+.phone-finance-card-summary{align-items:flex-start}
+.phone-finance-card-summary b{line-height:1.15}
+.phone-bottom.finance-bottom{grid-template-columns:repeat(4,minmax(0,1fr));max-width:min(420px,calc(100vw - 24px))}
+.phone-bottom.finance-bottom a{font-size:12px;padding:10px 4px}
+@media(max-width:380px){
+  .phone-bottom.finance-bottom a{font-size:11px}
+  .phone-finance-full-card .phone-card-visual{min-height:196px}
+}
+
+.phone-finance-full-card .phone-card-visual{display:flex;align-items:stretch;justify-content:flex-end;padding:16px 18px;position:relative}
+.phone-card-last4{position:absolute;top:16px;right:16px;margin:0;color:#fff;font-weight:1000;font-size:14px;letter-spacing:.4px;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.phone-card-balance{position:absolute;top:86px;right:16px;margin:0;color:#fff;font-weight:1000;font-size:22px;line-height:1;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.phone-finance-full-card .phone-card-visual h3,.phone-finance-full-card .phone-card-visual p,.phone-finance-full-card .phone-card-visual .big{display:none!important}
+
+.phone-finance-only-mode .phone-search-wrap,
+.phone-finance-only-mode .phone-finance-tabs,
+.phone-finance-only-mode #financeSummaryMobile,
+.phone-finance-only-mode #financeAccountsMobile,
+.phone-finance-only-mode #pfin-tarjetas,
+.phone-finance-only-mode #pfin-gastos,
+.phone-finance-only-mode #pfin-pagos,
+.phone-finance-only-mode #pfin-estadistica,
+.phone-finance-only-mode #pfin-simulacion{display:none!important}
+.phone-finance-only-mode .phone-finance-clean-header{position:sticky;top:0;z-index:20}
+.phone-finance-only-mode .phone-finance-only-main{padding-bottom:18px}
+.phone-finance-only-mode .phone-finance-card.phone-finance-full-card{margin-bottom:16px}
+.phone-finance-only-mode .phone-card-visual{min-height:230px}
+.phone-finance-only-mode .phone-finance-launcher .phone-finance-btn{font-size:17px;padding:16px 10px}
+.phone-finance-only-mode .phone-finance-detail-link{font-size:17px}
+
+
+.phone-finance-modal{align-items:flex-start!important;justify-content:center;overflow:auto;padding-top:max(8px, env(safe-area-inset-top, 8px));padding-bottom:0}
+.phone-finance-modal.open{display:flex}
+.phone-finance-sheet{width:100%;max-height:calc(100vh - max(8px, env(safe-area-inset-top, 8px)));margin-top:0;border-radius:24px 24px 0 0;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.phone-finance-modal .phone-finance-sheet-head{position:sticky;top:0;background:#fff;z-index:2;padding-bottom:8px}
+.phone-modal-open{overflow:hidden}
+
+/* V418: modal centrado real en pantalla */
+.phone-finance-modal{
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:16px!important;
+}
+.phone-finance-modal.open{display:flex!important}
+.phone-finance-sheet{
+  width:min(520px, calc(100vw - 32px))!important;
+  max-height:min(82vh, 720px)!important;
+  margin:0!important;
+  border-radius:28px!important;
+  overflow:auto!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.42)!important;
+}
+.phone-finance-modal .phone-finance-sheet-head{
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:2;
+  padding-bottom:8px;
+}
+.phone-modal-open{overflow:hidden!important}
+@media(max-width:520px){
+  .phone-finance-modal{padding:12px!important}
+  .phone-finance-sheet{
+    width:calc(100vw - 24px)!important;
+    max-height:82vh!important;
+    border-radius:26px!important;
+  }
+}
+
+
+/* V419: modal real centrado en viewport, montado en body */
+body > .phone-finance-modal{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  display:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:16px!important;
+  background:rgba(2,8,23,.58)!important;
+  z-index:2147483600!important;
+  box-sizing:border-box!important;
+}
+body > .phone-finance-modal.open{
+  display:flex!important;
+}
+body > .phone-finance-modal .phone-finance-sheet{
+  position:relative!important;
+  width:min(520px, calc(100vw - 32px))!important;
+  max-height:min(82dvh, 720px)!important;
+  margin:0!important;
+  border-radius:28px!important;
+  overflow:auto!important;
+  background:#fff!important;
+  transform:none!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.44)!important;
+}
+body > .phone-finance-modal .phone-finance-sheet-head{
+  position:sticky!important;
+  top:0!important;
+  background:#fff!important;
+  z-index:3!important;
+  padding-bottom:8px!important;
+}
+body.phone-modal-open{
+  overflow:hidden!important;
+}
+@media(max-width:520px){
+  body > .phone-finance-modal{padding:12px!important;}
+  body > .phone-finance-modal .phone-finance-sheet{
+    width:calc(100vw - 24px)!important;
+    max-height:82dvh!important;
+    border-radius:26px!important;
+  }
+}
+
+</style>
+</head><body class="phone-body"><div class="phone-shell" id="phoneApp"></div><div class="toastbox" id="toastContainer"></div><script src="js/phone-finanzas.js" type="module"></script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/pwa-notifications.js"></script><script type="module" src="js/session-ui.js"></script></body></html>

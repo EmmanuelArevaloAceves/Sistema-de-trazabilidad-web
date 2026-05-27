@@ -1,0 +1,20 @@
+V407 - ENTER EN BUSCADOR DE PRODUCTOS
+
+Cambios:
+- En el buscador de productos, al presionar Enter dentro de los campos de filtro se aplican los filtros automáticamente.
+- Campos incluidos:
+  - Nombre/SKU
+  - Precio min
+  - Precio max
+  - Piezas min
+  - Piezas max
+  - Fecha inicial
+  - Fecha final
+  - Ancho de imagen principal
+  - Alto de imagen principal
+- Al usar Enter, la paginación vuelve a la página 1 antes de consultar.
+
+Archivos modificados:
+- frontend/js/app.js
+
+No se tocaron backend, BD, POS, pedidos, inventario, Shopify, login, Railway ni buscador visual.

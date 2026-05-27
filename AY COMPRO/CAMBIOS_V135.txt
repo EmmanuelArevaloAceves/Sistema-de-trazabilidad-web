@@ -1,0 +1,16 @@
+V135 - Revisión final para primera prueba web
+
+- Se revisó la sintaxis de todos los JS de backend y frontend con node --check.
+- Se documentaron endpoints en docs/ENDPOINTS.md.
+- Se documentaron funciones por módulo en docs/FUNCIONES.md.
+- Se actualizó README.md con instalación, módulos, flujo de login, producción y checklist.
+- Se redujeron textos largos o poco congruentes en pantallas principales.
+- Se mantuvo index.html como login y home.html como Home protegido.
+- Se verificó que las páginas protegidas carguen auth-guard.js, excepto login y reset-password.
+- Se conservó la marca inferior AY COMPRO.COM.MX en páginas del frontend.
+
+Notas pendientes antes de producción real:
+- Configurar .env real en servidor.
+- Conectar SMTP real para recuperación por correo.
+- Conectar credenciales reales de Shopify cuando se active la integración completa.
+- Probar flujo completo con la base de datos productiva.

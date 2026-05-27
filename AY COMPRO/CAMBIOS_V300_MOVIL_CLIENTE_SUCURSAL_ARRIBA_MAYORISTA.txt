@@ -1,0 +1,17 @@
+V300 - Pedido móvil: cliente y sucursal arriba + lógica de precio mayorista
+
+Cambios realizados:
+1. En Crear pedido móvil, la selección de Cliente y Sucursal se movió hasta arriba del creador.
+2. Se quitó la duplicación de esos campos dentro del bloque de carrito.
+3. Se agregó botón general "Precio de mayoristas" dentro del carrito móvil.
+4. La lógica de mayoreo ahora recorre todo el carrito móvil y aplica:
+   - precio mayorista si existe en la variación
+   - precio base si no existe mayoreo
+5. Al agregar productos por modal o por scanner al carrito móvil, ahora también se guarda:
+   - base_price
+   - wholesale_price
+   para que el botón de mayoreo funcione correctamente.
+6. Se conserva la lógica de sucursal: si el pedido se crea con sucursal activa, el pedido completo se manda en $0.00.
+
+Archivo modificado:
+- frontend/js/phone-pos.js

@@ -1,0 +1,12 @@
+V268 - Fix authHeaders + exportar/compartir todas las imágenes
+
+Correcciones:
+- Se corrigió el error:
+  authHeaders is not defined
+- Exportar fotos filtradas ahora exporta TODAS las imágenes de los productos encontrados por el filtro, no solo la principal.
+- El botón Compartir de cada producto ahora intenta cargar el detalle del producto y compartir TODAS sus imágenes.
+- Si el navegador/WhatsApp Web no permite adjuntar varias imágenes, comparte los links de todas como respaldo.
+
+Archivos modificados:
+- frontend/js/app.js
+- backend/src/services/productService.js

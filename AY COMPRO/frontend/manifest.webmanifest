@@ -1,0 +1,167 @@
+{
+  "name": "Ay Compro POS Móvil",
+  "short_name": "Ay Compro",
+  "description": "App móvil de Ay Compro para POS, scanner, fábrica, galería y finanzas.",
+  "id": "/phone-dashboard.html?v=406",
+  "start_url": "/phone-dashboard.html?source=pwa&v=406",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1c72",
+  "categories": [
+    "business",
+    "productivity",
+    "shopping"
+  ],
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "assets/app-icon-72.png?v=378",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-96.png?v=378",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-128.png?v=378",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-144.png?v=378",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-152.png?v=378",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-167.png?v=378",
+      "sizes": "167x167",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-180.png?v=378",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-192.png?v=378",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-384.png?v=378",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512.png?v=378",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-maskable-192.png?v=378",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/app-icon-maskable-512.png?v=378",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "POS móvil",
+      "short_name": "POS",
+      "url": "/phone-pos.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=378",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Scanner",
+      "short_name": "Scanner",
+      "url": "/phone-scanner.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=378",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fábrica",
+      "short_name": "Fábrica",
+      "url": "/phone-factory.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=378",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Galería",
+      "short_name": "Galería",
+      "url": "/phone-gallery.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=378",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Finanzas",
+      "short_name": "Finanzas",
+      "url": "/phone-finanzas.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=406",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Configuración",
+      "short_name": "Config",
+      "url": "/phone-settings.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/app-icon-192.png?v=378",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

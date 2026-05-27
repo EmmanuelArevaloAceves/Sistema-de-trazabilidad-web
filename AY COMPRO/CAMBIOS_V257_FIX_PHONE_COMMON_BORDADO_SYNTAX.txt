@@ -1,0 +1,12 @@
+V257 - Fix error de sintaxis en phone-common.js
+
+Corrección:
+- Se corrigió el error:
+  Uncaught SyntaxError: Unexpected identifier 'bordado'
+- El problema estaba en phone-common.js línea 166.
+- Se escaparon correctamente las comillas dentro del script generado por phoneShell.
+- Se validaron todos los JS de frontend con node --check.
+- No se modificó base de datos ni backend.
+
+Archivo modificado:
+- frontend/js/phone-common.js

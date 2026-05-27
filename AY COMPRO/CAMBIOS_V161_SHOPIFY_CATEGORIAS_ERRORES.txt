@@ -1,0 +1,9 @@
+V161 - Shopify por categorías e historial de errores
+
+Cambios:
+1. Se reemplazó la sincronización por tallas por filtros de categoría, subcategoría, subsubcategoría y subsubsubcategoría.
+2. El backend ahora recibe esos filtros y sincroniza solo los productos de esas ramas.
+3. Los errores de Shopify se guardan con más detalle: producto, SKU, categoría, mensaje de error y fecha.
+4. La pantalla de Shopify muestra un historial de errores debajo del progreso y también en el historial inferior.
+5. Se aumentó el almacenamiento de errores recientes en el payload del job.
+6. Se hizo único el valor de variante enviado a Shopify para reducir rechazos por variantes duplicadas.

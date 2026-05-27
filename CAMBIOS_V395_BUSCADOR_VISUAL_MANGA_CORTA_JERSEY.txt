@@ -1,0 +1,24 @@
+AY COMPRO V395 - Buscador visual multiclase
+
+Base: V394 que ya clasificaba primero y mantenia separadas gorras/manga larga.
+
+Cambios:
+1. Se agregaron firmas visuales independientes para manga corta:
+   - shortSleeveScore
+   - hombros/laterales superiores
+   - torso central
+   - penalizacion si parece manga larga o gorra
+
+2. Se agregaron firmas visuales independientes para jersey:
+   - jerseyScore
+   - contraste de estampado/numeros/logos
+   - peso mayor a printMap y silueta deportiva
+   - metadata de NBA, NFL, MLB, NHL, futbol, basket, baseball, hockey
+
+3. La clasificacion sigue siendo primero:
+   - gorra usa su logica fina de corona/visera/logo
+   - manga larga conserva la logica V387
+   - manga corta usa logica especifica nueva
+   - jersey usa logica especifica nueva
+
+4. No se tocó Railway, backend, package.json, base de datos, pedidos, inventario, bucket ni sincronizaciones.

@@ -1,0 +1,7 @@
+V339 - Shopify pedidos: cancelados existentes sin reemplazar status de activos
+
+- Si Shopify devuelve un pedido cancelado y ese pedido ya existe en POS, ahora el POS lo marca como CANCELADO.
+- Si ese pedido ya había descontado inventario, el inventario se regresa automáticamente y el order_item queda sin stock_discounted.
+- Si el pedido ya existe pero NO está cancelado en Shopify, no se toca su status local: conserva SHOPIFY, EN_CAMINO, ENTREGADO o cualquier avance manual.
+- Si Shopify devuelve un pedido cancelado que no existe en POS, no lo importa; solo queda registrado como CANCELADO_SHOPIFY.
+- El toast de sincronización ahora muestra cancelados actualizados y cancelados omitidos.

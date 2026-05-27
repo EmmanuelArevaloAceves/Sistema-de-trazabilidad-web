@@ -1,0 +1,29 @@
+V279 - Carrito temporal en POS móvil y tags de estado/pago
+
+Cambios realizados:
+
+1. POS móvil / Pedidos
+- Se agregó botón "Abrir carrito temporal" dentro del detalle de cada pedido.
+- El carrito temporal permite agregar productos a un pedido ya creado desde teléfono.
+- Conserva búsqueda por nombre/SKU/categoría.
+- Conserva filtros de categoría, subcategoría, subsubcategoría, subsubsubcategoría y subsubsubsubcategoría.
+- Permite usar scanner/SKU/QR con cantidad automática o cantidad manual.
+- Permite seleccionar variación/talla, cantidad y precio unitario especial.
+- Permite modificar cantidad y precio dentro del carrito temporal.
+- Permite aplicar precio de mayoristas al carrito temporal.
+- Al guardar, envía los productos al endpoint existente /orders/:id/items.
+- Recarga pedidos y productos después de guardar.
+
+2. Tags en pedidos móviles
+- Se agregaron tags visuales de estado del pedido.
+- Se agregaron tags visuales de estado de pago: PAGADO / NO PAGADO.
+- Se agregó desplegable de estado de pago en el detalle del pedido.
+- Al aplicar PAGADO se marca paid_total igual al total del pedido.
+- Al aplicar NO PAGADO se marca paid_total en 0.
+
+Archivos modificados:
+- frontend/js/phone-pos.js
+- frontend/css/styles.css
+
+Validación:
+- Se validó sintaxis de todos los archivos JS del frontend con node --check.

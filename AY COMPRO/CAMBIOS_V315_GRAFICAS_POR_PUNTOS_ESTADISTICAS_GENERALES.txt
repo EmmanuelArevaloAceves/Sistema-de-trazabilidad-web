@@ -1,0 +1,19 @@
+V315 - Estadísticas generales: gráficas por puntos
+
+Cambios realizados:
+1. Se agregaron gráficas por puntos al módulo Estadísticas generales.
+2. En POS se agregaron:
+   - Pedidos por día
+   - Piezas vendidas por día
+   - Venta cobrada por día, solo con permiso Finanzas/estadísticas
+   - Deuda generada por día, solo con permiso Finanzas/estadísticas
+3. En Fábrica se agregaron:
+   - Pedidos ingresados por día
+   - Piezas terminadas por día
+4. Cada gráfica incluye contextualización debajo explicando qué mide y para qué sirve.
+5. Las gráficas respetan los filtros de fecha y los checks de Punto de venta / Fábrica.
+6. La auditoría PDF también las incluye porque se imprimen desde el mismo contenido filtrado.
+
+Archivos modificados:
+- frontend/js/home-general-stats.js
+- frontend/css/styles.css

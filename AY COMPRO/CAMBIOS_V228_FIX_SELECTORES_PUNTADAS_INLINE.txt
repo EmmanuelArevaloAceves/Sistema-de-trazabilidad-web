@@ -1,0 +1,11 @@
+V228 - Fix visual de selectores y puntadas en Producto POS → Fábrica
+
+Cambios:
+- Hilo/color, Puntadas, EVA sobre hilo y Eliminar quedan alineados en la misma fila.
+- El campo Puntadas ya no se baja.
+- Los desplegables de Hilo y EVA ya no rompen el texto en muchas líneas.
+- Las opciones muestran color + nombre + SKU/HEX en formato legible.
+- No se modificó base de datos ni endpoints.
+
+Archivo modificado:
+- frontend/css/styles.css

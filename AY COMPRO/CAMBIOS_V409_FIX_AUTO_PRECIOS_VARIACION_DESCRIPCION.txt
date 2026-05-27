@@ -1,0 +1,12 @@
+V409 - Fix Categoría / Auto: precios por variación y selector solo de descripción
+
+Cambios:
+1. Se corrige la lógica de múltiples automatizaciones en la misma rama.
+2. El selector múltiple ahora aplica únicamente para escoger descripción.
+3. Los precios ya no se eligen con el selector de descripción.
+4. Si hay varias automatizaciones con precios distintos, la generación automática intenta aplicar el precio correspondiente a cada variación.
+5. Para asignar precio por variación se toma como referencia el identificador/descripcion de la automatización y se cruza contra la talla/subtalla.
+6. Si solo hay una automatización, se comporta como antes: aplica precio, mayoreo y descripción.
+7. Si varias automatizaciones comparten el mismo precio, se puede colocar como valor común en los campos base.
+8. Si hay varias descripciones distintas, se muestran botones para elegir solo la descripción a colocar.
+9. No se tocó backend, POS, pedidos, inventario, Shopify, Railway, login ni buscador visual.

@@ -1,0 +1,31 @@
+CAMBIOS V213 - SUBSUBSUBSUBCATEGORÍA
+
+1. Base de datos / backend
+- Se agregó la tabla subsubsubsubcategories para manejar un quinto nivel de categoría.
+- Se agregó la columna products.subsubsubsubcategory_id para ligar productos al quinto nivel.
+- El arranque del backend ahora asegura automáticamente la tabla y la columna si no existen.
+- /api/catalogs ahora devuelve subsubsubsubcategories.
+- Crear/editar/eliminar catálogos permite la nueva tabla subsubsubsubcategories.
+- /api/products ahora puede filtrar por subsubsubsubcategory_id.
+- El listado, detalle, búsqueda global y resumen de productos ya regresan subsubsubsubcategory_id y subsubsubsubcategory_name.
+- Acciones masivas de stock, precio, borrar inventario y cambio de categoría soportan el quinto nivel.
+- El cambio masivo de categorías resuelve toda la rama completa si eliges una subsubsubsubcategoría.
+- La importación por Excel acepta columnas subsubsubsubcategoria o subsubsubsubcategory.
+- La sincronización/filtrado de Shopify también reconoce el nuevo nivel.
+
+2. Frontend / POS
+- Se agregó filtro de Subsubsubsubcategoría en Productos.
+- Se agregó filtro de Subsubsubsubcategoría en Punto de Venta.
+- Se agregó filtro de Subsubsubsubcategoría en Acciones masivas.
+- Se agregó selector de Nueva subsubsubsubcategoría en el cambio masivo de categorías.
+- El historial/árbol de categorías ahora renderiza el quinto nivel debajo de la subsubsubcategoría.
+- En el apartado Categorías ya se puede crear la subsubsubsubcategoría seleccionando toda la rama padre.
+- Las tablas y tarjetas muestran la ruta completa de categorías cuando existe el quinto nivel.
+
+3. Alta y edición de productos
+- Alta de producto nuevo incluye selector de Subsubsubsubcategoría.
+- Edición de producto incluye selector de Subsubsubsubcategoría.
+- Los selectores dependientes se limpian y cargan correctamente por rama.
+
+4. Validación
+- Se validó sintaxis JS de backend y frontend con node --check.

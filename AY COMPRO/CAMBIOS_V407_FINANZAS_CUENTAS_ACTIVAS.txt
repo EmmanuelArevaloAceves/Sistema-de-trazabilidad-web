@@ -1,0 +1,20 @@
+V407 - Finanzas: cuentas activas / ocultas
+
+Cambios principales:
+- Se agregó el campo is_active a payment_accounts.
+- En Crear / editar tarjetas ahora existe un switch tipo Apple para activar u ocultar la cuenta.
+- En la tabla de tarjetas, cada payment account muestra su switch de estado.
+- Si is_active = 1, la cuenta se renderiza en Finanzas.
+- Si is_active = 0, la cuenta NO aparece en Resumen, tarjetas principales, gastos, pagos, estadísticas ni simulación.
+- Las cuentas ocultas siguen existiendo y se pueden volver a activar desde Crear / editar tarjetas.
+- El filtro aplica también en Finanzas móvil.
+- Las opciones de transferencia entre cuentas solo muestran cuentas activas.
+
+Archivos modificados:
+- backend/src/services/setupService.js
+- backend/src/services/financeService.js
+- frontend/finanzas.html
+- frontend/js/finanzas.js
+- frontend/phone-finanzas.html
+- frontend/js/phone-finanzas.js
+- docs/migracion_v407_finanzas_cuentas_activas.sql

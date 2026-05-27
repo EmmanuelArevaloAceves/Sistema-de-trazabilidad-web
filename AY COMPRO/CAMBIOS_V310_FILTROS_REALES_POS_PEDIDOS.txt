@@ -1,0 +1,26 @@
+V310 - Filtros reales en POS > Pedidos
+
+Corrección:
+- La versión anterior se había agregado al dashboard-pedidos.html, no al módulo principal pos.html > Pedidos.
+
+Cambios realizados en POS / pedidos:
+1. Se agregaron los filtros directamente en frontend/pos.html dentro de la vista #orders:
+   - Estado del pedido
+   - Pagado / No pagado / Todos
+   - Fecha inicial
+   - Fecha final
+   - Cliente
+   - Deuda desde
+   - Deuda hasta
+   - Botones Semana, Mes, 6 meses y Anual
+2. Se modificó frontend/js/app.js para que renderOrders() aplique esos filtros reales.
+3. Se agregó resumen superior antes del listado de pedidos:
+   - Pedidos filtrados
+   - Piezas
+   - Venta cobrada
+   - Deuda pendiente
+   - Pagados
+4. Se agregó desglose por categoría/subcategoría y tallas usadas en el periodo.
+5. La venta cobrada se calcula así:
+   - Si hay deuda: total a pagar - deuda
+   - Si no hay deuda: total a pagar

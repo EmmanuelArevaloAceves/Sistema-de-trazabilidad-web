@@ -1,0 +1,22 @@
+V251 - Shopify: Etiquetas desde ramas de categoría
+
+Cambios:
+- La sincronización Shopify ahora agrega como tags/etiquetas:
+  - subcategoría
+  - subsubcategoría
+  - subsubsubcategoría
+  - subsubsubsubcategoría
+- Esto permite filtrar productos en Shopify por etiquetas.
+- Se conservan las etiquetas existentes:
+  - AYCOMPRO_POS
+  - LOCAL_ID_#
+  - AYCOMPRO_TEST si está en modo test
+- Se eliminan duplicados entre etiquetas.
+- Si una categoría trae coma, se reemplaza por espacio para evitar que Shopify la divida en varias etiquetas.
+- La regla de stock se mantiene:
+  - 0 pzs = draft
+  - 1+ pzs = active
+- No se modificó base de datos ni endpoints.
+
+Archivo modificado:
+- backend/src/services/shopifyService.js

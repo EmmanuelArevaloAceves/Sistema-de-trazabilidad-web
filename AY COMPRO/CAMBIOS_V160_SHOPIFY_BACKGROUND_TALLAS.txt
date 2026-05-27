@@ -1,0 +1,38 @@
+V160 - Shopify en segundo plano + sincronización por producto/tallas
+
+Cambios incluidos:
+1. La sincronización Shopify ya no se ejecuta completa dentro de una sola petición HTTP.
+   - Ahora se crea un job en segundo plano.
+   - El frontend consulta el avance cada 3 segundos.
+   - Evita el error 502 por timeout cuando el catálogo es grande.
+
+2. Panel de progreso en la pantalla Sincronización Shopify:
+   - Productos procesados / total.
+   - Porcentaje visual.
+   - Sincronizados, creados, actualizados, omitidos y errores.
+   - Variaciones/tallas detectadas.
+   - Último producto procesado.
+
+3. Selector de cantidad para pruebas seguras:
+   - Solo 1 producto.
+   - Primeros 5 productos.
+   - Primeros 20 productos.
+   - Primeros 100 productos.
+   - Todos los productos.
+
+4. Sincronización por tallas:
+   - Checkboxes CH, M, G, XL, 2XL, 3XL, 4XL.
+   - Si no se marca ninguna talla, manda todas.
+   - Si marcas tallas, solo se sincronizan variantes/tallas coincidentes.
+
+5. Botón Shopify en cada producto del listado:
+   - Agrega botón "Shopify" en la tabla de productos.
+   - Permite sincronizar solo ese producto.
+
+6. Programación en backend:
+   - Las programaciones ahora disparan jobs en segundo plano desde Railway.
+   - No dependen de que el navegador esté abierto.
+
+Notas:
+- En modo SHOPIFY_SYNC_MODE=test los productos se mantienen como borrador con tag AYCOMPRO_TEST.
+- Si Railway reinicia durante un job, el proceso se corta porque esta implementación usa el proceso Node actual; el historial queda en la tabla shopify_sync_runs.

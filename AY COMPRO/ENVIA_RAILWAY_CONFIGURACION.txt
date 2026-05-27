@@ -1,0 +1,43 @@
+CONFIGURACIÓN ENVIA.COM EN RAILWAY
+
+Variables que debes crear en Railway > tu servicio backend > Variables:
+
+ENVIA_ENABLED=true
+ENVIA_ENV=sandbox
+ENVIA_API_TOKEN=PEGA_AQUI_TU_TOKEN_SANDBOX
+ENVIA_SHIPPING_BASE_URL=https://api-test.envia.com
+ENVIA_QUERIES_BASE_URL=https://queries-test.envia.com
+ENVIA_DEFAULT_ORIGIN_ID=opcional_si_ya_tienes_un_origen_guardado_en_envIA
+
+Cuando pases a producción cambia a:
+
+ENVIA_ENV=production
+ENVIA_API_TOKEN=PEGA_AQUI_TU_TOKEN_PRODUCCION
+ENVIA_SHIPPING_BASE_URL=https://api.envia.com
+ENVIA_QUERIES_BASE_URL=https://queries.envia.com
+
+IMPORTANTE:
+- Sandbox y producción usan cuentas/tokens diferentes.
+- El token de sandbox no sirve en producción y el token de producción no sirve en sandbox.
+- Nunca pegues el token en frontend ni en GitHub; solo en Railway Variables.
+
+PASOS PARA SACAR EL TOKEN:
+1. Crea o entra a tu cuenta sandbox de Envia.
+2. Entra al dashboard de sandbox.
+3. Ve a Desarrolladores > Acceso de API.
+4. Presiona Agregar para generar token.
+5. Copia el token y pégalo en Railway como ENVIA_API_TOKEN.
+6. Cuando ya pruebes todo, repite el proceso en la cuenta real de producción.
+
+FLUJO AGREGADO EN ESTA VERSIÓN:
+- Estado nuevo: INCIDENCIA.
+- INCIDENCIA aparece en filtro de pedidos, selector del pedido, dashboard de pedidos principal y versión móvil.
+- SUCURSAL también queda visible en filtros/selectores donde faltaba.
+- En cada pedido aparece botón Generar guía.
+- El botón abre modal con validación del cliente, selección de caja y peso.
+- El backend tiene endpoints base:
+  POST /api/envia/orders/:id/quote
+  POST /api/envia/orders/:id/ship
+
+NOTA TÉCNICA:
+Los endpoints de Envia quedan preparados para sandbox. Si Envia modifica el path exacto de cotización/generación en tu cuenta, solo se ajusta backend/src/services/enviaService.js sin tocar el frontend.

@@ -1,0 +1,16 @@
+V236 - Captura persistente y envío a En proceso
+
+Correcciones:
+- Guardar captura ahora persiste la captura en localStorage por producto.
+- Si actualizas/recargas la página, el producto conserva su captura guardada y el botón queda en verde como Guardado.
+- Los cambios de campos dentro del modal ya no provocan que el modal se reconstruya ni te mande hasta arriba.
+- Cuando sí se reconstruye el modal por acciones necesarias (agregar/quitar paso, cambiar hilo/EVA o leer DST), se conserva el scroll interno.
+- Guardar captura ya no obliga a seleccionar gorra general; solo guarda la captura.
+- Enviar a procesando conserva validación de gorra general y cantidad.
+- El envío ahora manda también datos compatibles con la lógica tradicional de fábrica:
+  cap_id, cap_name, cap_sku, customer_name, design_name, width_mm, height_mm, color_steps_json y sections_json.
+- Al enviarse correctamente, cierra el modal, actualiza el botón a Enviado y el pedido debe aparecer en En proceso.
+- No se modificó base de datos ni endpoints.
+
+Nota:
+- Por seguridad del navegador, los archivos seleccionados (foto/DST/DGT) no pueden persistirse después de refrescar la página. Los datos del pedido sí quedan guardados.

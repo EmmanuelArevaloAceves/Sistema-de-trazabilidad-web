@@ -1,0 +1,23 @@
+V247 - Eliminar pedido en proceso y regresar inventario a Fábrica
+
+Cambios:
+- Se agregó botón rojo "Eliminar" en los pedidos de Fábrica > En proceso.
+- Al eliminar:
+  - borra el pedido de En proceso.
+  - regresa la gorra asignada desde Seguimiento hacia Fábrica.
+  - regresa materiales consumidos automáticamente:
+    - Hilo calculado por puntadas.
+    - EVA calculada por piezas.
+  - elimina apartados, pasos, archivos relacionados y registros del pedido.
+- No permite eliminar desde este flujo pedidos TERMINADOS.
+- Se agregó endpoint:
+  DELETE /api/factory/orders/:id
+- No se modificó estructura de base de datos.
+
+Archivos modificados:
+- backend/src/services/factoryService.js
+- backend/src/controllers/factoryController.js
+- backend/src/routes/factoryRoutes.js
+- frontend/js/factory-common.js
+- frontend/js/factory-order-list.js
+- frontend/css/styles.css

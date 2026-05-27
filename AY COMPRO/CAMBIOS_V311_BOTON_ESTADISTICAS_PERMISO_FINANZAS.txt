@@ -1,0 +1,28 @@
+V311 - Botón de estadísticas y permiso Finanzas/estadísticas
+
+Cambios realizados:
+1. En POS > Pedidos se agregó el botón "Abrir estadísticas" dentro de los filtros.
+2. Al presionar el botón, se abre el cuadro de estadísticas/resumen que se había agregado:
+   - pedidos filtrados
+   - piezas
+   - venta cobrada
+   - deuda pendiente
+   - pagados
+   - desglose por categorías/subcategorías y tallas
+3. Si se vuelve a presionar, el cuadro se cierra.
+4. Se agregó el permiso nuevo en administrador de usuarios:
+   - Finanzas/estadísticas
+   - key: finance_statistics
+5. Si el usuario NO tiene este permiso, no se renderiza el botón ni el cuadro de estadísticas financieras.
+6. También se ocultan del Dashboard POS las métricas monetarias/financieras:
+   - Finanzas pagadas por semana
+   - cuentas y montos
+   - montos vendidos dentro de tooltips o drilldowns
+7. Las métricas operativas sin dinero se siguen mostrando.
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/js/home-sessions.js
+- frontend/css/styles.css
+- backend/src/services/userService.js

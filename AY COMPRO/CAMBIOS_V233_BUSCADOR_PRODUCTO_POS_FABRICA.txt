@@ -1,0 +1,12 @@
+V233 - Corrección buscador Producto POS en Fábrica
+
+Cambios:
+- El buscador de Producto POS en Fábrica ahora consulta hasta 10,000 productos.
+- Si hay texto escrito y los filtros de categoría no encuentran resultados, hace búsqueda global por nombre/SKU/descripción.
+- Ya no se queda limitado al subconjunto de 200 productos.
+- El contador avisa cuando está mostrando resultados de búsqueda global.
+- Se conserva la lógica de filtros cuando sí coinciden.
+- No se modificó base de datos ni endpoints.
+
+Archivo modificado:
+- frontend/js/factory-new-order.js

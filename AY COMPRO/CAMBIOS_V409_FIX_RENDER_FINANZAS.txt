@@ -1,0 +1,9 @@
+V409 - Fix renderizado Finanzas
+
+- Se corrigió el modal de Crear / editar payment account.
+- El formulario ya no se parte en dos columnas globales por la clase .clean-form.
+- Los botones Guardar y Limpiar vuelven a quedar abajo del formulario.
+- Se limitó el ancho real del modal para evitar scroll horizontal y elementos corridos.
+- Se corrigió el tamaño de inputs tipo archivo dentro de Finanzas.
+- Se mantienen los switches tipo Apple para activar/desactivar cuentas.
+- No se tocaron tablas, servicios ni lógica financiera; es un parche visual seguro.

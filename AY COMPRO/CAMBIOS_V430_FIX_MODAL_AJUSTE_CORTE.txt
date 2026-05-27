@@ -1,0 +1,20 @@
+V430 Fix modal Ajuste de corte
+
+Problema corregido:
+- Al presionar + Ajuste de corte salía:
+  Cannot read properties of null (reading 'reset')
+- Causa:
+  El botón llamaba openAdjustmentModal(), pero en el HTML cargado por el navegador no siempre existía #adjustmentForm.
+  Podía pasar por cache, por HTML anterior desplegado o porque el modal no estaba en el DOM al momento del click.
+
+Corrección:
+- Se agregó ensureAdjustmentModal() en frontend/js/finanzas.js.
+- Si el modal #adjustmentForm no existe, JS lo crea/inserta automáticamente en document.body.
+- openAdjustmentModal() ahora valida el formulario antes de hacer reset().
+- bindStatic() asegura que el modal exista y que el submit quede conectado.
+- También se corrigió borrar ajustes desde el detalle:
+  DELETE /api/finance/cycle-adjustments/:id
+
+Validación:
+- node --check en todos los JS.
+- Resultado: 0 errores de sintaxis.

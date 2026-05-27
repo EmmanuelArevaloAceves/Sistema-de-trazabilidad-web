@@ -1,0 +1,14 @@
+V282 - Tag de saldo pendiente en pedidos
+
+Cambios:
+1. Se agregó un nuevo tag visual junto al estado del pedido en el listado/desplegable de pedidos.
+2. El tag calcula: Total a pagar - Total pagado.
+3. Si queda saldo pendiente, aparece en rojo con el texto: FALTA $X.XX.
+4. Si la resta llega a 0 o menos, aparece en verde con $0.00.
+5. El tag se actualiza en vivo al editar el campo Total pagado o al recalcular totales del pedido.
+6. También se agregó el tag al encabezado del detalle de pedidos en teléfono.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/js/phone-pos.js
+- frontend/css/styles.css

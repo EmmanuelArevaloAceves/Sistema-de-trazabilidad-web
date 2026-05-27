@@ -1,0 +1,4 @@
+V192
+- Se integraron los botones Guardar cambios y Agregar producto dentro del grid de edición del pedido.
+- Se eliminó el hueco grande entre los selectores/modales del pedido y los botones.
+- Se conserva el render de miniaturas en cuentas de pago y envíos.

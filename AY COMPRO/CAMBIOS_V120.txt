@@ -1,0 +1,8 @@
+V120 - Corrección carga de estado POS móvil
+
+- POS móvil > Pedidos ahora recarga pedidos con cache-busting para evitar estados viejos.
+- Se normaliza el estado recibido desde API para que CONFIRMADO / EN_CAMINO / etc. no vuelvan visualmente a PENDIENTE.
+- Al aplicar estado se actualiza el estado local y después se vuelve a cargar desde backend.
+- Backend /api/orders ahora responde sin caché.
+- Backend valida estados permitidos y devuelve el estado fresco guardado en MySQL.
+- Setup asegura que orders.status acepte PENDIENTE, CONFIRMADO, PROCESANDO, EN_CAMINO, ENTREGADO, DEVUELTO y CANCELADO.

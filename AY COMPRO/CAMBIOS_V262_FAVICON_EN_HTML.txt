@@ -1,0 +1,37 @@
+V262 - Favicon en todas las páginas HTML
+
+Cambios:
+- Se agregó en cada archivo HTML de frontend la línea:
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=1">
+- Esto asume que el archivo del favicon se colocará en:
+  frontend/assets/favicon.png
+- No se modificó backend ni base de datos.
+- Si el navegador no actualiza el ícono, usar Ctrl + F5 o abrir en incógnito.
+
+Archivos HTML modificados:
+- frontend/accounts.html
+- frontend/add-product.html
+- frontend/dashboard-pedidos.html
+- frontend/fabrica.html
+- frontend/factory-catalogs.html
+- frontend/factory-dashboard.html
+- frontend/factory-finished.html
+- frontend/factory-inventory.html
+- frontend/factory-new-order.html
+- frontend/factory-orders.html
+- frontend/home-sessions.html
+- frontend/home.html
+- frontend/index.html
+- frontend/phone-dashboard.html
+- frontend/phone-factory.html
+- frontend/phone-gallery.html
+- frontend/phone-pos.html
+- frontend/phone-scanner.html
+- frontend/pos.html
+- frontend/pre-index.html
+- frontend/product-qr.html
+- frontend/product.html
+- frontend/reset-password.html
+- frontend/shipping.html
+- frontend/sucursales.html
+- frontend/factory-product-picker.html

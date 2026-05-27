@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0b1c72"/>
+  <title>Ay Compro POS · Sucursales</title>
+  <link href="css/styles.css" rel="stylesheet"/>
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img alt="Ay Compro" class="brand-logo-img" src="assets/logo.png"/></div><div><h1>Ay Compro POS</h1><p>Sucursales e inventario</p></div></div>
+    <div class="nav-title">MÓDULOS</div>
+    <a class="nav-btn iconized" href="pos.html"><span class="nav-emoji">⬅️</span><span class="nav-text">Volver al POS</span></a>
+    <a class="nav-btn iconized active" href="sucursales.html"><span class="nav-emoji">🏬</span><span class="nav-text">Sucursales</span></a>
+    <a class="nav-btn iconized" href="accounts.html"><span class="nav-emoji">🏦</span><span class="nav-text">Cuentas bancarias</span></a>
+    <a class="nav-btn iconized" href="shipping.html"><span class="nav-emoji">📦</span><span class="nav-text">Envíos</span></a>
+  </aside>
+  <main class="main">
+    <header class="topbar"><a class="topbtn home-general" href="home.html">Home general</a><span class="status" id="apiStatus">Conectando...</span><div class="session-chip"><img data-session-photo src="assets/logo.png" alt="Usuario"><span data-session-name>Usuario</span></div></header>
+    <section class="content">
+      <div class="hero"><span class="pill">SUCURSALES</span><h2>Puntos de venta / sucursales</h2><p class="muted">Registra sucursales para que el POS offline exporte inventario y pedidos. Aquí podrás ver métricas por sucursal y métricas unificadas con el POS en línea.</p></div>
+      <div class="card">
+        <div class="products-head"><div><h3>Métricas unificadas</h3><small class="muted">POS en línea + sucursales exportadas desde POS offline</small></div><button class="btn small" id="refreshMetricsBtn" type="button">Actualizar métricas</button></div>
+        <div class="grid grid4" id="unifiedMetricsBox"></div>
+        <details class="sync-details" open><summary>Ver ventas por semana</summary><div id="weeklyMetricsBox"></div></details>
+      </div>
+      <div class="card">
+        <h3>Métricas por sucursal</h3>
+        <div id="branchMetricsBox"><p class="muted">Cargando métricas...</p></div>
+      </div>
+      <div class="card">
+        <h3>Top productos vendidos en sucursales</h3>
+        <div id="branchTopProductsBox"><p class="muted">Cargando productos...</p></div>
+      </div>
+      <div class="grid grid2">
+        <div class="card">
+          <h3 id="branchFormTitle">Agregar sucursal</h3>
+          <form id="branchForm" class="catalog-form">
+            <input type="hidden" id="branchId"/>
+            <div class="field"><label>Nombre</label><input id="branchName" required placeholder="Ej. Sucursal Centro"/></div>
+            <div class="field"><label>Descripción</label><textarea id="branchDescription" rows="4" placeholder="Ej. Punto de venta temporal, bodega, sucursal física..."></textarea></div>
+            <div class="field"><label>Ubicación escrita</label><textarea id="branchLocation" rows="4" placeholder="Ej. Calle, colonia, referencias, ciudad..."></textarea></div>
+            <label class="check-line"><input id="branchActive" type="checkbox" checked/> Sucursal activa</label>
+            <div class="bulkbar"><button class="btn green" type="submit">Guardar sucursal</button><button class="btn dark" type="button" id="branchClearBtn">Limpiar</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Resumen</h3>
+          <div class="grid grid2" id="branchStats"></div>
+          <p class="muted">Cuando en el punto de venta selecciones una sucursal, el pedido se guardará con estado <b>SUCURSAL</b>, quedará ligado a esa sucursal y sus piezas se acumularán en su inventario.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="products-head"><div><h3>Caja, cierres y gastos exportados</h3><small class="muted">Se filtra por la sucursal seleccionada. El cierre TOTAL recalcula sus cierres temporales por semana lunes-domingo.</small></div><button class="btn small" id="refreshCashBtn" type="button">Actualizar caja</button></div>
+        <div id="branchCashBox"><p class="muted">Selecciona una sucursal para ver caja y cierres.</p></div>
+      </div>
+      <div class="card">
+        <div class="products-head"><div><h3>Historial de sincronización offline</h3><small class="muted">Registros del endpoint /api/offline/branch-export.</small></div><button class="btn small" id="refreshSyncLogsBtn" type="button">Actualizar historial</button></div>
+        <div id="branchSyncLogsBox"><p class="muted">Cargando historial...</p></div>
+      </div>
+      <div class="card"><div class="products-head"><div><h3>Sucursales registradas</h3><small class="muted" id="branchesHint"></small></div></div><div id="branchesBox"></div></div>
+      <div class="card"><div class="products-head"><div><h3>Inventario de la sucursal seleccionada</h3><small class="muted">Inventario acumulado desde ventas/exportaciones de sucursal.</small></div><button class="btn red small" id="clearBranchInventoryBtn" type="button">Limpiar inventario</button></div><div id="branchInventoryBox"><p class="muted">Selecciona una sucursal para ver su inventario acumulado.</p></div></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="js/sucursales.js"></script>
+<script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

@@ -1,0 +1,9 @@
+V230 - Puntadas alineado en su lugar
+
+Cambios:
+- El bloque Puntadas ahora inicia arriba junto con Hilo/color y EVA.
+- La caja de puntadas queda en la misma línea visual que los otros selectores.
+- No se tocó lógica, base de datos ni endpoints.
+
+Archivo modificado:
+- frontend/css/styles.css

@@ -1,0 +1,9 @@
+V343 - Estadísticas Shopify en POS
+
+- Corrección del dashboard POS: el contador por estatus ahora incluye SHOPIFY.
+- Se agregó tarjeta resumen "Pedidos Shopify".
+- El desglose de "Pedidos totales" ahora incluye pedidos Shopify.
+- Se agregó panel "Top productos Shopify" dentro de métricas avanzadas.
+- Las métricas Shopify se calculan con pedidos cuyo status local sea SHOPIFY.
+- El backend /dashboard/analytics ahora devuelve shopify_top_products y conteos shopify_count/shopify_total por semana.
+- El botón de status SHOPIFY del dashboard filtra directo los pedidos Shopify.

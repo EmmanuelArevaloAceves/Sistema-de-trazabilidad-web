@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0b1c72"/>
+  <title>Ay Compro - Login</title>
+  <link href="css/styles.css" rel="stylesheet"/>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body class="login-body">
+  <button id="loginThemeToggle" class="theme-toggle login-theme-toggle" type="button" data-theme-toggle aria-pressed="false">🌙 Dark mode</button>
+  <main class="login-wrap">
+    <section class="login-card">
+      <img class="login-logo" src="assets/logo.png" alt="Ay Compro">
+      <h1>AY COMPRO</h1>
+      <form id="loginForm" class="login-form">
+        <label>Correo o usuario
+          <input name="identifier" autocomplete="username" placeholder="usuario@correo.com" required>
+        </label>
+        <label>Contraseña
+          <div class="password-row"><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required><button id="togglePassword" type="button">Mostrar</button></div>
+        </label>
+        <label class="remember-row"><input id="rememberMe" type="checkbox"> <span>Recuérdame</span></label>
+        <label class="recaptcha-local"><input id="recaptchaCheck" type="checkbox"> <span>No soy un robot</span></label>
+        <button class="login-submit" type="submit">Entrar</button>
+        <button class="login-link" id="forgotPassword" type="button">Recuperar contraseña</button>
+        <p id="loginMessage" class="login-message"></p>
+      </form>
+    </section>
+  </main>
+  <div class="ay-watermark">AY COMPRO.COM.MX</div>
+  <script type="module" src="js/login.js"></script>
+<script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

@@ -1,0 +1,12 @@
+V332 - Envia.com generar guía: printSize requerido
+
+Corrección:
+- Al generar guía, Envia requería settings.printSize.
+- Se agregó printSize por default: PAPER_4X6.
+- Se agregó soporte opcional para variables Railway:
+  ENVIA_PRINT_FORMAT=PDF
+  ENVIA_PRINT_SIZE=PAPER_4X6
+
+Notas:
+- Envia acepta combinaciones como PDF + PAPER_4X6, PDF + PAPER_7X4.75, PDF + STOCK_4X6, PNG + PAPER_7X4.75, ZPLII + STOCK_4X6.
+- Para impresora normal se recomienda PDF + PAPER_4X6.

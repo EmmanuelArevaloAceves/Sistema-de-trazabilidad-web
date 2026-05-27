@@ -1,0 +1,16 @@
+V323 - Envia: dirección limpia y autocompletado por CP
+
+Cambios realizados:
+- El modal de Generar guía ya no usa address_line para partir colonia/ciudad/estado.
+- Calle y número se toman únicamente del campo street del cliente.
+- Colonia, ciudad y estado se autocompletan por código postal mediante un endpoint backend.
+- Si el CP no devuelve datos, los campos quedan editables para capturar manualmente.
+- El backend ya no manda address_line como calle ni como colonia a Envia.
+- Se agregó endpoint GET /api/envia/postal/:postalCode para consultar datos de CP.
+
+Archivos modificados:
+- frontend/js/app.js
+- backend/src/config.js
+- backend/src/services/enviaService.js
+- backend/src/controllers/enviaController.js
+- backend/src/routes/enviaRoutes.js

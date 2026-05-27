@@ -1,0 +1,15 @@
+V422 Fix sintaxis finanzas.js
+
+Corrección:
+- Se corrigió el error de consola:
+  Uncaught SyntaxError: Unexpected token 'function'
+- La causa era una duplicación accidental en finanzas.js:
+  async function renderPaymentsScreenasync function renderPaymentsScreen()
+- Se dejó como:
+  async function renderPaymentsScreen()
+- Se validó sintaxis con node --check.
+- Se conserva lo agregado en V421:
+  edición de gastos variables
+  edición de gastos fijos
+  edición de pagos
+  modales cargados con la información existente

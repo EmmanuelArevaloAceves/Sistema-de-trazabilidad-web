@@ -1,0 +1,8 @@
+V168 - Detener sincronización horaria Shopify
+
+Cambios:
+1. El botón Detener sincronización ahora funciona aunque la sincronización haya sido iniciada por el programador automático de Railway.
+2. Se agregó endpoint backend /api/shopify/sync/cancel-active para detener el job activo sin necesitar ID guardado en el navegador.
+3. La pantalla detecta jobs activos desde scheduler-status y runs, guarda el ID activo y habilita el botón Detener.
+4. Si no hay ID en localStorage, intenta cancelar el último job activo en backend.
+5. El texto del programador indica cuando hay una sincronización activa y aclara que el botón también detiene jobs horarios.

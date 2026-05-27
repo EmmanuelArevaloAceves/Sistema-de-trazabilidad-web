@@ -1,0 +1,11 @@
+V406 - Fix Categoría/Auto rama exacta
+
+Cambios:
+1. La automatización de precios/descripción/tallas ahora evalúa la rama por profundidad exacta:
+   subsubsubsubcategoría > subsubsubcategoría > subsubcategoría > subcategoría > categoría.
+2. Una regla hija ya no puede coincidir por accidente con una rama padre.
+3. Si hay varias automatizaciones en la misma rama exacta, se aplica primero la última actualizada/creada.
+4. El indicador de alta de producto muestra si la automatización aplicada fue de rama exacta o una rama superior.
+5. Se ajustó el orden de lectura de category_auto_rules para traer las más recientes primero.
+
+No se tocaron POS, pedidos, inventario, Shopify, Railway, login ni buscador visual.

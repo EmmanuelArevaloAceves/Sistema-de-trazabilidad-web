@@ -1,0 +1,14 @@
+V172 - Shopify sincronización rápida con huella
+
+Cambios:
+- Se agrega tabla shopify_product_sync_state para guardar huellas por producto.
+- Si el producto ya existe y tiene imágenes en Shopify, no toca imágenes.
+- Si el producto ya existe pero no tiene imágenes, intenta subir imágenes válidas.
+- Si el producto es nuevo, lo crea con variantes, imágenes, categoría y colecciones.
+- Si no hay cambios en datos/precio/categoría, solo actualiza stock.
+- Si cambia precio, actualiza variantes/precios y stock.
+- Si cambian datos generales, actualiza solo datos generales y stock.
+- Si cambian categorías, actualiza product_type y colecciones.
+- Conserva subcategoría como categoría principal/product_type y subsub/subsubsub como colecciones.
+
+No requiere variables nuevas en Railway. Solo redeploy.

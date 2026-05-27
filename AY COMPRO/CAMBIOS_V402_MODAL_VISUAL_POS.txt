@@ -1,0 +1,8 @@
+V402 - Ajuste visual del buscador por imagen
+
+- El botón Cerrar del buscador visual ahora es un círculo azul con X al centro.
+- Se quitaron textos largos/paja del panel visual para dejarlo más limpio.
+- En punto de venta de computadora, Buscar por imagen ahora abre una ventana superpuesta/modal.
+- La ventana POS conserva los botones por segmento y resultados; al tocar un resultado abre la ventana normal de venta/agregar al carrito.
+- Se conserva la lógica de búsqueda visual, índice persistente, stock y llave maestra.
+- No se modificó backend, package, Railway, inventario, pedidos, Shopify ni sincronizaciones.

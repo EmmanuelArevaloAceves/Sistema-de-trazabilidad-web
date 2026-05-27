@@ -1,0 +1,5 @@
+Cambios realizados:
+- Se agregaron filtros de Cantidad mín. y Cantidad máx. en Acciones masivas.
+- La vista previa ahora filtra variaciones por talla y por rango de stock/cantidad.
+- Aumentar stock, Cambiar precio y Borrar inventario filtrado respetan el rango de cantidad seleccionado.
+- El botón Despejar también limpia Cantidad mín. y Cantidad máx.

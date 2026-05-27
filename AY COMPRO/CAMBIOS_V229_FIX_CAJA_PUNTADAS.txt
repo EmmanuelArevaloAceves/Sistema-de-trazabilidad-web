@@ -1,0 +1,10 @@
+V229 - Corrección final de caja Puntadas
+
+Cambios:
+- El campo Puntadas queda dentro de su propia caja.
+- Ya no se baja ni se encima con el contenedor.
+- Se conserva Hilo/color y EVA como estaban funcionando con HEX visual.
+- No se modificó base de datos ni endpoints.
+
+Archivo modificado:
+- frontend/css/styles.css

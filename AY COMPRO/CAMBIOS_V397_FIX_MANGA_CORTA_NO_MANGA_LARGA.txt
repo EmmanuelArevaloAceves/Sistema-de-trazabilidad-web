@@ -1,0 +1,8 @@
+V397 - Buscador visual
+
+- Corrige clasificación de playera manga corta que caía como manga larga.
+- Se recalculó longSleeveScore para exigir exceso lateral bajo real, no solo torso/laterales.
+- Se fortaleció shortSleeveScore con hombros, mangas superiores y torso.
+- Clasificación primero: manga corta se decide antes cuando su firma es clara.
+- Se penalizan productos de manga larga cuando la foto fue clasificada como manga corta.
+- No se tocaron Railway, backend, package.json, BD, bucket, pedidos ni sincronizaciones.

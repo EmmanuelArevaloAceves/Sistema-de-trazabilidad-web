@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370"><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0b1c72"/><title>Ay Compro | Procesos de inventario</title><link href="css/styles.css" rel="stylesheet"/><script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body><div class="app factory-page"><aside class="sidebar"><div class="brand"><div class="logo"><img alt="Ay Compro" class="brand-logo-img" src="assets/logo.png"/></div><div><h1>Ay Compro</h1><p>Inventario</p></div></div><div class="nav-title">FÁBRICA</div><a class="nav-btn page-link" href="factory-dashboard.html">📊 Dash fábrica</a><a class="nav-btn page-link" href="factory-new-order.html">➕ Nuevo pedido</a><a class="nav-btn page-link" href="factory-product-picker.html">🔎 Producto POS</a><a class="nav-btn page-link" href="factory-orders.html">📄 En proceso</a><a class="nav-btn page-link" href="factory-finished.html">✅ Terminados</a><a class="nav-btn active page-link" href="factory-inventory.html">📦 Inventario</a><a class="nav-btn page-link" href="factory-catalogs.html">🎨 Catálogos</a></aside><main class="main"><header class="topbar"><button id="sidebarToggle" class="sidebar-toggle" type="button" title="Menú">☰</button><div class="master"><input placeholder="Procesos de inventario"/></div><span class="status" id="apiStatus">Conectando...</span><a class="topbtn" href="factory-dashboard.html">Dash</a></header><section class="content"><div class="hero"><span class="pill">CONTROL INTERNO</span><h2>Procesos de inventario</h2></div><div class="card"><div class="factory-tabs compact"><button class="factory-tab active" data-kind="caps">Gorras</button><button class="factory-tab" data-kind="threads">Hilo</button><button class="factory-tab" data-kind="evas">EVA</button><button class="factory-tab" data-kind="moves">Historial</button></div><div id="inventoryList" class="factory-list large"></div></div></section></main></div><div id="toastContainer"></div><script type="module" src="js/factory-sidebar.js"></script><script type="module" src="js/factory-inventory.js"></script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body></html>

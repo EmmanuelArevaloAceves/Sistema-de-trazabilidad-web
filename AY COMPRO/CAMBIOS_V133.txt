@@ -1,0 +1,8 @@
+V133
+- Agregado Productos > Imágenes masivas.
+- POST /api/products/bulk-images asigna fotos por nombre exacto del producto.
+- Producto.jpg = foto 1, Producto 2.jpg = foto 2, Producto 3.jpg = foto 3.
+- Agregado Productos > Sincronización Shopify.
+- Programación diaria/semanal/mensual con hora exacta.
+- Preparado inventario con stock > 0 y recepción futura de pedidos Shopify.
+- La conexión real con Shopify queda pendiente de credenciales/API.

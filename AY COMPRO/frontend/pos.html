@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Ay Compro | POS</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo"><img alt="Ay Compro" class="brand-logo-img" src="assets/logo.png"/></div><div><h1>Ay Compro POS</h1><p>Ventas, pedidos e inventario</p></div></div>
+<div class="nav-title">MÓDULOS</div>
+<button class="nav-btn active" data-view="dashboard" title="Dashboard"><span class="nav-emoji">🏠</span><span class="nav-text">Dashboard</span></button>
+<button class="nav-btn" data-toggle="ventas" title="POS / pedidos"><span class="nav-emoji">🛒</span><span class="nav-text">POS / pedidos</span><span class="nav-caret">⌄</span></button>
+<div class="subnav open" id="ventas"><a class="iconized" data-view="pos" href="#"><span class="nav-emoji">🛒</span><span class="nav-text">Punto de venta</span></a><a class="iconized" data-view="orders" href="#"><span class="nav-emoji">📋</span><span class="nav-text">Pedidos</span></a><a class="iconized" data-view="customers" href="#"><span class="nav-emoji">👥</span><span class="nav-text">Clientes</span></a><a class="iconized" data-view="drivers" href="#"><span class="nav-emoji">🚌</span><span class="nav-text">Choferes</span></a><a class="iconized" href="accounts.html"><span class="nav-emoji">🏦</span><span class="nav-text">Cuentas bancarias</span></a><a class="iconized" href="shipping.html"><span class="nav-emoji">📦</span><span class="nav-text">Envíos</span></a><a class="iconized" data-view="shippingBoxes" href="#"><span class="nav-emoji">📦</span><span class="nav-text">Cajas</span></a><a class="iconized" href="sucursales.html"><span class="nav-emoji">🏬</span><span class="nav-text">Sucursales</span></a><a class="iconized" data-view="fiscal" href="#"><span class="nav-emoji">🧾</span><span class="nav-text">RFC / Facturación</span></a><a class="iconized" data-view="movements" href="#"><span class="nav-emoji">🔁</span><span class="nav-text">Movimientos</span></a></div>
+<button class="nav-btn" data-toggle="productosNav" title="Productos"><span class="nav-emoji">📦</span><span class="nav-text">Productos</span><span class="nav-caret">⌄</span></button>
+<div class="subnav open" id="productosNav"><a class="iconized" data-view="products" href="#"><span class="nav-emoji">📦</span><span class="nav-text">Listado de productos</span></a><a class="iconized" href="add-product.html"><span class="nav-emoji">➕</span><span class="nav-text">Agregar producto</span></a><a class="iconized" data-view="catalogs" href="#"><span class="nav-emoji">🗂️</span><span class="nav-text">Categorías</span></a><a class="iconized" data-view="categorySizes" href="#"><span class="nav-emoji">📏</span><span class="nav-text">Categoría / Auto</span></a><a class="iconized" data-view="brands" href="#"><span class="nav-emoji">🏷️</span><span class="nav-text">Marcas</span></a><a class="iconized" data-view="bulk" href="#"><span class="nav-emoji">⚙️</span><span class="nav-text">Acciones masivas</span></a><a class="iconized" data-view="scan" href="#"><span class="nav-emoji">🔳</span><span class="nav-text">Lectura SKU / QR</span></a><a class="iconized" data-view="importExcel" href="#"><span class="nav-emoji">📥</span><span class="nav-text">Importar Excel</span></a><a class="iconized" data-view="massImages" href="#"><span class="nav-emoji">🖼️</span><span class="nav-text">Imágenes masivas</span></a><a class="iconized" data-view="shopifySync" href="#"><span class="nav-emoji">🔄</span><span class="nav-text">Sincronización Shopify</span></a></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="sidebarToggle" class="sidebar-toggle" type="button" title="Menú">☰</button><div class="master"><input id="masterSearch" placeholder="Buscar en toda la base: productos, clientes, pedidos, SKU"/><div class="master-results" id="masterResults"></div></div><span class="status" id="apiStatus">Conectando...</span><a class="topbtn home-general" href="home.html">Home general</a><div class="session-chip"><img data-session-photo src="assets/logo.png" alt="Usuario"><span data-session-name>Emmanuel Arevalo</span></div></header>
+<section class="content">
+<div class="view active" id="dashboard"><div class="hero"><span class="pill">CENTRO DE OPERACIÓN</span><h2>POS unificado</h2><p class="muted">Panel central de ventas e inventario.</p></div><div class="grid grid3" id="stats"></div>
+        <div id="dashboardAnalytics" class="dashboard-analytics"></div></div>
+<div class="view" id="addProduct"><div class="hero"><span class="pill">ALTA DE PRODUCTO</span><h2>Agregar producto</h2><p class="muted">Alta rápida de productos.</p><a class="btn" href="add-product.html">Abrir alta de productos</a></div></div>
+<div class="view" id="products">
+<div class="hero"><span class="pill">CATÁLOGO</span><h2>Productos</h2><p class="muted">Da clic en un producto para editarlo.</p></div>
+<div class="card"><h3>Buscador de productos</h3><div class="filters"><div class="field"><label>Categoría</label><select id="fCategory"></select></div><div class="field"><label>Subcategoría</label><select id="fSubcategory"></select></div><div class="field"><label>Subsubcategoría</label><select id="fSubsubcategory"></select></div><div class="field"><label>Subsubsubcategoría</label><select id="fSubsubsubcategory"></select></div><div class="field"><label>Subsubsubsubcategoría</label><select id="fSubsubsubsubcategory"></select></div><div class="field"><label>Precio min</label><input id="fMin" type="number"/></div><div class="field"><label>Precio max</label><input id="fMax" type="number"/></div><div class="field"><label>Piezas min</label><input id="fQtyMin" min="0" type="number" placeholder="Ej. 1"/></div><div class="field"><label>Piezas max</label><input id="fQtyMax" min="0" type="number" placeholder="Ej. 20"/></div><div class="field"><label>Nombre/SKU</label><input id="fSearch" placeholder="Nombre, SKU, descripción"/></div><div class="field"><label>Fecha inicial</label><input id="fFrom" type="date"/></div><div class="field"><label>Fecha final</label><input id="fTo" type="date"/></div><div class="field"><label>Ancho img principal px</label><input id="fImgW" min="1" type="number" placeholder="Ej. 1080"/></div><div class="field"><label>Alto img principal px</label><input id="fImgH" min="1" type="number" placeholder="Ej. 1350"/></div><label class="field checkbox-field image-size-invert"><span>Medida inversa</span><small>Devolver los que NO tienen esa medida</small><input id="fImgNot" type="checkbox"/></label><button class="btn" id="applyFilters">Aplicar filtros</button><button class="btn visual-search-open" id="visualSearchOpenBtn" type="button">📷 Detectar semejantes por imagen</button></div></div>
+<div class="card visual-search-panel" id="visualSearchPanel" hidden>
+  <div class="visual-search-head">
+    <h3>Buscar por imagen</h3>
+    <button class="visual-close-btn" id="visualSearchCloseBtn" type="button" aria-label="Cerrar búsqueda visual">×</button>
+  </div>
+  <div class="visual-search-actions">
+    <label class="btn visual-search-file-label">📸 Tomar foto / subir imagen<input id="visualSearchInput" type="file" accept="image/*" capture="environment" hidden></label>
+    <div class="field visual-search-text-field"><label>Texto opcional</label><input id="visualSearchText" placeholder="Ej. Chicago Bulls, Yankees, G5, placa..."></div>
+    <button class="btn soft" id="visualSearchClearBtn" type="button">Limpiar</button>
+  </div>
+  <div class="visual-segment-actions" id="visualSegmentActions">
+    <button class="btn visual-segment-btn" data-visual-mode="longSleeve" type="button">👕 Manga larga</button>
+    <button class="btn visual-segment-btn" data-visual-mode="shortSleeve" type="button">👕 Manga corta</button>
+    <button class="btn visual-segment-btn" data-visual-mode="cap" type="button">🧢 Gorra</button>
+    <button class="btn visual-segment-btn" data-visual-mode="jersey" type="button">🏀 Jersey</button>
+    <button class="btn visual-segment-btn" data-visual-mode="juvenile" type="button">🧒 Juvenil</button>
+  </div>
+  <div class="visual-search-status" id="visualSearchStatus">Sube una foto y elige una categoría.</div>
+  <div class="visual-search-layout">
+    <div class="visual-search-query"><div class="visual-query-preview" id="visualSearchPreview">📷</div></div>
+    <div class="visual-search-results" id="visualSearchResults"><div class="visual-empty">Sin resultados todavía.</div></div>
+  </div>
+</div>
+<div class="card"><div class="products-head products-head-compact"><div><h3>Tabla de productos</h3><small id="productsCountHint"></small></div><div class="products-top-tools"><div id="productPagination" class="pagination-bar"></div><div class="product-shopify-bulk-actions"><button class="btn green" id="exportFilteredImagesZipBtn" type="button">🖼️ Exportar fotos filtradas</button><button class="btn soft" id="shopifySyncFilteredBtn" type="button">🔄 Shopify filtrados</button><button class="btn green" id="shopifyPublishFilteredBtn" type="button">✅ Publicar filtrados</button><button class="btn" id="shopifyDraftFilteredBtn" type="button">📝 Borrador filtrados</button><button class="btn" data-view="addProduct">+ Agregar nuevo producto</button></div></div></div><div class="table-wrap"><table class="table"><thead><tr><th>SL#</th><th>Producto</th><th>Categoría</th><th>Color</th><th>Tallas</th><th>Stock</th><th>Precio</th><th>SKU base</th><th>Acciones</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+</div>
+<div class="view" id="catalogs">
+<div class="hero"><span class="pill">CATÁLOGOS GUIADOS</span><h2>Categorías, subcategorías, subsubcategorías, subsubsubcategorías y subsubsubsubcategorías</h2><p class="muted">Vista guiada: categoría → subcategoría → subsubcategoría → subsubsubcategoría → subsubsubsubcategoría.</p></div>
+<div class="grid grid2">
+<div class="card"><h3>Crear categoría</h3><form class="catalog-form" data-table="categories"><div class="field"><label>Nombre de categoría</label><input name="name" placeholder="Ej. Gorras" required=""/></div><button class="btn">Guardar categoría</button></form></div>
+<div class="card"><h3>Crear niveles anidados</h3><form class="catalog-form" data-table="subcategories"><div class="field"><label>Categoría padre</label><select id="catParent" name="category_id" required=""></select></div><div class="field"><label>Nueva subcategoría</label><input name="name" placeholder="Ej. Placa" required=""/></div><button class="btn">Guardar subcategoría</button></form><hr class="sep"/><form class="catalog-form" data-table="subsubcategories"><div class="field"><label>Categoría</label><select id="catForSubSub"></select></div><div class="field"><label>Subcategoría padre</label><select id="subcatParent" name="subcategory_id" required=""></select></div><div class="field"><label>Nueva subsubcategoría</label><input name="name" placeholder="Ej. Gamuza" required=""/></div><button class="btn">Guardar subsubcategoría</button></form><hr class="sep"/><form class="catalog-form" data-table="subsubsubcategories"><div class="field"><label>Categoría</label><select id="catForSubSubSub"></select></div><div class="field"><label>Subcategoría</label><select id="subcatForSubSubSub"></select></div><div class="field"><label>Subsubcategoría padre</label><select id="subsubcatParent" name="subsubcategory_id" required=""></select></div><div class="field"><label>Nueva subsubsubcategoría</label><input name="name" placeholder="Ej. Placa" required=""/></div><button class="btn">Guardar subsubsubcategoría</button></form><hr class="sep"/><form class="catalog-form" data-table="subsubsubsubcategories"><div class="field"><label>Categoría</label><select id="catForSubSubSubSub"></select></div><div class="field"><label>Subcategoría</label><select id="subcatForSubSubSubSub"></select></div><div class="field"><label>Subsubcategoría</label><select id="subsubcatForSubSubSubSub"></select></div><div class="field"><label>Subsubsubcategoría padre</label><select id="subsubsubcatParent" name="subsubsubcategory_id" required=""></select></div><div class="field"><label>Nueva subsubsubsubcategoría</label><input name="name" placeholder="Ej. Edición especial" required=""/></div><button class="btn">Guardar subsubsubsubcategoría</button></form></div>
+</div>
+<div class="card"><h3>Árbol de categorías actual</h3><div class="catalog-tree" id="catalogTree"></div></div>
+</div>
+<div class="view" id="categorySizes">
+<div class="hero"><span class="pill">AUTOMATIZACIÓN</span><h2>Categoría / auto</h2><p class="muted">Configura tallas, precios y descripciones automáticas por rama. La regla más específica gana.</p></div>
+<div class="grid grid2">
+<div class="card"><h3>Nueva automatización</h3><form id="categorySizeForm">
+<div class="field"><label>Categoría</label><select id="ruleCategory" required=""></select></div>
+<div class="field"><label>Subcategoría opcional</label><select id="ruleSubcategory"></select></div>
+<div class="field"><label>Subsubcategoría opcional</label><select id="ruleSubsubcategory"></select></div>
+<div class="field"><label>Subsubsubcategoría opcional</label><select id="ruleSubsubsubcategory"></select></div>
+<div class="field"><label>Subsubsubsubcategoría opcional</label><select id="ruleSubsubsubsubcategory"></select></div>
+<div class="field"><label>Talla permitida</label><select id="ruleSize" required=""></select></div>
+<div class="field"><label>Subtalla opcional</label><select id="ruleSubSize"></select></div>
+<div class="auto-rule-divider"><span>Datos automáticos opcionales</span></div>
+<div class="field"><label>Identificador de descripción / regla</label><input id="ruleAutoIdentifier" placeholder="Ej. Gorras placa mayoreo" /></div>
+<div class="field"><label>Precio base automático</label><input type="number" step="0.01" id="ruleAutoBasePrice" placeholder="Ej. 400" /></div>
+<div class="field"><label>Precio de descuento automático</label><input type="number" step="0.01" id="ruleAutoDiscountPrice" placeholder="Ej. 350" /></div>
+<div class="field"><label>Precio mayorista automático</label><input type="number" step="0.01" id="ruleAutoWholesalePrice" placeholder="Ej. 300" /></div>
+<div class="field" style="grid-column:1/-1"><label>Descripción automática completa</label><textarea id="ruleAutoDescription" rows="5" placeholder="Descripción que se llenará automáticamente al crear productos de esta rama."></textarea></div>
+<button class="btn">Guardar categoría/auto</button>
+</form></div>
+<div class="card"><h3>Jerarquía</h3><p class="muted">El sistema usa la rama más baja disponible. Si hay una automatización en subsubsubsubcategoría, ignora la de categoría, subcategoría y niveles intermedios.</p></div>
+</div>
+<div class="card"><h3>Automatizaciones actuales</h3><div class="table-wrap" id="categorySizeRows"></div><div class="table-wrap" id="categoryAutoRows"></div></div>
+</div>
+<div class="view" id="bulk">
+<div class="hero"><span class="pill">MASIVO</span><h2>Acciones masivas por categoría</h2><p class="muted">Filtra antes de aplicar cambios masivos.</p></div>
+<div class="card"><div class="filters"><div class="field"><label>Categoría</label><select id="bCategory"></select></div><div class="field"><label>Subcategoría</label><select id="bSubcategory"></select></div><div class="field"><label>Subsubcategoría</label><select id="bSubsubcategory"></select></div><div class="field"><label>Subsubsubcategoría</label><select id="bSubsubsubcategory"></select></div><div class="field"><label>Subsubsubsubcategoría</label><select id="bSubsubsubsubcategory"></select></div><div class="field"><label>Talla</label><select id="bSize"></select></div><div class="field"><label>Cantidad mín.</label><input id="bMinQty" min="0" type="number" placeholder="Mín"/></div><div class="field"><label>Cantidad máx.</label><input id="bMaxQty" min="0" type="number" placeholder="Máx"/></div><div class="field"><label>Cantidad a sumar</label><input id="bAmount" min="1" type="number" value="1"/></div><button class="btn green" id="bulkIncrease">Aumentar stock</button><button class="btn yellow" id="bulkPrice">Cambiar precio</button><button class="btn yellow" id="bulkWholesalePrice">Cambiar precio mayorista</button><button class="btn red" id="bulkClear">Borrar inventario filtrado</button><button class="btn dark" type="button" id="bulkExportPhotos">Exportar fotos</button><button class="btn" type="button" id="bulkReset">Despejar</button></div><div class="bulk-category-move-box"><h3>Cambiar categoría de productos seleccionados</h3><p class="muted">Selecciona productos en la vista previa. Puedes elegir cualquier nivel; si eliges una subcategoría/subsubcategoría de otra rama, el sistema ajusta automáticamente sus categorías padre.</p><div class="filters"><div class="field"><label>Nueva categoría</label><select id="bulkMoveCategory"></select><button class="btn small bulk-branch-open" type="button" data-bulk-branch-select="bulkMoveCategory">🔎 Ver ramas</button></div><div class="field"><label>Nueva subcategoría</label><select id="bulkMoveSubcategory"></select><button class="btn small bulk-branch-open" type="button" data-bulk-branch-select="bulkMoveSubcategory">🔎 Ver ramas</button></div><div class="field"><label>Nueva subsubcategoría</label><select id="bulkMoveSubsubcategory"></select><button class="btn small bulk-branch-open" type="button" data-bulk-branch-select="bulkMoveSubsubcategory">🔎 Ver ramas</button></div><div class="field"><label>Nueva subsubsubcategoría</label><select id="bulkMoveSubsubsubcategory"></select><button class="btn small bulk-branch-open" type="button" data-bulk-branch-select="bulkMoveSubsubsubcategory">🔎 Ver ramas</button></div><div class="field"><label>Nueva subsubsubsubcategoría</label><select id="bulkMoveSubsubsubsubcategory"></select><button class="btn small bulk-branch-open" type="button" data-bulk-branch-select="bulkMoveSubsubsubsubcategory">🔎 Ver ramas</button></div><button class="btn blue" type="button" id="bulkChangeCategory" disabled>Cambiar</button></div></div><h3>Vista previa de variaciones afectadas</h3><div class="table-wrap" id="bulkPreview"></div></div>
+</div>
+<div class="view" id="scan">
+<div class="hero"><span class="pill">LECTOR</span><h2>Registro de cantidades por SKU / QR</h2><p class="muted">Scanner físico: procesa con Enter. Cámara: activa el visor y apunta al QR.</p></div>
+<div class="grid grid2"><form class="card" id="scanForm"><h3>Escanear con scanner físico</h3><div class="field"><label>Lectura automática</label><input autocomplete="off" id="scanText" placeholder="Escanea o escribe SKU-CANTIDAD"/></div><label class="checkline"><input id="scanBulkMode" type="checkbox"/> Usar cantidad manual para cada escaneo</label><input class="inline-input qty-input" id="scanBulkQty" min="1" type="number" value="1"/><p class="muted">Sin Enter: el lector procesa automáticamente al terminar de entrar el SKU.</p><hr class="sep"/><h3>Escanear con cámara</h3><div class="camera-box hidden" id="cameraBox"><video id="qrVideo" muted="" playsinline=""></video><canvas class="hidden" id="qrCanvas"></canvas><p class="muted" id="cameraMsg">Presiona iniciar cámara.</p></div><div class="bulkbar"><button class="btn green" id="startCamera" type="button">Iniciar cámara</button><button class="btn red" id="stopCamera" type="button">Detener</button></div></form><div class="card"><h3>Resultado</h3><div class="muted" id="scanResult">Sin lecturas.</div><h3>Errores de lectura</h3><div class="muted" id="scanErrors">Sin errores.</div></div></div>
+</div>
+<div class="view" id="pos">
+<div class="hero"><span class="pill">VENTA</span><h2>Punto de venta</h2><p class="muted">Genera pedidos internos o de venta y descuenta inventario.</p></div><div class="grid grid2"><div class="card"><h3>Productos rápidos</h3><div class="filters pos-search"><div class="field"><label>Buscar producto</label><input id="posSearch" placeholder="Nombre, SKU, categoría"/></div><div class="field"><label>Categoría</label><select id="posCategory"></select></div><div class="field"><label>Subcategoría</label><select id="posSubcategory"></select></div><div class="field"><label>Subsubcategoría</label><select id="posSubsubcategory"></select></div><div class="field"><label>Subsubsubcategoría</label><select id="posSubsubsubcategory"></select></div><div class="field"><label>Subsubsubsubcategoría</label><select id="posSubsubsubsubcategory"></select></div><button class="btn" id="posApplyFilters">Buscar</button><button class="btn visual-search-open" id="posVisualSearchOpenBtn" type="button">📷 Buscar por imagen</button></div><div class="qr-quick"><h3>Subir por scanner/QR</h3><label class="checkline"><input id="posScanBulk" type="checkbox"/> Usar cantidad manual</label><input class="inline-input qty-input" id="posScanQty" min="1" type="number" value="1"/><input id="posScanInput" placeholder="Escanea SKU/QR; se procesa automático"/><div class="qr-panel compact" id="posCameraPanel">
+<div class="bulkbar"><button class="btn small" id="startPosCamera" type="button">Abrir cámara QR</button><button class="btn dark small" id="stopPosCamera" type="button">Cerrar cámara</button><label class="btn small ghost">Subir imagen QR<input accept="image/*" hidden="" id="posQrImage" type="file"/></label></div>
+<div class="camera-box small hidden" id="posQrCameraBox"><video class="qr-video" id="posQrVideo" muted="" playsinline=""></video><canvas class="hidden" id="posQrCanvas"></canvas><p class="muted" id="posCameraMsg">Puedes usar scanner físico, cámara o subir imagen.</p></div>
+</div></div><div class="grid grid3" id="posProducts"></div></div><div class="card"><h3>Carrito</h3><div class="field customer-picker-field">
+<label>Cliente</label>
+<div class="customer-combobox" id="posCustomerPicker">
+  <input id="posCustomerSearch" autocomplete="off" placeholder="Buscar por nombre o teléfono..." type="text"/>
+  <input id="posCustomer" type="hidden" value=""/>
+  <button class="customer-clear" id="clearPosCustomer" type="button" title="Cliente ambulante">×</button>
+  <div class="customer-options hidden" id="posCustomerOptions"></div>
+</div>
+<small class="muted" id="posCustomerHint">Cliente ambulante</small>
+</div><div class="field"><label>Chofer</label><select id="posDriver"></select><small class="muted driver-truck-hint" id="posDriverTruckHint">Sin chofer seleccionado</small></div><div class="field"><label>Método de envío</label><select id="posShipping"></select></div><div class="field"><label>Sucursal</label><select id="posBranch"><option value="">Venta normal / sin sucursal</option></select><small class="muted">Si eliges sucursal, el pedido se guarda como SUCURSAL e inventario de sucursal.</small></div><div class="field"><label>Cuenta de pago</label><select id="posPayment"></select></div><div id="posMasterKeyBox"></div><button class="btn yellow wide" id="applyWholesalePriceBtn" type="button">🏷️ Precio de mayoristas</button><div id="cartBox">No hay artículos agregados.</div><div class="cart-extras" id="cartExtras">
+<div class="field"><label>IVA</label><select id="posTaxMode"><option value="0">Sin IVA</option><option value="16">IVA 16%</option></select></div>
+<div class="field"><label>Descuento extra</label><div class="inline-fields"><select id="posDiscountType"><option value="amount">$ cantidad</option><option value="percent">% porcentaje</option></select><input id="posDiscountValue" min="0" step="0.01" type="number" value="0"/></div></div>
+</div><div class="bulkbar"><button class="btn green" id="createOrder">Crear pedido pendiente</button><button class="btn red" id="clearCart">Vaciar carrito</button></div></div></div>
+</div>
+<div class="view" id="orders">
+<div class="hero"><span class="pill">PEDIDOS</span><h2>Dashboard de pedidos</h2><p class="muted">Filtra y revisa el detalle de cada pedido.</p></div>
+<div class="card controls-card orders-dashboard-filters"><h3>Filtro de pedidos</h3>
+  <div class="filters orders-filter orders-filter-expanded">
+    <div class="field"><label>Estado del pedido</label><select id="orderStatusFilter"><option value="">Todos los estados</option><option value="PENDIENTE">Pendiente</option><option value="CONFIRMADO">Confirmado</option><option value="PROCESANDO">Procesando</option><option value="EN_CAMINO">En camino</option><option value="ENTREGADO">Entregado</option><option value="DEVUELTO">Devuelto</option><option value="CANCELADO">Cancelado</option><option value="SUCURSAL">Sucursal</option><option value="INCIDENCIA">Incidencia</option><option value="SHOPIFY">Shopify</option></select></div>
+    <div class="field"><label>Estado de pago</label><select id="orderPaymentFilter"><option value="ALL">Todos</option><option value="PAID">Pagado</option><option value="UNPAID">No pagado</option></select></div>
+    <div class="field"><label>Fecha inicial</label><input type="date" id="orderStartDateFilter"></div>
+    <div class="field"><label>Fecha final</label><input type="date" id="orderEndDateFilter"></div>
+    <div class="field"><label>Cliente</label><input id="orderClientFilter" placeholder="Nombre, teléfono o #pedido"></div>
+    <div class="field"><label>Deuda desde</label><input type="number" min="0" step="0.01" id="orderDebtMinFilter" placeholder="$0.00"></div>
+    <div class="field"><label>Deuda hasta</label><input type="number" min="0" step="0.01" id="orderDebtMaxFilter" placeholder="$9999.00"></div>
+  </div>
+  <div class="orders-period-actions">
+    <button class="btn small" type="button" data-orders-period="week">Semana</button>
+    <button class="btn small" type="button" data-orders-period="month">Mes</button>
+    <button class="btn small" type="button" data-orders-period="six">6 meses</button>
+    <button class="btn small" type="button" data-orders-period="year">Anual</button>
+    <button class="btn" id="orderFilterBtn">Aplicar filtro</button>
+    <button class="btn green" id="orderToggleStatsBtn" type="button" data-finance-statistics-only>Abrir estadísticas</button>
+    <label class="checkline shopify-project-only-wrap"><input id="shopifyProjectOnlyOrders" type="checkbox"> Solo proyectar pedidos Shopify sin descontar inventario</label><button class="btn shopify-sync-btn" id="syncShopifyOrdersBtn" type="button">🛍️ Sincronizar Shopify</button>
+    <button class="btn dark" id="orderClearFilterBtn">Limpiar</button>
+  </div>
+</div>
+<div class="card orders-summary-card hidden" id="ordersStatsPanel" data-finance-statistics-only><div id="ordersPeriodSummary"></div></div>
+<div class="card"><div class="table-wrap" id="orderRows"></div></div>
+</div>
+<div class="view" id="customers">
+<div class="hero"><span class="pill">CLIENTES</span><h2>Clientes</h2><p class="muted">Registra, busca y edita clientes. Puedes asociar un chofer a cada cliente.</p></div>
+<div class="grid grid2">
+<div class="card"><h3>Agregar / editar cliente</h3><form class="clean-form" id="customerForm"><input id="customerId" name="id" type="hidden"/><div class="field"><label>Nombre</label><input name="name" placeholder="Nombre completo o negocio" required=""/></div><div class="field"><label>Chofer asociado</label><select id="customerDriver" name="driver_id"></select></div><div class="field"><label>Calle</label><input name="street" placeholder="Calle"/></div><div class="field"><label>Dirección / colonia / ciudad</label><input name="address_line" placeholder="Colonia, ciudad, referencias"/></div><div class="field"><label>CP</label><input name="postal_code" placeholder="Código postal"/></div><div class="field"><label>Teléfono</label><input name="phone" placeholder="Número de contacto"/></div><div class="field"><label>Correo</label><input name="email" placeholder="correo@ejemplo.com" type="email"/></div><div class="field"><label>Notas</label><textarea name="notes" placeholder="Notas internas"></textarea></div><button class="btn green">Guardar cliente</button><button class="btn dark" id="clearCustomerForm" type="button">Limpiar</button></form></div>
+<div class="card"><h3>Clientes registrados</h3><div class="field"><label>Buscar cliente</label><input id="customerSearch" placeholder="Nombre, teléfono, correo"/></div><div id="customerRows"></div></div>
+</div>
+</div>
+<div class="view" id="drivers"><div class="hero"><span class="pill">LOGÍSTICA</span><h2>Choferes de autobús</h2><p class="muted">Crea, edita y revisa los choferes que se pueden ligar a clientes y pedidos.</p></div><div class="grid grid2"><div class="card"><h3 id="driverFormTitle">Nuevo chofer</h3><form class="clean-form" id="driverForm"><input id="driverId" name="id" type="hidden"/><div class="field"><label>Nombre del chofer</label><input name="driver_name" required=""/></div><div class="field"><label>Camión</label><input name="bus_name" placeholder="Ej. Tour Rivera"/></div><div class="field"><label>Cajón</label><input name="truck_box" placeholder="Ej. 4"/></div><div class="field"><label>Teléfono</label><input name="phone" placeholder="3312345678"/></div><button class="btn green">Guardar chofer</button><button class="btn dark" id="clearDriverForm" type="button">Limpiar</button></form></div><div class="card"><h3>Choferes registrados</h3><p class="muted">Da click en editar para actualizar nombre, camión, cajón o teléfono.</p><div id="driverRows"></div></div></div></div>
+<div class="view" id="fiscal"><div class="hero"><span class="pill">FACTURACIÓN</span><h2>RFC y datos fiscales</h2><p class="muted">Registra datos fiscales de clientes.</p></div><div class="grid grid2"><div class="card"><h3>Nuevo RFC</h3><form class="billing-form clean-form" id="billingForm"><input type="hidden" id="billingId" name="id"/><div class="field"><label>Cliente asociado</label><select id="billingCustomer" name="customer_id"></select></div><div class="field"><label>Razón social</label><input name="business_name" required=""/></div><div class="field"><label>RFC</label><input name="rfc" required=""/></div><div class="field"><label>Régimen fiscal</label><input name="fiscal_regime" placeholder="Ej. 601 General de Ley"/></div><div class="field"><label>Uso CFDI</label><input name="cfdi_use" placeholder="Ej. G03"/></div><div class="field"><label>CP fiscal</label><input name="postal_code"/></div><div class="field"><label>Correo</label><input name="email" type="email"/></div><div class="field"><label>Teléfono</label><input name="phone"/></div><div class="field"><label>PDF real del CIF</label><input id="billingCifPdfFile" type="file" accept="application/pdf,.pdf"/><small id="billingCifPdfCurrent" class="muted">Sin PDF adjunto.</small></div><div class="field"><label>Calle</label><input name="street"/></div><div class="field"><label>No. exterior</label><input name="exterior_number"/></div><div class="field"><label>Colonia</label><input name="neighborhood"/></div><div class="field"><label>Municipio</label><input name="municipality"/></div><div class="field"><label>Estado</label><input name="state"/></div><div class="form-actions-inline"><button class="btn" id="billingSaveBtn" type="submit">Guardar RFC</button><button class="btn dark" id="billingClearBtn" type="button">Limpiar</button></div></form></div><div class="card"><h3>RFC registrados</h3><div id="billingRows"></div></div></div></div>
+<div class="view" id="brands"><div class="hero"><span class="pill">MARCAS</span><h2>Marcas</h2><p class="muted">CRUD de marcas con nombre, foto y link opcional.</p></div><div class="grid grid2"><div class="card"><h3>Nueva marca</h3><form class="clean-form" id="brandForm"><div class="field"><label>Nombre de marca</label><input name="name" required=""/></div><div class="field"><label>Link opcional</label><input name="link_url" placeholder="https://..."/></div><div class="field"><label>Foto / URL</label><input name="image_url" placeholder="/uploads/... o https://..."/></div><button class="btn green">Guardar marca</button></form></div><div class="card"><h3>Marcas registradas</h3><div id="brandRows"></div></div></div></div>
+<div class="view" id="importExcel"><div class="hero"><span class="pill">IMPORTACIÓN SIMPLE</span><h2>Subida masiva Excel</h2><p class="muted">Carga productos, precios, categorías y fotos desde Excel.</p></div><div class="card"><form class="clean-form" id="excelImportForm"><div class="field"><label>Archivo compatible (.xlsx o .csv)</label><input accept=".xlsx,.csv" name="excel" required="" type="file"/></div><div class="field"><label>Imágenes opcionales por archivo</label><input accept="image/*" name="photos" multiple type="file"/><small class="muted">Puedes subir fotos desde Excel o como archivos.</small></div><button class="btn green">Subir y crear productos</button></form><p class="muted"><b>Columnas compatibles:</b> nombre_producto, descripcion, categorías, precio_base, imagen_1 e imagen_2.</p><div id="excelResult"></div></div></div>
+
+
+<div class="view" id="massImages"><div class="hero"><span class="pill">IMÁGENES MASIVAS</span><h2>Imágenes masivas</h2><p class="muted">Sube fotos por nombre: producto.jpg, producto 2.jpg, producto 3.jpg.</p></div><div class="card"><form class="clean-form" id="massImageForm"><div class="field"><label>Fotos de productos</label><input accept="image/*" name="photos" multiple required type="file"/><small class="muted">Asigna o reemplaza fotos por nombre.</small></div><button class="btn green">Subir imágenes y asignar</button></form><div id="massImageResult" class="result-box"></div></div></div>
+<div class="view" id="shopifySync"><div class="hero"><span class="pill">SHOPIFY</span><h2>Sincronización Shopify</h2><p class="muted">Conecta y sincroniza productos del POS hacia Shopify. En modo prueba se suben como borrador y con tag AYCOMPRO_TEST.</p></div><div class="grid grid2"><div class="card"><h3>Nueva programación</h3><form class="clean-form" id="shopifyScheduleForm"><input type="hidden" name="id" id="shopifyScheduleId"/><div class="field"><label>Nombre</label><input name="name" value="Sincronización inventario Shopify"/></div><div class="field"><label>Frecuencia</label><select name="frequency" id="shopifyFrequency"><option value="DAILY">Todos los días</option><option value="WEEKLY">Cada semana</option><option value="MONTHLY">Cada mes</option></select></div><div class="field" id="shopifyWeekdayWrap"><label>Día de semana</label><select name="weekday"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="7">Domingo</option></select></div><div class="field" id="shopifyMonthDayWrap"><label>Día del mes</label><input name="month_day" type="number" min="1" max="31" value="1"/></div><div class="field"><label>Hora exacta</label><input name="scheduled_time" type="time" value="02:00" required/></div><div class="field"><label>Modo</label><select name="sync_mode"><option value="REPLACE_INVENTORY">Reemplazar inventario Shopify</option><option value="UPDATE_INVENTORY">Actualizar inventario Shopify</option></select></div><label class="checkline"><input name="is_active" type="checkbox" checked/> Programación activa</label><button class="btn green">Guardar programación</button></form><div class="actions-row"><button class="btn soft" id="shopifyTestConnection" type="button">Probar conexión</button><button class="btn" id="shopifyRunNow" type="button">Ejecutar sincronización ahora</button></div><div id="shopifyStatusBox" class="tree-item" style="display:none"></div></div><div class="card"><h3>Preparación de pedidos Shopify</h3><p class="muted">Los pedidos Shopify podrán convertirse en pedidos POS.</p><form class="clean-form" id="shopifyOrderPreviewForm"><div class="field"><label>JSON de prueba Shopify</label><textarea name="payload" placeholder='{"id":"shopify-1001","customer":{"first_name":"Cliente"},"line_items":[]}'></textarea></div><button class="btn dark">Registrar pedido de prueba</button></form><div id="shopifyOrderResult"></div></div></div><div class="card"><h3>Programaciones e historial</h3><div id="shopifyScheduleRows"></div><hr class="sep"/><div id="shopifyRunRows"></div></div></div>
+
+
+<div class="view" id="shippingBoxes">
+  <div class="hero"><span class="pill">EMBALAJE</span><h2>Cajas</h2><p class="muted">Crea y administra las cajas que se usarán para cotizar y generar guías en Envia.com.</p></div>
+  <div class="card boxes-toolbar"><div><h3>Cajas registradas</h3><small class="muted">Estas medidas se guardan en SQL y se cargan en el modal de Generar guía.</small></div><button class="btn green" id="openBoxModal" type="button">+ Nueva caja</button></div>
+  <div class="card"><div id="shippingBoxRows" class="shipping-box-grid"></div></div>
+</div>
+
+<div class="view" id="movements"><div class="hero"><span class="pill">BITÁCORA</span><h2>Movimientos</h2><p class="muted">Historial de cambios: productos, pedidos, inventario, facturas y sistema.</p></div><div class="card"><div class="filters"><div class="field"><label>Tipo</label><select id="movType"><option value="">Todos</option><option>PRODUCTO</option><option>PEDIDO</option><option>CLIENTE</option><option>INVENTARIO</option><option>PAGO</option><option>FACTURA</option><option>SISTEMA</option></select></div><div class="field"><label>Buscar</label><input id="movSearch" placeholder="Usuario, acción, detalle"/></div><div class="field"><label>Fecha inicio</label><input id="movFrom" type="date"/></div><div class="field"><label>Fecha fin</label><input id="movTo" type="date"/></div><button class="btn" id="movFilter">Filtrar</button></div></div><div class="card"><div id="movementRows"></div></div></div>
+</section>
+</main>
+</div>
+<div class="chart-drilldown" id="posChartDrilldown">
+  <div class="chart-drilldown-panel">
+    <div class="chart-drilldown-head">
+      <div>
+        <h3 id="posChartDrilldownTitle">Desglose</h3>
+        <p class="muted" id="posChartDrilldownSubtitle"></p>
+      </div>
+      <button class="btn ghost" id="posChartDrilldownClose" type="button">Cerrar</button>
+    </div>
+    <div id="posChartDrilldownBody"></div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="posProductModal">
+<div class="pos-modal">
+<button class="modal-close" id="closePosModal" type="button">×</button>
+<div class="pos-modal-main">
+<div class="pos-modal-image" id="modalProductImage"></div>
+<div class="pos-modal-info">
+<h2 id="modalProductName"></h2>
+<p class="modal-price" id="modalProductPrice"></p>
+<h3>Descripción</h3>
+<p class="muted" id="modalProductDescription"></p>
+<div class="modal-row"><span class="muted">Color:</span><span id="modalProductColor"></span></div>
+<div class="modal-row"><span class="muted">Talla / variación:</span></div>
+<div class="variation-pills" id="modalVariationPills"></div>
+<div class="modal-row qty-section">
+<span class="muted">Cantidad:</span>
+<div class="qty-control"><button id="modalQtyMinus" type="button">−</button><input id="modalQty" min="1" type="number" value="1"/><button id="modalQtyPlus" type="button">+</button></div>
+</div>
+<div class="field"><label>Precio unitario especial</label><input id="modalSpecialPrice" placeholder="Opcional" step="0.01" type="number"/></div><button class="btn yellow small" id="modalUseWholesalePrice" type="button">🏷️ Usar precio mayorista</button><small class="muted" id="modalWholesaleHint"></small>
+<p class="modal-total" id="modalTotal"></p>
+<button class="btn modal-add" id="modalAddToCart" type="button">🛒 Agregar</button>
+</div>
+</div>
+</div>
+</div>
+<div class="toastbox" id="toastContainer"></div><script>
+(function(){
+  function activeSession(){try{return JSON.parse(localStorage.getItem('AY_SESSION_USER')||'null') || JSON.parse(localStorage.getItem('AY_HOME_SESSIONS')||'[]')[0] || {name:'Emmanuel Arevalo',photo_url:'assets/logo.png'}}catch{return {name:'Emmanuel Arevalo',photo_url:'assets/logo.png'}}}
+  const u=activeSession(); document.querySelectorAll('[data-session-name]').forEach(x=>x.textContent=u.name||'Usuario'); document.querySelectorAll('[data-session-photo]').forEach(x=>{x.src=u.photo_url||u.photo||'assets/logo.png'; x.onerror=()=>{x.src='assets/logo.png'}});
+})();
+</script><script src="js/app.js" type="module"></script>
+<script>
+(function(){
+  const app=document.querySelector('.app');
+  const side=document.querySelector('.sidebar');
+  const toggle=()=>{ if(app) app.classList.toggle('sidebar-collapsed'); if(side) side.classList.toggle('collapsed'); };
+  document.querySelector('#sidebarToggle')?.addEventListener('click', toggle);
+  document.querySelector('.brand')?.addEventListener('click', toggle);
+})();
+</script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

@@ -1,0 +1,24 @@
+V195 - Sucursales para POS
+
+Cambios realizados:
+1. Se agregó una nueva pantalla frontend/sucursales.html.
+2. Se agregó frontend/js/sucursales.js para crear, editar, desactivar y consultar sucursales.
+3. Se agregó la API /api/branches con:
+   - GET /api/branches
+   - POST /api/branches
+   - PATCH /api/branches/:id
+   - DELETE /api/branches/:id
+   - GET /api/branches/:id/inventory
+4. Se agregó la tabla branches para nombre, descripción y ubicación escrita.
+5. Se agregó la tabla branch_inventory para acumular inventario por sucursal y variación.
+6. Se agregó branch_id y branch_inventory_synced a orders.
+7. Se agregó el estado SUCURSAL a orders.status.
+8. Se agregó el order_type SUCURSAL a orders.order_type.
+9. En el POS se agregó selector de Sucursal.
+10. Si se crea un pedido con sucursal seleccionada:
+    - se guarda como status SUCURSAL,
+    - se liga a branch_id,
+    - descuenta inventario central como un movimiento de salida,
+    - acumula las piezas en branch_inventory para esa sucursal.
+11. En Pedidos se muestra la sucursal ligada cuando el pedido sea de tipo sucursal.
+12. Se agregó liga de Sucursales al menú del POS.

@@ -1,0 +1,12 @@
+V325 - Envia.com: corrección de colonia por código postal
+
+Cambios realizados:
+- Se reforzó la normalización de respuestas de Geocodes/Envia para detectar colonia/asentamiento aunque venga como objeto o arreglo.
+- El campo Colonia ya no queda con placeholder si la API regresa asentamientos.
+- Se agregaron llaves adicionales: suburb, suburbName, colonyName, settlementName, neighborhoodName, districtName, asentamiento, colonias, suburbs, etc.
+- Se evita llenar colonia con ciudad/estado cuando la API no trae colonia válida.
+- Si no hay colonia disponible para el CP, el campo queda editable para captura manual.
+
+Archivos modificados:
+- frontend/js/app.js
+- backend/src/services/enviaService.js

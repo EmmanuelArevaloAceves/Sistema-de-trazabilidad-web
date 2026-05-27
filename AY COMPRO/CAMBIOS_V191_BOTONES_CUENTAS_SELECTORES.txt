@@ -1,0 +1,5 @@
+V191
+- Alinea los botones Guardar cambios y Agregar producto en la misma fila dentro del detalle del pedido.
+- Corrige el smart select de Cuenta de pago para detectar selects con data-order-account.
+- Las miniaturas de cuentas de pago ahora toman logo_url, render_image_url o image_url.
+- Ajusta tamaños de miniatura para que no rompan el layout ni agranden el selector.

@@ -1,0 +1,10 @@
+V270 - Fix factura PDF generada desde WhatsApp
+
+Corrección:
+- Se corrigió la factura que se genera desde el botón de WhatsApp.
+- Antes se generaba como una sola imagen/PDF de una página y se cortaban productos cuando el pedido era grande.
+- Ahora el canvas de la factura se divide en páginas tamaño A4 antes de generar el PDF.
+- El PDF generado por WhatsApp conserva todos los productos y totales, igual que la factura generada desde el botón normal.
+
+Archivo modificado:
+- frontend/js/app.js

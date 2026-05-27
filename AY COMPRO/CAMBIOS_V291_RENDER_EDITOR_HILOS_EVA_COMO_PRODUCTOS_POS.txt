@@ -1,0 +1,16 @@
+V291 - Editor de pedidos en proceso: render de hilos/EVA como Productos POS > Crear pedido
+
+Cambios:
+1. Se reemplazó el render anterior de pasos hilo/EVA en Pedidos en proceso.
+2. Ahora usa el mismo estilo visual base que Productos POS > Crear pedido:
+   - selector visual rich-select para hilo/color
+   - selector visual rich-select para EVA sobre hilo
+   - bloque de puntadas en el centro
+   - sin texto plano duplicado
+   - sin chip/HEX saliéndose del contenedor
+3. Se eliminaron los small/selectores auxiliares que duplicaban información.
+4. Se agregaron manejadores para abrir/cerrar los menús y elegir hilo/EVA correctamente.
+5. Se mantiene el guardado en hidden inputs para que el PATCH del pedido siga funcionando.
+
+Archivo modificado:
+- frontend/js/factory-order-list.js

@@ -1,0 +1,17 @@
+V223 - Desplegable de imagen grande para miniaturas de producto
+
+Cambios realizados:
+- Se agregó un visor desplegable global para miniaturas de producto.
+- Funciona por delegación de eventos, por lo que también aplica a contenido renderizado dinámicamente.
+- Al dar clic en una miniatura de producto, se abre debajo una imagen grande.
+- Al dar clic otra vez sobre la misma miniatura, se cierra.
+- También se puede cerrar dando clic en la imagen grande, en la X o con la tecla Escape.
+- Se aplicó en apartados con miniaturas como pedidos, productos, acciones masivas, fábrica, productos fábrica, dashboards y vistas móviles.
+- Se excluyeron logos, cuentas bancarias, paqueterías, usuarios, QR y elementos que no son miniaturas de producto.
+
+Archivos agregados/modificados:
+- frontend/js/product-image-preview.js
+- frontend/css/styles.css
+- Se incluyó el script en las páginas HTML principales.
+
+No se modificó base de datos ni endpoints.

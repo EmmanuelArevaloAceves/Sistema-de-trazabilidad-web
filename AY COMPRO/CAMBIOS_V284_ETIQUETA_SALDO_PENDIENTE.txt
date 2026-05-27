@@ -1,0 +1,12 @@
+CAMBIOS V284 - ETIQUETA CON SALDO PENDIENTE
+
+1. Se actualizó el render de Etiqueta / guía del pedido.
+2. Si el saldo pendiente es mayor a 0, ahora se imprime en la etiqueta:
+   Saldo pendiente: $X.XX
+3. Si el saldo pendiente es 0 o menor, no se renderiza ningún texto extra.
+4. El saldo se calcula como:
+   Total a pagar - Total pagado
+5. Se validó sintaxis de frontend y backend.
+
+Archivo modificado:
+- frontend/js/app.js

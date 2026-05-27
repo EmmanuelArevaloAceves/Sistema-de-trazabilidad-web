@@ -1,0 +1,38 @@
+V420 Permisos móviles dinámicos
+
+Permisos nuevos:
+- galeria
+- fabrica_movil
+- pos_movil
+
+Permiso ya existente conservado:
+- finanzas_movil
+
+Reglas:
+- Si el usuario tiene solo un permiso móvil, al iniciar sesión entra directo a ese módulo y no se muestra navegación inferior ni Home general.
+- Si tiene 2 permisos móviles, solo aparecen esos 2 módulos en la navegación inferior.
+- Si tiene 3 permisos móviles, aparecen esos 3.
+- Si tiene 4 permisos móviles, aparecen los 4: POS, Fábrica, Galería y Finanzas.
+- Si tiene permisos extra o acceso completo, la navegación móvil vuelve al modo completo: Home, POS, Galería y Finanzas.
+
+Rutas:
+- pos_movil -> phone-pos.html
+- fabrica_movil -> phone-factory.html
+- galeria -> phone-gallery.html
+- finanzas_movil -> phone-finanzas.html?mode=finanzas_movil
+
+Archivos tocados:
+- backend/src/services/userService.js
+- frontend/js/home-sessions.js
+- frontend/js/app.js
+- frontend/js/home-permissions.js
+- frontend/js/login.js
+- frontend/js/auth-guard.js
+- frontend/js/phone-common.js
+- frontend/js/phone-dashboard.js
+- frontend/js/phone-finanzas.js
+- frontend/css/styles.css
+- frontend/phone-finanzas.html
+
+Validación:
+- Se validó sintaxis JS con node --check en los archivos modificados.

@@ -1,0 +1,9 @@
+V401 - Índice visual persistente para búsqueda por imagen
+
+- Agregada tabla product_visual_index en MySQL.
+- Primera carga: calcula huellas visuales de imágenes de productos y las guarda relacionadas con product_id + image_url.
+- Búsquedas posteriores usan la tabla y evitan descargar/comparar miles de imágenes de nuevo.
+- Al crear, editar, agregar, reemplazar o borrar imágenes de producto se marca el índice como DIRTY para recalcularlo.
+- Mantiene los segmentos manuales: Manga larga, Manga corta, Gorra, Jersey y Juvenil.
+- POS y POS móvil usan la misma tabla de índice visual.
+- No se tocaron credenciales, Railway, pedidos, inventario, Shopify ni sincronizaciones.

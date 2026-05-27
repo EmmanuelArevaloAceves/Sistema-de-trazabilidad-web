@@ -1,0 +1,5 @@
+V246
+- Se corrigió la posición de las notificaciones/toasts.
+- Ahora #toastContainer queda fijo abajo a la derecha y encima de toda la UI.
+- Ya no se queda al final del HTML ni encimado por secciones de la página.
+- Factory y POS ahora intentan usar el sistema global showAyToast; si no existe, fuerzan #toastContainer con clase toastbox.

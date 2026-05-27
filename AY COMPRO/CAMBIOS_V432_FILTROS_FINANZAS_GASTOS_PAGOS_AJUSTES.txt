@@ -1,0 +1,34 @@
+V432 Filtros combinables en Finanzas Web
+
+Se agregaron filtros combinables en:
+- Gastos variables y fijos
+- Pagos
+- Ajustes de corte
+
+Filtros agregados:
+1. Tarjeta / cuenta
+2. Periodo del movimiento:
+   - En gastos: expense_date / starts_on para fijos
+   - En pagos: payment_date
+   - En ajustes: cycle_cutoff_date
+3. Periodo de creación:
+   - created_at desde
+   - created_at hasta
+4. Facturado / no facturado:
+   - Disponible en Gastos
+   - No aplica a Pagos ni Ajustes de corte
+
+Funcionamiento:
+- Los filtros se pueden combinar.
+- Cada tabla muestra “Mostrando X de Y registros”.
+- Botón Aplicar filtros.
+- Botón Limpiar.
+- Se conservan las acciones de crear/editar registros.
+
+Archivos modificados:
+- frontend/js/finanzas.js
+- frontend/finanzas.html
+
+Validación:
+- node --check ejecutado en todos los archivos JS.
+- Resultado: 0 errores de sintaxis.

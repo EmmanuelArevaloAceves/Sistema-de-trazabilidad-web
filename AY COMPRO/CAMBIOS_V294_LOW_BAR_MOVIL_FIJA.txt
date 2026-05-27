@@ -1,0 +1,11 @@
+V294 - Low bar móvil sobrepuesta y siempre visible
+
+Cambios realizados:
+1. La barra inferior de teléfono (Home, POS, Fábrica, Galería) ahora queda fija sobre la pantalla.
+2. Ya no queda pegada al final del contenido después del scroll.
+3. Se agregó z-index alto para que se mantenga visible encima de las tarjetas.
+4. Se agregó margen/padding inferior al contenido móvil para que la barra no tape información importante.
+5. Se dejó con estilo flotante/redondeado y compatible con safe-area de teléfonos.
+
+Archivo modificado:
+- frontend/css/styles.css

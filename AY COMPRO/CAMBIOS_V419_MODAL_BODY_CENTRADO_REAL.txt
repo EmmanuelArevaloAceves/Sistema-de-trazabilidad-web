@@ -1,0 +1,9 @@
+V419 Modal Finanzas móvil centrado real
+
+Corrección:
+- El problema era que los modales estaban dentro del contenedor móvil con scroll.
+- Aunque tuvieran position: fixed, algunos navegadores los posicionaban relativo a ese contenedor.
+- Ahora, al abrir Ingreso/Egreso, el modal se mueve temporalmente al document.body.
+- Con eso queda centrado real en el viewport visible, sin importar si estás arriba, en medio o abajo de la página.
+- Se conservan fecha/hora vacías al abrir gasto o pago.
+- Se mantiene scroll interno del formulario si el contenido es largo.

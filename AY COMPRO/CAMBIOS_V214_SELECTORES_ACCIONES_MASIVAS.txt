@@ -1,0 +1,5 @@
+V214 - Selectores legibles en acciones masivas
+
+- En el bloque de cambio masivo de categorías, los selectores ahora muestran solo el nombre de cada categoría/subcategoría.
+- Se conserva internamente la lógica de rama completa: si se selecciona una subcategoría, subsubcategoría, subsubsubcategoría o subsubsubsubcategoría de otra rama, el sistema ajusta automáticamente los niveles superiores correspondientes.
+- Se agregó atributo title con la ruta completa para referencia nativa del navegador, sin afectar el CSS ni el diseño visual.

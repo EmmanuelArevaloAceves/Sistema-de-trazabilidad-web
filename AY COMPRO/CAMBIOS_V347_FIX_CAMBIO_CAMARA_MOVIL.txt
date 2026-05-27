@@ -1,0 +1,14 @@
+V347 - Fix cambio de cámara móvil
+
+Archivo modificado:
+- frontend/js/phone-scanner.js
+
+Cambios:
+- Se corrigió el glitch donde el botón "Cambiar cámara" podía requerir varios clics o regresar a la cámara frontal.
+- Se agregó bloqueo temporal durante el cambio para evitar dobles clics/reentradas mientras se reinicia el stream.
+- El cambio ahora toma como referencia la cámara realmente activa del track actual, no solo el índice guardado.
+- Al cambiar cámara se fuerza el deviceId seleccionado directamente en getUserMedia para que el navegador no vuelva a escoger automáticamente otra cámara.
+- Se mantiene actualizada la etiqueta de cámara seleccionada después de confirmar qué cámara quedó activa.
+
+Objetivo:
+- Que al presionar "Cambiar cámara" cambie a la siguiente cámara disponible desde el primer toque.

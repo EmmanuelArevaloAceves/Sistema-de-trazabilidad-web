@@ -1,0 +1,16 @@
+V410 Finanzas móvil - ajuste visual y navegación
+
+Cambios principales:
+- Se eliminó Fábrica del bottom nav dentro de phone-finanzas.html.
+- Se creó navegación móvil propia de Finanzas: Home, POS, Galería y Finanzas.
+- Las pestañas superiores de Finanzas móvil ahora se acomodan en grid para que no se salgan de la pantalla.
+- Las tarjetas del resumen ahora se renderizan en formato grande / casi pantalla completa.
+- Se retiraron los botones Editar y +Fijo del resumen de cada tarjeta.
+- Se dejó Editar únicamente en la subpantalla Tarjetas.
+- Se agregaron accesos grandes por tarjeta para:
+  - Ingreso
+  - Egreso
+- El detalle de cada tarjeta se despliega debajo como panel expandible.
+- Dentro del desplegable se muestran KPIs, movimientos recientes y botones Ingresos / Egresos.
+- Recalcular ciclos se mantiene dentro del panel desplegable solo para tarjetas de crédito.
+- No se tocaron tablas ni lógica financiera de backend; es parche visual/UX móvil.

@@ -1,0 +1,23 @@
+V288 - Cambiar hilos y EVAs en editor de pedidos en proceso
+
+Cambios realizados:
+1. En Pedidos en proceso, el editor ya no muestra los hilos y EVAs como campos de texto libre.
+2. Cada paso de hilo ahora permite CAMBIAR el hilo desde un selector alimentado por el catálogo real de hilos.
+3. Cada paso de EVA ahora permite CAMBIAR el EVA desde un selector alimentado por el catálogo real de EVAs.
+4. Al seleccionar un hilo se actualizan automáticamente:
+   - thread_id
+   - thread_name
+   - thread_sku
+   - color_hex
+5. Al seleccionar un EVA se actualizan automáticamente:
+   - eva_id
+   - factory_eva_id
+   - eva_name
+   - eva_sku
+   - eva_hex
+6. Las puntadas siguen siendo editables por paso.
+7. El resumen de EVA del apartado queda solo como información; el cambio real se hace desde el selector del paso.
+
+Archivos modificados:
+- frontend/js/factory-order-list.js
+- frontend/css/styles.css

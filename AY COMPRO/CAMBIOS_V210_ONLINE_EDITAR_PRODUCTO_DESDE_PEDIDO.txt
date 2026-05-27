@@ -1,0 +1,6 @@
+V210 - Botón para editar producto desde historial de pedidos
+
+- En la tabla de Productos del pedido se agregó una columna Editar.
+- Cada producto ahora tiene botón Modificar que abre product.html?id=ID_DEL_PRODUCTO.
+- El backend de pedidos ahora incluye product_id en cada item para poder abrir el producto correcto desde el historial.
+- No se agregó nada del POS offline; esta versión es para el POS online.

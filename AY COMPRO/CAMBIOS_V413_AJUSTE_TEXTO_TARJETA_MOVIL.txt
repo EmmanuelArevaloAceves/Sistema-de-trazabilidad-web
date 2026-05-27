@@ -1,0 +1,9 @@
+V413 Ajuste de texto dentro de tarjeta móvil de Finanzas
+
+Cambios:
+- Se eliminó el texto BBVA / banco dentro de la tarjeta visual.
+- Se eliminó el texto interno de disponible dentro de la tarjeta visual.
+- El monto de deuda/saldo actual ($0.00) ahora se posiciona hacia la extrema derecha dentro de la tarjeta.
+- Los últimos 4 dígitos (•••• 0032) ahora se muestran arriba a la extrema derecha dentro de la tarjeta.
+- La información de banco, nombre y disponible se conserva únicamente fuera de la tarjeta visual.
+- No se modificó backend ni cálculos financieros; es ajuste visual móvil.

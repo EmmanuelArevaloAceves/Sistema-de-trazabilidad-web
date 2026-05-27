@@ -1,0 +1,18 @@
+V411 Finanzas móvil - layout tipo tarjeta y desplegables de historial
+
+Cambios:
+- Se corrigió el menú inferior de Finanzas móvil para volver a mostrar Galería.
+- Se mantiene fuera Fábrica en Finanzas móvil.
+- Se ocultó el menú inferior cuando se abre un modal de ingreso/egreso para que no tape formularios.
+- Se ajustó el diseño de tarjetas para acercarlo al mockup enviado:
+  - tarjeta visual grande
+  - nombre / disponible debajo
+  - botones principales Ingreso y Egreso
+  - botón Detalles debajo
+- Se quitó Recalcular ciclos del panel de detalles.
+- Los botones internos Ingresos y Egresos ya no abren el formulario directo.
+- Ahora Ingresos y Egresos dentro de Detalles abren desplegables de historial.
+- Los historiales se agrupan por día con división visual del día.
+- Editar sigue únicamente en la subpantalla Tarjetas.
+- Fijos siguen en la subpantalla Gastos como + Fijo mensual.
+- No se modificó backend ni tablas; solo UX móvil de Finanzas.

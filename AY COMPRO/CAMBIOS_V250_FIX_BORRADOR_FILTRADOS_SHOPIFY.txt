@@ -1,0 +1,19 @@
+V250 - Fix botón Borrador/Publicar filtrados Shopify
+
+Corrección:
+- No se cambió la regla nueva de sincronización automática por stock.
+- Se corrigió el endpoint usado por los botones:
+  - Borrador filtrados
+  - Publicar filtrados
+  - Borrador individual
+- Antes, si Shopify cambiaba el estado pero fallaba el guardado local en shopify_product_sync_state, el producto se contaba como error.
+- Ahora:
+  - si Shopify cambia el estado, cuenta como cambiado.
+  - el guardado local se maneja como advertencia secundaria.
+  - si Shopify realmente falla, se muestra el primer error real.
+- Esto evita que salgan 500 errores si el problema era solamente el estado local.
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivos modificados:
+- backend/src/services/shopifyService.js
+- frontend/js/app.js

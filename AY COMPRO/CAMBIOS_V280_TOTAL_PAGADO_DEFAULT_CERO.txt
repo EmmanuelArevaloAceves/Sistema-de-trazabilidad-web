@@ -1,0 +1,6 @@
+CAMBIOS V280 - TOTAL PAGADO EN 0 POR DEFAULT
+
+1. Al crear pedidos desde el POS normal, paid_total ahora se envía como 0.
+2. En backend, si por alguna razón no llega paid_total al crear el pedido, se guarda 0 en vez del total.
+3. Al actualizar un pedido, si no se envía paid_total, se conserva el pago existente en vez de asumir que está pagado completo.
+4. Esto evita que pedidos nuevos aparezcan automáticamente como PAGADO.

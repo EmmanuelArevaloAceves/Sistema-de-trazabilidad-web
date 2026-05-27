@@ -1,0 +1,12 @@
+V219 - Phone Gallery: compartir imágenes interiores
+
+Cambios realizados:
+- En phone-gallery.js el botón Compartir ahora carga el detalle completo del producto antes de compartir.
+- Toma todas las imágenes disponibles del producto, no solo la primera ni el link del producto.
+- En navegadores móviles compatibles usa Web Share API con archivos de imagen reales.
+- Si el navegador no permite compartir archivos, comparte el texto con todos los links de las imágenes.
+- Si tampoco está disponible el compartir nativo, abre un panel con todas las imágenes para copiarlas o abrirlas manualmente.
+
+Archivos modificados:
+- frontend/js/phone-gallery.js
+- frontend/css/styles.css

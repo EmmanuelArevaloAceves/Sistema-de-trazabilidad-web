@@ -1,0 +1,15 @@
+V299 - Sucursal en creador móvil y pedidos de sucursal en $0.00
+
+Cambios realizados:
+1. Se agregó selector de Sucursal al creador de pedido móvil.
+2. En móvil, si se crea pedido con sucursal activa, el pedido se manda como SUCURSAL.
+3. En POS normal, si el pedido se crea con sucursal activa, el pedido queda en $0.00.
+4. Cuando el pedido es de sucursal, se fuerzan a 0: shipping_cost, subtotal, discount_amount, total y paid_total.
+5. También se guardan en 0 los importes de las partidas del pedido: unit_price y total_price, conservando cantidades e inventario.
+6. Se agregó respaldo en backend para que cualquier pedido con branch_id/sucursal_id se guarde con importes en cero aunque el frontend mande valores diferentes.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/js/phone-pos.js
+- frontend/css/styles.css
+- backend/src/services/orderService.js

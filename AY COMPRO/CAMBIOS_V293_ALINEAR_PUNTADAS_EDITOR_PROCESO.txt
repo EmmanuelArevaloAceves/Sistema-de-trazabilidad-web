@@ -1,0 +1,9 @@
+V293 - Ajuste fino de puntadas en editor de pedidos en proceso
+
+Cambio:
+- Se subió unos pixeles el cuadro de Puntadas dentro del editor de Pedidos en proceso.
+- No se modificó la lógica de selección de hilos/EVA.
+- No se tocó el render que ya quedó correcto.
+
+Archivos modificados:
+- frontend/css/styles.css

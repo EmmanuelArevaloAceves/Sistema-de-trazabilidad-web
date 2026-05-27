@@ -1,0 +1,9 @@
+V275 - Pedido abierto al guardar y badge de pago
+
+Cambios:
+1. Al guardar cambios de un pedido, el detalle del pedido permanece abierto después de recargar/renderizar la lista.
+2. Al guardar productos desde el carrito temporal/agregar producto a pedido, se conserva abierto el pedido editado para poder seguir revisándolo.
+3. Se agregó un identificador visual junto al estatus del pedido:
+   - PAGADO en verde cuando paid_total cubre el total del pedido.
+   - NO PAGADO en rojo cuando paid_total es menor al total.
+4. El campo Total pagado ya no se rellena automáticamente con el total si el pedido no trae paid_total; ahora muestra 0.00 para evitar marcar como pagado algo que no tiene pago registrado.

@@ -1,0 +1,12 @@
+V237 - Modal Producto POS Fábrica no sube al recargar/reconstruir
+
+Corrección:
+- Se corrigió globalmente el modal de Crear pedido en Producto POS.
+- Si el modal se reconstruye por seleccionar hilo/EVA, subir DST, leer archivo, agregar/quitar pasos o actualizar datos, ahora restaura la posición donde estabas.
+- Se guarda y restaura scroll del panel, scroll del fondo y scroll de ventana.
+- Se agregó respaldo por apartado para que, aunque cambie la altura del contenido, regrese al mismo bloque.
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

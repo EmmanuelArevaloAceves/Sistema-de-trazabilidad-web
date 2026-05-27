@@ -1,0 +1,15 @@
+FIX imágenes / token / 500
+
+1. Las imágenes cargadas desde Agregar producto se renombran como:
+   Nombre del producto.ext
+   Nombre del producto 2.ext
+   Nombre del producto 3.ext
+
+2. Se agregó manejo de errores al middleware de subida para que, si falla Railway Storage/S3, el backend devuelva JSON con el mensaje real y lo imprima en logs.
+
+3. El endpoint /api/products/bulk-images es POST y requiere token. Abrirlo directo en el navegador por GET muestra token requerido o método incorrecto; eso es normal.
+
+4. Si sigue saliendo 500, revisar en Railway > Service > Deploy Logs el mensaje que empieza con:
+   Error subiendo archivo:
+   o
+   Error en imágenes masivas:

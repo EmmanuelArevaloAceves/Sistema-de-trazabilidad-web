@@ -1,0 +1,18 @@
+V255 - Inventario móvil separado por subpantallas
+
+Cambios:
+- En Fábrica móvil > Inventario se agregaron subpantallas:
+  - Gorras
+  - Hilos
+  - EVA
+  - Todo
+- Ya no se mezclan gorras, hilos y EVA en una sola vista por defecto.
+- La vista inicia en Gorras para que aparezcan primero los productos/gorras con inventario.
+- Cada subpantalla muestra contador de registros.
+- Se agregó resumen del total del apartado seleccionado.
+- Se conserva el diseño de cards tipo galería con inventario por áreas.
+- No se modificó backend ni base de datos.
+
+Archivos modificados:
+- frontend/js/phone-factory.js
+- frontend/css/styles.css

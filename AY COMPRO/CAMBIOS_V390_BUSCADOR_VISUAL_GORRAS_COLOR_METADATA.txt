@@ -1,0 +1,9 @@
+V390 - Buscador visual: precisión para gorras por color/zona + metadata
+
+- Se redujo el peso general de categoría "gorra" para evitar empates masivos en 99%.
+- Se agregó lectura de familias de color por zona:
+  corona, visera y logo.
+- Para gorras se cruza mejor contra el texto del producto:
+  gray/gris/darkgray, red/rojo/roja, black/negro/negra, visera/vicera.
+- Se da prioridad a nombres como: "GRAY VICERA ROJA", "RED BLACK", "MAGO", "M EDITION" cuando la imagen coincide con corona gris/blanca y visera roja.
+- Se mantiene el arranque/deploy de versiones previas sin modificar.

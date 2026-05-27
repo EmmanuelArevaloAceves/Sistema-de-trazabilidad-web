@@ -1,0 +1,14 @@
+V321 - Envia.com modal centrado, fondo blanco y blur
+
+Cambios realizados:
+- El modal de Generar guía ahora aparece centrado en la pantalla.
+- El fondo del modal ahora es blanco sólido, no transparente.
+- El resto de la página se oscurece y se blurea al abrir el modal.
+- El modal queda por encima de todo con z-index alto.
+- Se bloquea el scroll del body mientras el modal está abierto.
+- Se puede cerrar con la X, click fuera del modal o tecla Escape.
+- Se mejoraron inputs, selectores, detalle de cliente y botones para que se vea limpio y profesional.
+
+Archivos modificados:
+- frontend/css/styles.css
+- frontend/js/app.js

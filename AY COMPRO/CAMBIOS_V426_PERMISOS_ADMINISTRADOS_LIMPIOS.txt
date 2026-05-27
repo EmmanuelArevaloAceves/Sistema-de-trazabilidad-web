@@ -1,0 +1,48 @@
+V426 Permisos administrados y limpiados
+
+Cambios grandes:
+- Se creó una fuente central de reglas en frontend/js/permission-rules.js.
+- Se reescribió auth-guard.js para usar una sola lógica de acceso.
+- Se reescribió login.js para usar una sola lógica de redirección.
+- Se limpió home-permissions.js para que los botones de Home se oculten por capas.
+- Se ajustó phone-common.js para que el menú inferior móvil se genere dinámicamente según permisos.
+- Se limpió phone-dashboard.js para que no tenga lógica duplicada de permisos.
+- Se conectó phone-finanzas.js a la lógica central de permisos móviles.
+- Se reorganizó el catálogo de permisos en backend/src/services/userService.js.
+- Se ajustaron permisos de notificaciones en backend/src/services/pwaNotificationService.js.
+- Se agregó acceso a /api/finance/* para finanzas_movil y finance_mobile.
+
+Capas definidas:
+1. Administración
+2. Operación web
+3. Operación móvil aislada
+4. Dinero / estadísticas
+5. Notificaciones
+
+Reglas móviles:
+- 1 permiso móvil: entra directo y sin navegación inferior.
+- 2 permisos móviles: aparecen solo esos 2 módulos abajo.
+- 3 permisos móviles: aparecen esos 3.
+- 4 permisos móviles: aparecen POS, Fábrica, Galería y Finanzas.
+- Si tiene permisos completos o permisos web extra: vuelve a navegación completa normal.
+
+Permisos móviles:
+- pos_movil
+- fabrica_movil
+- galeria
+- finanzas_movil
+
+Permiso de dinero:
+- finance_statistics
+
+Notificaciones por parte:
+- notifications_pos
+- notifications_factory
+- notifications_finance
+
+Documentación:
+- docs/PERMISOS_V426_AYCOMPRO.md
+
+Validación:
+- Se corrió node --check en todos los archivos .js del proyecto.
+- Resultado: 0 errores de sintaxis.

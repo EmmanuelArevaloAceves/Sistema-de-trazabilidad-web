@@ -1,0 +1,14 @@
+V232 - Corrección card API + títulos POS
+
+Cambios:
+- Se corrigió el card del API en Dash fábrica para que no se desborde.
+- La palabra Conectada ahora respeta el ancho del card.
+- Las mini métricas del API se acomodan mejor y no se enciman.
+- Se conserva el ajuste indicado por el usuario:
+  - título de página POS: Ay Compro | POS
+  - texto visible POS: AY COMPRO POS
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/css/styles.css
+- frontend/pos.html

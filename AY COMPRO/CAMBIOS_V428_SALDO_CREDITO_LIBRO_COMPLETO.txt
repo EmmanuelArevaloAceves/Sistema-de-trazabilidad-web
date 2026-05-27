@@ -1,0 +1,33 @@
+V428 Fix saldo actual de tarjeta de crédito con importaciones históricas
+
+Problema:
+- Los gastos de abril sí aparecían en el historial de la cuenta.
+- Pero el saldo visible de la tarjeta podía mantenerse igual porque el cálculo de saldo actual dependía de:
+  último corte pendiente + compras no facturadas del ciclo actual.
+- Ese cálculo funcionaba para operación diaria, pero podía no reflejar importaciones SQL históricas cuando el arrastre de ciclos no afectaba la tarjeta visible como se esperaba.
+
+Corrección:
+- Para tarjetas de crédito, el saldo actual ahora sale del libro completo de movimientos hasta hoy:
+  gastos del libro + fijos simulados vencidos - pagos del libro
+- Se conserva la simulación por ciclos para:
+  fecha de corte
+  fecha límite de pago
+  pago mínimo
+  pago para no generar intereses
+  estado del corte
+- Pero el saldo actual visible y crédito disponible se basan en ledger_balance.
+
+Campos agregados en la respuesta:
+- ledger_balance
+- projected_cycle_debt
+- current_balance
+
+Archivo modificado:
+- backend/src/services/financeService.js
+
+También se agregó:
+- docs/DIAGNOSTICO_FINANZAS_ID14_SALDO.sql
+
+Validación:
+- node --check ejecutado sobre todos los archivos .js.
+- Resultado: 0 errores de sintaxis.

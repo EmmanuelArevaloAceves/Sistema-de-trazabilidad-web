@@ -1,0 +1,26 @@
+V189 - Envios + miniaturas + selectores mejorados
+
+Incluye:
+1) Mejora visual de selectores/modales desplegables (smart selects):
+   - mejor acomodo
+   - mejor espaciado
+   - estados con color
+   - miniaturas en bancos y envíos
+2) Se agregó un apartado de ENVÍOS debajo de cuentas bancarias dentro de accounts.html.
+3) Gestión de métodos de envío:
+   - nombre
+   - costo de envío
+   - descripción
+   - miniatura / foto opcional
+4) Banco de miniaturas de envíos:
+   - tabla shipping_logo_library
+   - crear, editar, borrar y seleccionar miniaturas
+   - campos: nombre de miniatura, paquetería, foto
+5) Los envíos ahora pueden usar miniatura y paquetería, y se renderizan en:
+   - Punto de venta
+   - Pedidos
+6) Backend:
+   - se agregó shipping_logo_library a /catalogs
+   - se asegura la tabla shipping_logo_library
+   - se aseguran columnas provider_type, description y logo_url en shipping_methods
+7) Se conserva lo existente de cuentas bancarias y banco de miniaturas.

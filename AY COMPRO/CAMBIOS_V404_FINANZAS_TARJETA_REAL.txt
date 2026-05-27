@@ -1,0 +1,81 @@
+V404 - Finanzas con simulación real de tarjeta de crédito
+
+Objetivo:
+- Convertir Finanzas de una suma mensual simple a una simulación tipo tarjeta bancaria.
+- Separar ciclo actual, último corte, fecha límite de pago, pago mínimo, pago para no generar intereses, pagos aplicados, compras no facturadas, saldo actual y crédito disponible.
+
+Backend agregado/modificado:
+- backend/src/services/financeService.js
+  - Calcula ciclos mensuales por día de corte.
+  - Calcula fecha límite de pago sumando días de gracia después del corte.
+  - Calcula compras del ciclo, gastos fijos del ciclo, pagos antes y después del corte.
+  - Calcula saldo al corte, pago mínimo, pago para no generar intereses, pendiente sin intereses y saldo actual.
+  - Calcula crédito disponible estimado.
+  - Genera simulación por ciclos y permite persistir ciclos en tabla.
+- backend/src/controllers/financeController.js
+  - Nuevo endpoint de simulación.
+  - Nuevo endpoint para recalcular/persistir ciclos.
+- backend/src/routes/financeRoutes.js
+  - GET /api/finance/accounts/:id/simulation
+  - POST /api/finance/accounts/:id/refresh-cycles
+- backend/src/services/setupService.js
+  - Migraciones seguras para nuevos campos/tablas.
+
+Campos nuevos en payment_accounts:
+- cutoff_day: día de corte mensual.
+- payment_grace_days: días después del corte para fecha límite de pago.
+- minimum_payment_rate: porcentaje para simular pago mínimo.
+- minimum_payment_fixed: monto fijo mínimo opcional.
+
+Tabla nueva:
+- payment_account_billing_cycles
+  Guarda ciclos por tarjeta con:
+  - cycle_start
+  - cycle_end
+  - cutoff_date
+  - payment_due_date
+  - previous_balance
+  - purchases_total
+  - fixed_expenses_total
+  - payments_total
+  - statement_balance
+  - minimum_payment
+  - no_interest_payment
+  - current_balance
+  - available_credit
+  - status
+
+Campos nuevos en gastos/pagos:
+- payment_account_expenses:
+  - posted_date
+  - billing_cycle_id
+  - expense_type
+- payment_account_fixed_expenses:
+  - starts_on
+  - ends_on
+- payment_account_payments:
+  - billing_cycle_id
+  - payment_kind
+
+Frontend modificado:
+- frontend/finanzas.html
+  - Nueva subpantalla: Simulación real.
+  - Nuevos campos al crear/editar tarjeta: día de corte, días para pagar, pago mínimo %, pago mínimo fijo.
+  - Tipo de pago: normal, pago para no generar intereses, pago mínimo, extra.
+- frontend/js/finanzas.js
+  - Muestra saldo actual, saldo al corte, pago mínimo, pago para no generar intereses, compras no facturadas y ciclos.
+  - Botón de recalcular ciclos desde el desplegable de cada tarjeta.
+
+Cómo se interpreta como tarjeta real:
+1. El ciclo inicia un día después del corte anterior.
+2. El ciclo cierra en el día de corte configurado.
+3. La fecha límite de pago se calcula sumando payment_grace_days al corte.
+4. Los gastos antes del corte forman el saldo al corte.
+5. Los pagos después del corte reducen el pago para no generar intereses.
+6. Los gastos después del corte quedan como compras no facturadas del ciclo actual.
+7. El saldo actual combina saldo pendiente del último corte + compras no facturadas.
+8. El crédito disponible = límite de crédito - saldo actual.
+
+Notas importantes:
+- Es una simulación operativa fiel a la lógica bancaria general; cada banco puede tener fórmulas exactas propias para pago mínimo, intereses, comisiones e IVA de intereses.
+- Para evitar datos incorrectos, el sistema NO inventa intereses. Solo simula ciclos, deuda, pago mínimo estimado y pago para no generar intereses.

@@ -1,0 +1,16 @@
+V167 - Corrección de imágenes Shopify/Railway
+
+Cambios:
+1. La sincronización ahora construye URLs públicas usando UPLOAD_BASE_URL, APP_URL, PUBLIC_URL o RAILWAY_PUBLIC_DOMAIN.
+2. Si la imagen está guardada en Railway/S3 por /api/storage, ahora se convierte a URL pública antes de mandarla a Shopify.
+3. Antes de mandar una imagen a Shopify se valida que realmente responda como imagen pública real.
+4. Si una imagen está corrupta, perdida, devuelve 404 o devuelve el placeholder SVG, se omite y se registra el error con producto, color/variante y URL.
+5. Si el producto ya existía en Shopify y antes se creó sin imágenes, ahora intenta agregarle las imágenes válidas faltantes.
+6. En productos existentes ya no se ignoran las imágenes: se agregan por separado para evitar duplicados.
+7. El historial de errores de Shopify ahora muestra imagen_url, color/variante y detalle cuando aplica.
+8. Se corrigió la ruta estática /uploads para usar el mismo UPLOAD_DIR que usa el guardado de archivos.
+
+Variables recomendadas en Railway backend:
+UPLOAD_BASE_URL=https://TU_BACKEND_PUBLICO.up.railway.app
+
+Si no la agregas, el sistema intentará usar RAILWAY_PUBLIC_DOMAIN automáticamente.

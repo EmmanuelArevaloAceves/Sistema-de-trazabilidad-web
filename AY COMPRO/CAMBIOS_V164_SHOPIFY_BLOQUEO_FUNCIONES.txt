@@ -1,0 +1,9 @@
+V164 - Bloqueo de funciones durante sincronización Shopify
+
+Cambios:
+1. Se agregó detector de sincronización Shopify activa.
+2. Cuando una función no utilizable intenta ejecutarse durante la sincronización, aparece un desplegable/modal igual al de imágenes masivas.
+3. El modal muestra logo girando, progreso, productos procesados, errores, último producto y tiempo estimado.
+4. El mensaje principal dice: "No utilizable por el momento" debajo del logo.
+5. Se bloquean temporalmente funciones que pueden alterar productos, inventario, catálogos, imágenes masivas, escaneo de inventario y otra sincronización Shopify.
+6. El POS de ventas, búsqueda y navegación se mantienen utilizables.

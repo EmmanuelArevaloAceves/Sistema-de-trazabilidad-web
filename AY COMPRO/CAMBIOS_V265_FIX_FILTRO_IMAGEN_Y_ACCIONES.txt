@@ -1,0 +1,14 @@
+V265 - Fix filtro de medida de imagen + botones compactos
+
+Correcciones:
+- Se compactaron los botones de acciones en la tabla de productos para que no se encimen.
+- El filtro por ancho/alto de imagen principal ahora intenta calcular y guardar medidas faltantes de imágenes principales antiguas al usar el filtro.
+- El filtro normal es estricto:
+  - si pones ancho/alto y NO activas medida inversa, solo devuelve productos con esa medida exacta registrada.
+- El filtro inverso:
+  - devuelve productos con medida diferente o sin medida registrada.
+- Se mantiene el botón Compartir.
+
+Nota técnica:
+- El cálculo automático de medidas antiguas usa la URL de la imagen principal.
+- Para URLs locales relativas necesita PUBLIC_BASE_URL, APP_URL o RAILWAY_PUBLIC_DOMAIN en el backend para resolverlas.

@@ -1,0 +1,21 @@
+V330 - Envia cotización: normalización de estados MX y diagnóstico técnico
+
+Cambios realizados:
+1. Se normalizan teléfonos de México a formato +52XXXXXXXXXX antes de enviar a Envia.
+2. Se limpian acentos en ciudad, colonia, calle y estado para evitar errores de validación por caracteres especiales.
+3. Se agregaron variantes automáticas de código de estado mexicano:
+   - Ejemplo: Michoacán de Ocampo intenta MN, MI, MIC y texto sin acento.
+   - Ejemplo: Jalisco intenta JC, JA, JAL y texto sin acento.
+4. Si una cotización no devuelve tarifas, el backend intenta varias combinaciones:
+   - con colonia
+   - sin colonia
+   - diferentes códigos de estado origen/destino
+5. El frontend ahora muestra el detalle técnico de intentos y el payload enviado si Envia sigue sin regresar tarifas.
+6. La tarifa seleccionada guarda el estado/código usado para que Generar guía use la misma variante que sí cotizó.
+7. El error de API ahora conserva data técnica para mostrarla dentro del modal.
+
+Archivos modificados:
+- backend/src/services/enviaService.js
+- backend/src/controllers/enviaController.js
+- frontend/js/api.js
+- frontend/js/app.js

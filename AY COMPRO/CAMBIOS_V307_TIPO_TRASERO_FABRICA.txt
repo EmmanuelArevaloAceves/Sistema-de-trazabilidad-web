@@ -1,0 +1,13 @@
+V307 - Tipo TRASERO en pedidos de fábrica
+
+Cambios:
+1. Se agregó la opción "TRASERO" en el selector de Tipo de cada apartado.
+2. Aplica en:
+   - Nuevo pedido de fábrica
+   - Crear pedido desde Productos POS
+   - Editor de Pedidos en proceso
+3. Se mantiene la selección guardada al recargar/renderizar el apartado.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/js/factory-order-list.js

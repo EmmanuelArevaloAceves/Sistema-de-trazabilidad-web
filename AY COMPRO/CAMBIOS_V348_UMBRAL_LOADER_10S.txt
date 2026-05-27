@@ -1,0 +1,10 @@
+V348 - Pantalla de carga solo para operaciones lentas
+
+Cambio realizado:
+- Se aumentó el umbral del loader global de 420 ms a 10,000 ms.
+- Si una petición termina antes de 10 segundos, la pantalla de carga ya no aparece.
+- Si la petición dura más de 10 segundos, aparece la pantalla de carga global.
+- Se conserva un mínimo visible de 500 ms para evitar parpadeos si aparece justo al terminar.
+
+Archivo modificado:
+- frontend/js/api.js

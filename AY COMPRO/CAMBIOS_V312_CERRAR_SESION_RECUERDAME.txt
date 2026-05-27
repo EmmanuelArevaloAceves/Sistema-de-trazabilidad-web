@@ -1,0 +1,19 @@
+V312 - Cerrar sesión en Home y Recuérdame en Login
+
+Cambios realizados:
+1. Se agregó botón "Cerrar sesión" arriba a la izquierda en home.html.
+2. El botón limpia:
+   - AY_AUTH_TOKEN
+   - AY_AUTH_USER
+   - AY_SESSION_USER
+   - sessionStorage
+   y redirige a index.html.
+3. Se agregó checkbox "Recuérdame" en el login.
+4. Si está activo, guarda el usuario/correo para rellenarlo automáticamente al volver al login.
+5. Si no está activo, borra el usuario/correo recordado.
+
+Archivos modificados:
+- frontend/home.html
+- frontend/index.html
+- frontend/js/login.js
+- frontend/css/styles.css

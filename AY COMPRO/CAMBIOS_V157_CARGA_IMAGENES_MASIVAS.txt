@@ -1,0 +1,8 @@
+V157 - Pantalla de carga para Imágenes masivas
+
+Cambios:
+1. Al subir imágenes masivas ahora aparece una pantalla/overlay de carga.
+2. El logo gira por ráfagas: giro rápido, pausa, giro medio, pausa, en bucle.
+3. Se muestra el texto 'Tiempo estimado para terminar la carga'.
+4. Se muestra un contador estimado y también el tiempo transcurrido.
+5. El overlay se cierra automáticamente al terminar la carga o si ocurre un error.

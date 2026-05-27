@@ -1,0 +1,23 @@
+V433 Finanzas móvil: recuadros de detalle de tarjeta
+
+Cambio solicitado:
+- En la vista móvil de Finanzas, dentro de Detalles de tarjeta:
+  - Cambiar “Pago límite” por “Fecha límite de pago”.
+  - Quitar “Crédito libre” de esa posición.
+  - Mostrar “Pago para no generar intereses” donde estaba “Pago mínimo”.
+  - Recorrer “Pago mínimo” y dejar en su lugar “Crédito libre”.
+
+Resultado de la cuadrícula para tarjetas de crédito:
+1. Deuda actual
+2. Saldo al corte
+3. Fecha límite de pago
+4. Fecha corte
+5. Pago para no generar intereses
+6. Crédito libre
+
+Archivo modificado:
+- frontend/js/phone-finanzas.js
+
+Validación:
+- node --check en todos los archivos JS.
+- Resultado: 0 errores.

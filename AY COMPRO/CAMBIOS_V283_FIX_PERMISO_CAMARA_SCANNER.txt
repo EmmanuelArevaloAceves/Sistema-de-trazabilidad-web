@@ -1,0 +1,17 @@
+V283 - Fix permiso de cámara para scanner global
+
+Problema corregido:
+- El navegador mostraba Permission denied al abrir el scanner de cámara.
+- La causa principal era el header de seguridad Permissions-Policy del backend, que bloqueaba explícitamente la cámara con camera=().
+
+Cambio realizado:
+- Se actualizó backend/src/server.js para permitir cámara en el mismo sitio:
+  camera=(self)
+
+Resultado esperado:
+- En Railway/producción, al presionar Abrir cámara/Iniciar cámara, el navegador ya puede mostrar la ventana de permiso de cámara.
+- El scanner sigue apareciendo solo cuando se presiona el botón correspondiente.
+- Aplica globalmente porque el header afectaba a todos los scanners: POS normal, carrito temporal, POS móvil y scanner móvil.
+
+Nota:
+- Si el navegador ya tenía la cámara bloqueada manualmente para el dominio, habrá que entrar al candado/ícono de configuración del sitio y cambiar Cámara a Permitir, o borrar permisos del sitio.

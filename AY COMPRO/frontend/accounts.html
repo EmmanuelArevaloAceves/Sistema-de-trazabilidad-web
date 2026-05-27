@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0b1c72">
+  <title>Cuentas bancarias · Ay Compro POS</title>
+  <link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img class="brand-logo-img" src="assets/logo.png" alt="Ay Compro"></div><div><h1>Cuentas</h1><p>Bancos y pagos</p></div></div>
+    <div class="nav-title">CUENTAS</div>
+    <a class="nav-link active" href="accounts.html">🏦 Cuentas bancarias</a>
+    <a class="nav-link" href="shipping.html">📦 Envíos</a>
+    <a class="nav-link" href="pos.html#pos">🛒 Punto de venta</a>
+    <a class="nav-link" href="pos.html#orders">📋 Pedidos</a>
+    <a class="nav-link" href="pos.html">← Volver al POS</a>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="master"><input disabled placeholder="Administración de cuentas bancarias"></div><span id="apiStatus" class="status">Verificando API...</span></header>
+    <section class="content">
+      <div class="hero"><span class="pill">BANCOS</span><h2>Cuentas bancarias</h2><p class="muted">Guarda cuentas, logo/miniatura y su render JPG para usarlo después al enviar por WhatsApp.</p></div>
+      <div class="grid grid2 account-management-grid">
+        <div class="card">
+          <h3 id="accountFormTitle">Nueva cuenta</h3>
+          <form class="clean-form" id="accountForm">
+            <input type="hidden" id="accountId" name="id">
+            <div class="field"><label>Alias / nombre interno</label><input name="name" required placeholder="Ej. OXXO BBVA principal"></div>
+            <div class="field"><label>Titular</label><input name="account_holder" placeholder="Ej. Leonardo Cuauhtemoc Arevalo"></div>
+            <div class="field"><label>Banco</label><input name="bank_name" placeholder="Ej. BBVA, AMEX, Banorte"></div>
+            <div class="field"><label>Número de tarjeta / cuenta</label><input name="account_number" placeholder="4217 4700 4818 0216"></div>
+            <div class="field"><label>CLABE</label><input name="clabe" placeholder="CLABE interbancaria"></div>
+            <div class="field"><label>Referencia</label><input name="account_reference" placeholder="Referencia o notas de pago"></div>
+            <div class="field"><label>RFC / CIF ligado</label><select id="accountBillingProfile" name="billing_profile_id"><option value="">Sin RFC ligado</option></select></div>
+            <div class="field full" id="accountCifBox"></div>
+            <div class="field"><label>Logo / miniatura del banco (opcional)</label><input id="accountLogoFile" type="file" accept="image/*"></div>
+            <div id="selectedAccountLogoBox" class="selected-account-logo-box hidden">
+              <div class="account-mini-preview"><img id="selectedAccountLogoImg" alt="Miniatura seleccionada"></div>
+              <div><b id="selectedAccountLogoTitle">Miniatura seleccionada</b><p class="muted" id="selectedAccountLogoMeta">Se adjuntará a la cuenta.</p></div>
+              <button class="btn small dark" id="clearSelectedAccountLogo" type="button">Quitar</button>
+            </div>
+            <div class="form-actions-inline">
+              <button class="btn green">Guardar cuenta</button>
+              <button class="btn dark" id="clearAccountForm" type="button">Limpiar</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Previsualización del render</h3>
+          <p class="muted">Este JPG es el que luego se usa en el envío por WhatsApp junto con el pedido.</p>
+          <div class="account-preview-wrap">
+            <img id="accountPreviewImage" class="account-preview-image" alt="Preview de cuenta">
+          </div>
+          <div id="accountPreviewMeta" class="account-preview-meta muted">Captura o llena una cuenta para ver la tarjeta renderizada.</div>
+        </div>
+      </div>
+
+      <div class="card account-logo-library-card">
+        <div class="section-head-inline">
+          <div>
+            <h3>Banco de miniaturas</h3>
+            <p class="muted">Estas miniaturas vienen de la tabla <b>account_logo_library</b>. Selecciona una imagen para adjuntarla a la cuenta nueva o editada.</p>
+          </div>
+          <button class="btn" id="newLogoLibraryBtn" type="button">+ Crear miniatura</button>
+        </div>
+        <form id="logoLibraryForm" class="clean-form account-logo-library-form hidden">
+          <input type="hidden" id="logoLibraryId">
+          <div class="field"><label>Nombre de miniatura</label><input id="logoLibraryName" placeholder="Ej. BBVA azul" required></div>
+          <div class="field"><label>Banco relacionado</label><input id="logoLibraryBank" placeholder="Ej. BBVA"></div>
+          <div class="field"><label>Imagen</label><input id="logoLibraryFile" type="file" accept="image/*"></div>
+          <div class="form-actions-inline">
+            <button class="btn green" type="submit">Guardar miniatura</button>
+            <button class="btn dark" id="cancelLogoLibraryEdit" type="button">Cancelar</button>
+          </div>
+        </form>
+        <div id="accountLogoLibraryRows" class="account-logo-library-grid"></div>
+      </div>
+      <div class="card">
+        <h3>Cuentas registradas</h3>
+        <p class="muted">Puedes editar, ver el render o eliminar. El render guardado se reutiliza desde pedidos.</p>
+        <div id="accountRows"></div>
+      </div>
+
+    </section>
+  </main>
+</div>
+<div id="toastContainer" class="toastbox"></div>
+<script type="module" src="js/accounts.js"></script>
+<div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

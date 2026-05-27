@@ -1,0 +1,13 @@
+V227 - Corrección visual de puntadas y EVA en Producto POS → Fábrica
+
+Cambios:
+- Corregido el layout de Secuencia de hilo / EVA dentro del modal.
+- El campo Puntadas ya no queda comprimido ni cortado.
+- El selector EVA sobre hilo ahora tiene selector visual como Hilo/color.
+- EVA muestra cuadrito de color HEX, nombre, SKU y HEX.
+- Se conserva la lógica de puntadas por paso generadas desde DST.
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

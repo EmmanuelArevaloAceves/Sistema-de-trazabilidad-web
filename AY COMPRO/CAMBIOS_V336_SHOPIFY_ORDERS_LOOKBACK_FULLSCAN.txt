@@ -1,0 +1,8 @@
+V336 Shopify pedidos POS
+
+- El botón Sincronizar Shopify ahora hace full scan de los pedidos recientes accesibles y no solo de las últimas 24 horas.
+- Default del programador aumentado a 60 días de ventana accesible con read_orders.
+- Si created_at_min regresa 0, se hace fallback a /orders.json?status=any para traer los más recientes accesibles.
+- Los pedidos Shopify se importan al POS aunque no se encuentre SKU/variant_id local, con status SHOPIFY y alerta en notas, sin descontar inventario.
+- El toast ahora muestra nuevos, ya existentes, alertas, errores y revisados.
+- Si Shopify no regresa pedidos, se informa que puede requerirse read_all_orders para históricos más antiguos.

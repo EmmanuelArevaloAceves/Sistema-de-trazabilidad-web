@@ -1,0 +1,24 @@
+V319 - Estado INCIDENCIA + preparación Envia.com
+
+Cambios realizados:
+1. Se agregó el estado INCIDENCIA al POS.
+2. INCIDENCIA aparece en:
+   - filtro de pedidos POS
+   - selector de estado dentro de cada pedido
+   - dashboard principal de pedidos por estado
+   - versión móvil de pedidos
+   - estilos visuales/badges/selectores
+3. Se reforzó SUCURSAL en filtros/selectores móviles y POS.
+4. Backend:
+   - allowedStatuses incluye INCIDENCIA.
+   - setupService actualiza el ENUM de orders.status con INCIDENCIA.
+   - se agregaron columnas para tracking Envia en orders.
+5. Envia.com:
+   - se agregó configuración por variables de Railway.
+   - se creó servicio backend base enviaService.js.
+   - se crearon rutas /api/envia/orders/:id/quote y /api/envia/orders/:id/ship.
+   - se agregó botón Generar guía en cada pedido.
+   - el modal pide caja/peso/medidas y toma datos del pedido/cliente.
+6. Se agregó documentación:
+   - ENVIA_RAILWAY_CONFIGURACION.txt
+   - docs/migracion_v319_incidencia_envia.sql

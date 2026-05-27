@@ -1,0 +1,40 @@
+V406 - Finanzas móvil
+
+Se agregó una versión móvil completa del módulo Finanzas, usando la misma API y estructura de datos del módulo web V405.
+
+Archivos agregados:
+- frontend/phone-finanzas.html
+- frontend/js/phone-finanzas.js
+
+Archivos modificados:
+- frontend/js/phone-common.js
+- frontend/js/phone-dashboard.js
+- frontend/service-worker.js
+- frontend/manifest.webmanifest
+
+Funciones móviles incluidas:
+- Acceso desde Versión teléfono.
+- Botón Finanzas en el dashboard móvil, visible solo con permiso finanzas / finance / finance_accounts.
+- Botón Finanzas en la barra inferior móvil, visible solo con permiso de finanzas.
+- Pantallas internas móviles:
+  - Resumen
+  - Tarjetas
+  - Gastos
+  - Pagos
+  - Estadística
+  - Simulación real
+- Crear y editar payment_accounts desde móvil.
+- Cargar miniatura/logo e imagen de tarjeta desde móvil.
+- Configurar tarjeta de crédito o débito.
+- Configurar límite de crédito, día de corte, días para pago, pago mínimo y fecha de pago.
+- Ver miniaturas de banco/tarjeta y últimos 4 dígitos.
+- Registrar gastos variables.
+- Registrar gastos fijos mensuales.
+- Registrar pagos.
+- Registrar transferencia interna entre payment_accounts desde el formulario de gasto.
+- Ver ciclos reales de tarjeta de crédito: corte, fecha límite, saldo al corte, pago mínimo y pago para no generar intereses.
+
+Notas:
+- No se crearon tablas nuevas porque se reutilizan las tablas ya agregadas en V405.
+- El backend ya protege /api/finance/* con permiso de finanzas.
+- Si el usuario no tiene permiso, la pantalla móvil no renderiza el módulo y muestra aviso de acceso denegado.

@@ -1,0 +1,9 @@
+V342 - Scanner móvil cantidad post escaneo
+
+- Se agregó checkbox "Agregar cantidad post escaneo" en Scanner móvil > Subir.
+- Al escanear con cámara y tener activo el checkbox, se pausa la cámara y se abre un modal de cantidad.
+- El input de cantidad se enfoca automáticamente para abrir teclado del teléfono.
+- Al capturar cantidad y presionar Enter/Subir, se cierra teclado y modal.
+- La cantidad capturada se usa como cantidad a subir al inventario del SKU escaneado.
+- Después de subir inventario, se muestra el overlay del producto durante 1 segundo.
+- Al cerrar el overlay, se reactiva la cámara para volver a escanear.

@@ -1,0 +1,21 @@
+V190 - Corrección solicitada
+
+1) Envíos ahora es página separada:
+   - nuevo frontend/shipping.html
+   - nuevo frontend/js/shipping.js
+   - link en sidebar debajo de Cuentas bancarias.
+
+2) Cuentas bancarias vuelve a ser solo cuentas:
+   - se quitó la sección de envíos embebida en accounts.html.
+
+3) Selectores en pedidos/POS:
+   - se corrigió la detección de selects por data-attributes, no solo por id/name.
+   - los selectores de cuenta ya muestran miniaturas adjuntas.
+   - los selectores de envío ya muestran miniaturas adjuntas.
+   - los estados usan puntos de color.
+   - selección larga ya no agranda el selector: se corta con ellipsis.
+   - se corrigió el acomodo para evitar encimados en el dashboard de pedidos.
+
+4) Backend:
+   - se conserva shipping_logo_library.
+   - shipping_methods conserva provider_type, description y logo_url.

@@ -1,0 +1,10 @@
+V394 - Buscador visual con clasificación primero
+
+- Corrige el problema de sobreponer reglas de manga larga sobre gorras o viceversa.
+- Primero clasifica la imagen como: gorra, manga larga, manga corta, jersey, juvenil, sudadera, oversize o general.
+- Después aplica la lógica específica del tipo detectado.
+- Conserva la lógica fina de gorras tipo V392: corona, visera, logo y familias de color por zona.
+- Conserva la lógica V387 que funcionó mejor con manga larga: forma, silueta, estampado, color e histograma.
+- Las reglas de gorra ya no se ejecutan para manga larga.
+- Las reglas de manga larga ya no deciden cuando la imagen fue clasificada como gorra.
+- No se modificó backend, deploy, package.json, BD, pedidos, inventario, bucket ni sincronizaciones.

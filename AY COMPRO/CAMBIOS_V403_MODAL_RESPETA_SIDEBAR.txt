@@ -1,0 +1,6 @@
+V403
+- El modal del buscador visual en POS escritorio ahora calcula el ancho real del sidebar.
+- Si el sidebar está desplegado, el modal se centra solo dentro del área principal.
+- Si el sidebar está colapsado, el modal se ajusta al nuevo ancho.
+- El fondo oscuro del modal ya no tapa ni invade el sidebar.
+- No se tocó backend, BD, package, pedidos, inventario, Shopify ni sincronizaciones.

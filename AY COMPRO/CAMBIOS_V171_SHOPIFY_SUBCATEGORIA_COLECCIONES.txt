@@ -1,0 +1,11 @@
+V171 - Shopify: subcategoría como categoría principal y colecciones
+
+Cambios:
+- El campo product_type de Shopify ahora toma la subcategoría del POS.
+- Si el producto no tiene subcategoría, usa categoría como respaldo.
+- Las subsubcategorías del POS ahora se crean/usan como colecciones personalizadas en Shopify.
+- Las subsubsubcategorías del POS ahora se crean/usan como colecciones personalizadas en Shopify.
+- Al sincronizar un producto existente, también se revisa y se asigna a sus colecciones faltantes.
+- Si la colección ya existe, se reutiliza; no se duplica.
+- Si el producto ya pertenece a la colección, no intenta volver a agregarlo.
+- Si falla la asignación de colección, el producto sigue sincronizando y se registra el error en historial.

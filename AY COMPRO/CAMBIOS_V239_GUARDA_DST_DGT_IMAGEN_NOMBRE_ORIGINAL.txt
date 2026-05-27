@@ -1,0 +1,25 @@
+V239 - Guardado real de imagen/DST/DGT con nombre original
+
+Correcciones:
+- En Producto POS → Fábrica, al enviar a procesando ahora captura correctamente los archivos del modal:
+  - Foto del apartado
+  - Archivo DST
+  - Archivo DGT
+- Los archivos se envían por apartado:
+  - section_photo_0
+  - section_dst_0
+  - section_dgt_0
+- También se mandan los archivos del primer apartado como archivos principales:
+  - image
+  - dst
+  - dgt
+  Esto permite que la vista de En proceso los muestre aunque lea archivos generales.
+- Backend copia los archivos del primer apartado al nivel general del pedido si no existen generales.
+- El uploader de orders ahora guarda con el mismo nombre original del archivo, sin renombrarlo con timestamp.
+- Se conserva el original_name en base de datos.
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- backend/src/middleware/upload.js
+- backend/src/services/factoryService.js

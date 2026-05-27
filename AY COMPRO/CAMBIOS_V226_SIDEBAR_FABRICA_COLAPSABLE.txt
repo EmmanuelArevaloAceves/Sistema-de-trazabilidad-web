@@ -1,0 +1,18 @@
+V226 - Sidebar desplegable/colapsable en Fábrica
+
+Cambios realizados:
+- Se agregó botón ☰ en el topbar de las pantallas de Fábrica.
+- El sidebar de Fábrica ahora puede quedar semi cerrado, igual que el POS de ventas.
+- Se conserva el estado usando localStorage con la llave FACTORY_SIDEBAR_COLLAPSED.
+- También se puede alternar el estado haciendo clic en el bloque de marca/logo.
+- Aplicado en: factory-dashboard, factory-new-order, factory-product-picker, factory-orders, factory-finished, factory-inventory y factory-catalogs.
+
+Archivos nuevos/modificados:
+- frontend/js/factory-sidebar.js
+- frontend/factory-dashboard.html
+- frontend/factory-new-order.html
+- frontend/factory-product-picker.html
+- frontend/factory-orders.html
+- frontend/factory-finished.html
+- frontend/factory-inventory.html
+- frontend/factory-catalogs.html

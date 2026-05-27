@@ -1,0 +1,6 @@
+V211 - Editar producto desde resultado de lectura SKU
+
+- En el módulo POS / Lectura SKU-QR, cada tarjeta del historial de Resultado ahora muestra el botón “✏️ Modificar”.
+- El botón abre product.html?id=ID_DEL_PRODUCTO para editar el producto relacionado al SKU leído.
+- El backend /api/orders/scan-sku ahora devuelve product_id junto con los datos de lectura.
+- No se agregaron funciones offline ni sincronización a esta versión online.

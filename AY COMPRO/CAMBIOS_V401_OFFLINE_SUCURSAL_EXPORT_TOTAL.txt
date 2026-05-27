@@ -1,0 +1,51 @@
+V401 · Integración selectiva POS Offline/Sucursal hacia Online
+
+Objetivo:
+- El online conserva sus funciones actuales.
+- Se agrega soporte para recibir/visualizar exportaciones completas de sucursal sin reemplazar datos globales.
+
+Archivos agregados:
+- backend/src/services/offlineSyncService.js
+- backend/src/controllers/offlineSyncController.js
+- backend/src/routes/offlineSyncRoutes.js
+- backend/src/services/cashService.js
+- backend/src/controllers/cashController.js
+- backend/src/routes/cashRoutes.js
+
+Archivos modificados:
+- backend/src/server.js
+- backend/src/services/setupService.js
+- backend/src/services/branchService.js
+- frontend/sucursales.html
+- frontend/js/sucursales.js
+
+Endpoints nuevos protegidos con requireAuth:
+- POST /api/offline/branch-export
+- POST /api/offline/prepare
+- GET /api/offline/sync-logs
+- GET /api/cash/summary
+- POST /api/cash/opening
+- POST /api/cash/close
+- POST /api/cash/close-total
+- GET /api/cash/closures
+- GET /api/cash/closures/:id/report
+- GET /api/cash/expenses
+- POST /api/cash/expenses
+- GET /api/cash/report
+- GET /api/cash/payments
+
+Reglas de seguridad de datos:
+- El reemplazo es por branch_id.
+- No se borra catálogo general.
+- No se borran pedidos Shopify.
+- No se borran pedidos del POS principal.
+- No se borran sucursales diferentes.
+- No se borran datos de fábrica.
+
+Reglas de métricas:
+- Pedidos con total <= 0 no cuentan como venta ni piezas vendidas.
+- Pedidos CANCELADO/DEVUELTO no cuentan en ventas.
+- Los pedidos de sucursal se consultan por branch_id.
+
+Reportes:
+- Los cierres TOTAL recalculan cierres temporales usando la semana lunes-domingo del created_at del cierre final.

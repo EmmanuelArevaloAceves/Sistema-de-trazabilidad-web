@@ -1,0 +1,8 @@
+V163 - Corrección Shopify 429, imágenes inválidas y variantes existentes
+
+Cambios:
+1. Shopify 429: se agregó limitador de llamadas a la API para no pasar de ~2 llamadas por segundo y reintentos automáticos con espera.
+2. Imágenes inválidas: se validan URLs básicas antes de mandar a Shopify. Si Shopify rechaza imágenes, el producto se reintenta sin imágenes y se registra advertencia con producto y color/variante.
+3. Variantes duplicadas: se mejoró el nombre único de variante para evitar errores tipo "Black / - already exists".
+4. Productos existentes: si el diseño/producto ya existe, se actualiza el producto y se reutilizan/actualizan las variantes por SKU u option1, en lugar de intentar crearlas otra vez.
+5. Historial de errores: las advertencias de imagen inválida se guardan en el payload de errores para que aparezcan en el historial inferior.

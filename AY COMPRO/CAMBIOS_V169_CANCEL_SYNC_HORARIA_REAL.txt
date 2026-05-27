@@ -1,0 +1,8 @@
+V169 - Corrección real para detener sincronización horaria Shopify
+
+Cambios:
+- Los endpoints /shopify/sync/cancel-active y /shopify/sync/cancel/:id ya NO son bloqueados por el modal de "No utilizable por el momento".
+- El botón Detener sincronización primero llama a /shopify/sync/cancel-active, que detecta jobs manuales y jobs iniciados por horario desde Railway.
+- Si el navegador no tiene el ID o tiene un ID viejo, el backend busca y detiene el job activo más reciente.
+- Si hay jobs pegados en base de datos con estado EJECUTANDO/CANCELANDO, los marca como CANCELADO para limpiar el estado y liberar la pantalla.
+- Permite volver a probar imágenes/Shopify después de detener el job horario.

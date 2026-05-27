@@ -1,0 +1,13 @@
+V117 - Scanner móvil mejorado
+
+- En phone-scanner.html / Scanner móvil:
+  - La pestaña Detalles mantiene escaneo con cámara.
+  - La pestaña Subir ahora puede escanear con cámara y subir inventario automáticamente.
+  - La pestaña Trazabilidad ahora puede escanear con cámara y consultar automáticamente.
+  - Se agregó modo "Agregar cantidad manual": al activarlo, escribes la cantidad y cada escaneo sube esa cantidad.
+  - Se agregó soporte para Enter con scanner físico en subir, detalles y trazabilidad.
+
+- En backend /orders/scan-sku:
+  - Ahora acepta qty en el body.
+  - Si qty viene activo, puede subir inventario aunque el código no termine en -cantidad.
+  - Si el QR viene como SKU-cantidad y qty está activo, conserva el SKU base y usa la cantidad manual.

@@ -1,0 +1,27 @@
+CAMBIOS DE SEGURIDAD APLICADOS
+
+Archivo modificado:
+- backend/src/server.js
+
+Cambios realizados:
+1. Se desactivó X-Powered-By para no exponer Express.
+2. Se activó trust proxy para Railway, necesario para detectar HTTPS detrás del proxy.
+3. Se agregó middleware de headers de seguridad:
+   - Strict-Transport-Security
+   - Content-Security-Policy
+   - X-Frame-Options
+   - X-Content-Type-Options
+   - Referrer-Policy
+   - Permissions-Policy
+4. Se cambió CORS para permitir restricción por variable de entorno:
+   - CORS_ALLOWED_ORIGINS
+   Si la variable está vacía, el sistema se comporta como antes para no romper funciones.
+
+Variables recomendadas en Railway:
+- NODE_ENV=production
+- CORS_ALLOWED_ORIGINS=https://sistema.aycompro.com.mx,https://aycompro.com.mx
+
+Notas:
+- No se modificaron funciones del POS, fábrica, Shopify, pedidos ni base de datos.
+- La política CSP se dejó compatible con la app actual porque existen scripts inline en el frontend.
+- Después de desplegar, volver a probar en securityheaders.com.

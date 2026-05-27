@@ -1,0 +1,8 @@
+V314 - Estadísticas generales como módulo desde Home
+
+Cambios:
+1. Se quitó el recuadro completo de estadísticas embebido dentro del Home.
+2. Se agregó en el Home un botón/tarjeta "Estadísticas generales" con la misma forma visual de POS, Fábrica y Teléfono.
+3. Se creó la pantalla independiente frontend/general-stats.html.
+4. La nueva pantalla conserva todas las estadísticas generales, filtros, auditoría PDF y permiso de Finanzas/estadísticas.
+5. El Home queda solo como menú de módulos.

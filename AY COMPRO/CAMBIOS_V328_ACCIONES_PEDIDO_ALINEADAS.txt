@@ -1,0 +1,8 @@
+V328 - Acciones de pedido alineadas
+
+Cambios:
+- Se eliminó el texto "Puedes seleccionar varios." debajo de Comprobantes.
+- Se corrigió el acomodo de los tres botones azules:
+  Guardar cambios, Agregar producto y Generar guía.
+- Los tres botones ahora quedan en el mismo nivel dentro del bloque de acciones del pedido.
+- En pantallas chicas siguen acomodándose verticalmente para no romper la vista.

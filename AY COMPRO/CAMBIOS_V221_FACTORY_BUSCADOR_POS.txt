@@ -1,0 +1,18 @@
+V221 - Buscador POS dentro de fábrica
+
+Cambios incluidos:
+- En Nuevo pedido de fábrica se agregó un buscador de productos POS con filtros por:
+  categoría, subcategoría, subsubcategoría, subsubsubcategoría y subsubsubsubcategoría.
+- Se eliminó de esta vista la lógica visual de Shopify, QR y Borrador; no aparecen esos botones.
+- Al dar clic en un producto se abre un desplegable con:
+  imagen, descripción, ruta de categorías, variaciones, SKU, color, talla, stock y precio.
+- El desplegable incluye botón para abrir el editor completo del producto.
+- El botón "Usar para este pedido" liga el producto POS al pedido de fábrica.
+- El pedido se envía con el flujo existente de fábrica usando /api/factory/orders:
+  queda en PROCESO, se liga al producto POS y ejecuta la lógica existente de descuento de fábrica.
+- El botón final ahora dice "Enviar pedido a fábrica".
+
+Archivos modificados:
+- frontend/factory-new-order.html
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

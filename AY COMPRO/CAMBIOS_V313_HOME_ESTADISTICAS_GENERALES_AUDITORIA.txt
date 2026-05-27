@@ -1,0 +1,41 @@
+V313 - Home: Estadísticas generales + auditoría PDF
+
+Cambios realizados:
+1. Se agregó en home.html un nuevo recuadro llamado "Estadísticas generales".
+2. Incluye filtros superiores:
+   - Fecha inicial
+   - Fecha final
+   - Semana, Mes, 6 meses, Anual
+   - Check para ver Punto de venta
+   - Check para ver Fábrica
+3. Incluye botón "Descargar auditoría PDF" que abre una auditoría imprimible con las gráficas filtradas y contextualización debajo de cada gráfica.
+4. Estadísticas POS incluidas:
+   - Pedidos POS
+   - Piezas POS
+   - Venta cobrada si el usuario tiene permiso Finanzas/estadísticas
+   - Deuda pendiente si el usuario tiene permiso Finanzas/estadísticas
+   - Piezas por categoría/subcategoría y talla
+   - Finanzas por cuenta
+   - Paqueterías más usadas
+   - Estado de pedidos
+   - Top clientes
+5. Top clientes:
+   - Al dar click en un cliente se muestran sus pedidos.
+   - Al dar click en un pedido se abre POS > Pedidos y se intenta abrir el pedido real.
+6. Estadísticas fábrica incluidas:
+   - Pedidos de fábrica
+   - Piezas de fábrica
+   - Estados de producción
+   - Productos más producidos
+   - Operadores
+   - Materiales críticos
+7. Se agregó gráfica comparativa Producción vs Stock POS para productos que coinciden por nombre entre producción y POS.
+8. Respeta el permiso Finanzas/estadísticas:
+   - Si no existe, no renderiza datos de dinero.
+   - El resto de estadísticas operativas sí se muestran.
+
+Archivos modificados:
+- frontend/home.html
+- frontend/js/home-general-stats.js
+- frontend/js/app.js
+- frontend/css/styles.css

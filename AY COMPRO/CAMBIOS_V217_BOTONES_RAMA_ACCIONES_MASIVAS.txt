@@ -1,0 +1,6 @@
+V217 - Ajuste visual de botones "Ver ramas" en acciones masivas
+
+- Los botones "Ver ramas" ahora miden aprox. 65% del ancho de cada selector.
+- Quedan centrados debajo de su categoría correspondiente.
+- El bloque de cambio masivo usa grid responsive para que los controles no se salgan del recuadro principal.
+- No se modificaron endpoints ni base de datos.

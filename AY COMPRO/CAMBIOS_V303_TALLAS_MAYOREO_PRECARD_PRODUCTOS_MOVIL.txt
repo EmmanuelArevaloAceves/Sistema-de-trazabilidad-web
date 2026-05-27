@@ -1,0 +1,15 @@
+V303 - Precard de productos móvil: piezas por talla y precio mayorista
+
+Cambios realizados:
+1. En las tarjetas de productos móviles, en lugar de mostrar solo la suma general de piezas, ahora se renderiza la cantidad de piezas por talla.
+2. Cada talla aparece en cuadros grises pequeños con formato:
+   TALLA : X pzs
+3. Si una talla existe pero su cantidad es 0, su cuadro aparece en gris más oscuro y el texto queda tachado.
+4. Se agregó el precio mayorista fuera de la tarjeta del producto si existe.
+5. También se agregó el precio mayorista dentro del visualizador/detalle del producto.
+6. Dentro del detalle, cada variación muestra también el mayoreo si esa variación lo tiene.
+7. Si no existe precio mayorista, no se muestra.
+
+Archivos modificados:
+- frontend/js/phone-pos.js
+- frontend/css/styles.css

@@ -1,0 +1,17 @@
+V249 - Shopify: Borrador/Activo automático por stock
+
+Cambios:
+- La sincronización Shopify ahora calcula stock total del producto local.
+- Si stock total = 0:
+  - Shopify recibe status = draft.
+- Si stock total >= 1:
+  - Shopify recibe status = active.
+- Aplica tanto para productos nuevos como para productos existentes.
+- En productos existentes, si solo cambia el stock y eso cambia el estado, también actualiza el status.
+- Se agregó en el resultado de sincronización:
+  - shopify_status
+  - stock_total
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivo modificado:
+- backend/src/services/shopifyService.js

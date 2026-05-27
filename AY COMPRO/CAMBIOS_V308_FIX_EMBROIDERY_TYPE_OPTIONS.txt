@@ -1,0 +1,13 @@
+V308 - Fix pedidos en proceso/terminados no renderizan
+
+Problema:
+- En V307 se agregó el selector de tipo con la función embroideryTypeOptions en Nuevo pedido, pero Pedidos en proceso / Terminados usaban esa función sin tenerla definida.
+- Eso provocaba el error: embroideryTypeOptions is not defined.
+
+Corrección:
+- Se agregó la función embroideryTypeOptions también en factory-order-list.js.
+- Se mantiene la nueva opción TRASERO.
+- Ahora renderizan correctamente Pedidos en proceso y Terminados.
+
+Archivo modificado:
+- frontend/js/factory-order-list.js

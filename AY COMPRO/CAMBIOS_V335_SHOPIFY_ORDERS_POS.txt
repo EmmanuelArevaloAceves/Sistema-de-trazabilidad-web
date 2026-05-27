@@ -1,0 +1,20 @@
+V335 - Pedidos Shopify hacia POS
+
+- Nuevo estado de pedido: SHOPIFY.
+- Se agrega SHOPIFY en filtros y tarjetas del dashboard de pedidos.
+- Botón "Sincronizar Shopify" junto a los filtros de pedidos.
+- Nuevo endpoint: POST /api/shopify/orders/sync.
+- Scheduler automático cada 15 minutos para leer únicamente pedidos Shopify.
+- Importa pedidos Shopify como pedidos POS con status SHOPIFY.
+- Identifica productos por Shopify variant_id cuando hay mapeo o por SKU.
+- Descuenta inventario local cuando hay stock suficiente.
+- Si falta stock o no se encuentra algún SKU, el pedido entra con alerta en notas/importación.
+- Guarda datos Shopify en orders: shopify_order_id, name, financial_status, fulfillment_status, gateway, admin link y raw JSON.
+- Si Shopify trae tracking/guía, lo liga al pedido como rastreo.
+- Agrega tabla shopify_variant_sync_state para mapear variantes POS ↔ Shopify en futuras sincronizaciones de productos.
+
+Variables útiles en Railway:
+SHOPIFY_ORDERS_SYNC_ENABLED=true
+SHOPIFY_ORDERS_INTERVAL_MS=900000
+SHOPIFY_ORDERS_LOOKBACK_MINUTES=1440
+SHOPIFY_ORDERS_SYNC_LIMIT=50

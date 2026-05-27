@@ -1,0 +1,19 @@
+V238 - Fix error 500 al enviar a procesando desde Producto POS
+
+Correcciones:
+- Se corrigió el envío de prioridad:
+  - priority base ahora manda NORMAL cuando el nivel visual es MEDIA.
+  - priority_level conserva MEDIA/BAJA/ALTA/URGENTE para la lógica visual.
+- Se corrigió color_steps_json:
+  - ya no manda thread_id como factory_color_id.
+  - evita errores de FK o referencias incorrectas al guardar pasos.
+- Backend más robusto:
+  - normaliza priority y priority_level antes de insertar/actualizar.
+  - MEDIA/MEDIO se convierten correctamente según la columna correspondiente.
+- Se mantiene status PROCESO para que aparezca en En proceso.
+- Se agregó console.error más claro si vuelve a fallar.
+- No se modificó base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- backend/src/services/factoryService.js

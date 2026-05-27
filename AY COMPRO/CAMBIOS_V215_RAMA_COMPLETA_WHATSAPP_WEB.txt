@@ -1,0 +1,15 @@
+V215 - Rama completa legible + WhatsApp Web
+
+1. Acciones masivas / cambio de categorías
+- Se volvió a mostrar la rama completa en los selectores de cambio masivo de categorías.
+- El panel de opciones de esos selectores ahora se abre más ancho para poder leer rutas largas.
+- El texto de las rutas largas permite saltos de línea para distinguir categorías con nombres repetidos.
+- La lógica de cambio de rama se mantiene igual: si se elige un nivel inferior, el sistema ajusta automáticamente los niveles padre correspondientes.
+
+2. Pedidos / WhatsApp
+- El botón de envío por WhatsApp ahora abre WhatsApp Web directamente.
+- Se conserva el mismo texto del pedido que ya generaba el sistema.
+- El mensaje también se copia al portapapeles como respaldo por si WhatsApp Web no lo pega automáticamente.
+
+3. Validación
+- Se validó sintaxis de frontend y backend con node --check.

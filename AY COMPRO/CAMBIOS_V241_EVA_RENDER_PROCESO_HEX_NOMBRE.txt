@@ -1,0 +1,15 @@
+V241 - EVA correcta en Pedidos en proceso
+
+Corrección:
+- El backend ahora recupera nombre, SKU y HEX de la EVA al cargar los apartados/pasos.
+- Antes solo se guardaba el ID de la EVA y el render mostraba "EVA capturada" con color negro por defecto.
+- En proceso ahora debe mostrar:
+  - nombre real de la EVA
+  - SKU real de la EVA
+  - HEX/color real de la EVA
+- Se ajustó el render del listado para usar eva_hex real.
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivos modificados:
+- backend/src/services/factoryService.js
+- frontend/js/factory-order-list.js

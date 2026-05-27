@@ -1,0 +1,1 @@
+V344: El checkbox Agregar cantidad post escaneo cancela la suma automática +1 de la cámara y bloquea el scanner desde el primer frame para evitar doble lectura.

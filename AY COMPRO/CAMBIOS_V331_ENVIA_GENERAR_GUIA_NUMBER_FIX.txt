@@ -1,0 +1,15 @@
+V331 - Envia generar guía: número exterior separado
+
+Corrección realizada:
+- Envia estaba devolviendo: Required property missing: number en origin.
+- Se separó el número exterior del remitente y se manda como origin.number.
+- Se separó automáticamente el número exterior del destinatario cuando viene en el campo calle, por ejemplo: CURICAVERI 61.
+- Calle ya se manda sin número cuando es posible, y el número va en la propiedad number.
+- Se agregó validación clara si falta ENVIA_ORIGIN_NUMBER en Railway.
+- Se agregó validación clara si el destinatario no trae número exterior.
+
+Variable obligatoria en Railway:
+ENVIA_ORIGIN_NUMBER=1738
+
+Archivo modificado:
+- backend/src/services/enviaService.js

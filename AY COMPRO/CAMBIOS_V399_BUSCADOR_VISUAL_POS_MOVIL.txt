@@ -1,0 +1,26 @@
+V399 - Buscador visual copiado a puntos de venta
+
+1. Se mantuvo la lógica manual por segmento de V398:
+   - Manga larga
+   - Manga corta
+   - Gorra
+   - Jersey
+   - Juvenil
+
+2. Se agregó el botón al Punto de venta escritorio:
+   - 📷 Buscar por imagen
+   - Abre el mismo panel visual.
+   - Al tocar un resultado abre la ventana normal de venta para seleccionar variante, cantidad y precio.
+   - Si el stock está en 0 no se muestra en POS, salvo que la llave maestra esté activa.
+
+3. Se agregó buscador visual al POS móvil:
+   - Subir/tomar foto
+   - Texto opcional
+   - Botones por segmento
+   - Al tocar un resultado abre el modal móvil normal para agregar al carrito.
+
+4. Se agregó buscador visual al apartado móvil de Productos:
+   - Misma foto/texto/segmentos
+   - Al tocar un resultado abre el detalle móvil del producto.
+
+5. No se tocaron Railway, package.json, backend de arranque, BD, pedidos, Shopify, sincronizaciones ni bucket.

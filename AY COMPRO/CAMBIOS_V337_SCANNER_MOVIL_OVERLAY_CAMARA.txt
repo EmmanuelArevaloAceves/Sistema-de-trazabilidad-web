@@ -1,0 +1,8 @@
+V337 - Scanner móvil mejorado
+
+- Se agregó overlay temporal de 2 segundos al escanear/subir inventario con cámara.
+- El overlay muestra foto del producto, nombre, cantidad previa, cantidad escaneada y cantidad final.
+- Mientras el overlay está activo, la cámara queda pausada y después se reanuda automáticamente.
+- Las opciones de cámara se ocultaron en un botón desplegable: Opciones de cámara.
+- Se mejora la visibilidad del video del scanner en teléfono.
+- Se detectan cámaras disponibles, se prioriza la cámara trasera/principal y se guarda la mejor cámara usada en localStorage.

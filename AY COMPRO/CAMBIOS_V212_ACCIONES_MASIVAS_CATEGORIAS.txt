@@ -1,0 +1,32 @@
+CAMBIOS V212 - Acciones masivas: selección y cambio de categorías
+
+1. En Acciones masivas se agregó selección por producto:
+   - Checkbox en cada fila de la vista previa.
+   - Checkbox superior para seleccionar/deseleccionar todos los productos visibles de la página actual.
+   - Contador de productos seleccionados.
+   - La selección se deduplica por product_id para evitar repetir productos que aparecen en varias tallas/variaciones.
+
+2. Se agregó bloque "Cambiar categoría de productos seleccionados":
+   - Nueva categoría.
+   - Nueva subcategoría.
+   - Nueva subsubcategoría.
+   - Nueva subsubsubcategoría.
+   - Botón Cambiar.
+
+3. Los selectores de destino muestran todas las ramas disponibles y las opciones de niveles inferiores incluyen la ruta completa para identificar a qué rama pertenecen.
+
+4. Al seleccionar una subcategoría, subsubcategoría o subsubsubcategoría de otra rama, el sistema calcula automáticamente sus padres correctos y actualiza el producto a esa rama completa.
+
+5. Se agregó endpoint backend:
+   POST /api/products/bulk-category
+   Actualiza category_id, subcategory_id, subsubcategory_id y subsubsubcategory_id de los productos seleccionados.
+
+6. Se extendieron las acciones masivas existentes para poder respetar product_ids seleccionados cuando se envían desde el frontend.
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/css/styles.css
+- backend/src/routes/productRoutes.js
+- backend/src/controllers/productController.js
+- backend/src/services/productService.js

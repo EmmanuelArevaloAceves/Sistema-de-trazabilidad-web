@@ -1,0 +1,10 @@
+V243
+- Se agregó loader global reutilizable para todas las llamadas API.
+- El loader replica el modal emergente del sincronizador: logo girando, textos dinámicos y barra de carga.
+- Los textos cambian automáticamente según la operación (cargando, guardando, actualizando, eliminando, subiendo).
+- Se agregó AYLoading.show/update/hide para reutilización manual si una pantalla requiere control fino.
+- Se mejoró el sistema visual de toasts abajo a la derecha:
+  * verde = operación correcta
+  * amarillo = aviso / advertencia
+  * rojo = error
+- Si una llamada API falla y no se completa, aparece toast rojo automático con el error.

@@ -1,0 +1,13 @@
+V324 - Envia: corrección de autocompletado por CP
+
+Cambios realizados:
+1. El modal de Generar guía ya no renderiza objetos como texto [object Object].
+2. Se corrigió el autocompletado por CP para colonia, ciudad y estado.
+3. Si Envia/Geocodes devuelve colonia, estado o ciudad como objeto, ahora se extrae el nombre/código correctamente.
+4. Al abrir el modal con un CP existente, el autocompletado ahora sobreescribe los campos incorrectos automáticamente.
+5. Calle y número se siguen tomando del campo street del cliente, no de address_line.
+6. Si el CP no trae algún dato, el campo queda editable para capturarlo manualmente.
+
+Archivos modificados:
+- frontend/js/app.js
+- backend/src/services/enviaService.js

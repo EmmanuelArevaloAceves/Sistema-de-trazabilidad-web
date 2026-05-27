@@ -1,0 +1,17 @@
+V425 Fechas legibles en Finanzas
+
+Cambios:
+- En Finanzas web se cambió la lectura de fechas a formato largo en español.
+- En Finanzas móvil se cambió la lectura de fechas a formato largo en español.
+- Ejemplos:
+  - 2026-06-05 ahora se muestra como 5 de junio del 2026.
+  - 2026-05-18 03:34 ahora se muestra como 18 de mayo del 2026, 3:34 a.m.
+- No se cambia cómo se guardan las fechas en base de datos; se siguen guardando en formato SQL/numérico.
+- El cambio es solo visual para evitar confusión entre formatos de fecha.
+
+Archivos modificados:
+- frontend/js/finanzas.js
+- frontend/js/phone-finanzas.js
+
+Validación:
+- node --check en ambos archivos modificados.

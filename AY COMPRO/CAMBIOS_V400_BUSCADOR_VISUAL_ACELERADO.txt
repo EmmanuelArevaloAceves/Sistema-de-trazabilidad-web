@@ -1,0 +1,18 @@
+V400 - Buscador visual acelerado
+
+Cambios principales:
+1. No se cambió Railway, backend, package.json, base de datos, pedidos, inventario, bucket ni sincronizaciones.
+2. Se mantuvo el buscador manual por segmentos: Manga larga, Manga corta, Gorra, Jersey y Juvenil.
+3. Se agregó un acelerador antes de comparar imágenes:
+   - prefiltra por segmento elegido
+   - ordena por texto opcional
+   - ordena por HEX/color guardado en BD
+   - ordena por metadata/categoría/SKU
+   - en gorras considera corona/visera/logo como desempate
+4. En escritorio ya no intenta comparar de entrada todos los candidatos grandes; primero compara un lote rápido y solo amplía si no hay resultados suficientes.
+5. En móvil se agregó búsqueda visual en paralelo controlado y reducción de candidatos antes de cargar imágenes.
+6. La precisión se conserva usando la misma comparación visual final con miniatura/galería, pero sobre una lista más inteligente.
+
+Notas:
+- La mejora puede variar según conexión, celular y cuántas imágenes tenga cada producto.
+- Para una velocidad 50x real y estable se recomienda un índice persistente de embeddings/huellas visuales en backend o BD, pero esta versión acelera bastante sin agregar dependencias ni tocar infraestructura.

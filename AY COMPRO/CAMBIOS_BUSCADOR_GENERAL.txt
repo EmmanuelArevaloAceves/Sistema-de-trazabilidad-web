@@ -1,0 +1,22 @@
+CAMBIO: Buscador general ampliado
+
+- El buscador superior ahora también busca:
+  - Choferes
+  - Cuentas bancarias
+  - RFC / Facturación
+  - Categorías, subcategorías, subsubcategorías y subsubsubcategorías
+  - Categoría / Tallas
+  - Marcas
+- Cada resultado abre el módulo correspondiente:
+  - Choferes -> #drivers
+  - Cuentas bancarias -> accounts.html
+  - RFC / Facturación -> #fiscal
+  - Categorías -> #catalogs
+  - Categoría / Tallas -> #categorySizes
+  - Marcas -> #brands
+- Se actualizó el placeholder del buscador principal.
+
+Archivos modificados:
+- backend/src/services/productService.js
+- frontend/js/app.js
+- frontend/pos.html

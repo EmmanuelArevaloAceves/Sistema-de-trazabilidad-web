@@ -1,0 +1,27 @@
+V407 - Billing profiles: CIF PDF real almacenado
+
+Cambios incluidos:
+1. billing_profiles ahora soporta:
+   - cif_pdf_url: link del PDF real del CIF subido al storage del sistema.
+   - cif_pdf_name: nombre original del archivo PDF.
+
+2. Facturación / RFC en POS:
+   - Se agregó campo para adjuntar PDF real del CIF al crear RFC.
+   - Se agregó edición de RFC registrados desde la lista.
+   - Al editar un RFC se conserva el PDF actual si no se sube uno nuevo.
+   - Si se sube un PDF nuevo, se guarda en /assets/upload con carpeta billing/cif.
+
+3. Finanzas y Finanzas móvil:
+   - Los botones "Descargar CIF PDF" y "Enviar CIF PDF" ya no generan un PDF con datos.
+   - Ahora usan el PDF real guardado en billing_profiles.cif_pdf_url.
+   - Si un RFC no tiene PDF adjunto, los botones aparecen deshabilitados y el panel indica "Sin PDF adjunto".
+
+4. Compatibilidad Railway / storage:
+   - Usa el endpoint existente /api/assets/upload.
+   - Funciona con storage local o S3/Railway según las variables actuales del proyecto.
+
+SQL manual incluido:
+- billing_profiles_cif_pdf_patch.sql
+
+Si el deploy corre setupService correctamente, las columnas se intentan asegurar automáticamente.
+Si no aparecen, ejecutar manualmente el SQL incluido en Railway MySQL.

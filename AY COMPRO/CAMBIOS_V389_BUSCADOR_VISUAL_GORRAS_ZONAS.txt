@@ -1,0 +1,12 @@
+V389 - Buscador visual: precisión en gorras por zonas
+
+- Mejora la comparación de gorras separando corona, visera y logo central.
+- Reduce el peso del color dominante general cuando la imagen parece gorra.
+- Agrega comparación específica de:
+  * color de corona
+  * color de visera
+  * color/zona de logo central
+  * firma de gorra
+- Amplía candidatos por categoría/nombre de gorras y por combinaciones de color.
+- Penaliza más fuerte playeras, manga, jerseys, sudaderas y shorts cuando la imagen parece gorra.
+- No modifica arranque, deploy, backend, base de datos, bucket ni lógica de pedidos/inventario.

@@ -1,0 +1,9 @@
+V194 - Corrección vistas móviles
+
+- Se corrigieron las imágenes en POS móvil, fábrica móvil y galería móvil: ya no convierten /uploads a http://localhost:3000.
+- Si la base trae una imagen guardada como localhost, en producción se transforma automáticamente al dominio actual de Railway.
+- Se evita Mixed Content y ERR_CONNECTION_REFUSED en imágenes móviles.
+- Productos móvil ahora carga más productos para que los filtros no se limiten a los primeros 500.
+- Filtros de productos móvil más robustos: nombre, SKU, descripción, categoría, subcategoría, marca y talla.
+- Galería móvil también solicita más productos para filtrar mejor.
+- Backend permite limit mayor para vistas móviles sin cambiar el límite por defecto del POS normal.

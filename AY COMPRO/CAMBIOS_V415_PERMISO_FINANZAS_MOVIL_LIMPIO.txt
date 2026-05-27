@@ -1,0 +1,19 @@
+V415 Permiso Finanzas móvil + vista limpia
+
+Cambios:
+- Se agregó el permiso nuevo: finanzas_movil.
+- También se acepta el alias técnico: finance_mobile.
+- El permiso aparece en el catálogo de permisos del backend y en las pantallas de administración de usuarios.
+- Si un usuario tiene finanzas_movil, después de iniciar sesión entra directo a:
+  phone-finanzas.html?mode=finanzas_movil
+- auth-guard también fuerza ese acceso directo aunque el usuario intente abrir otra pantalla.
+- phone-finanzas.html ahora detecta finanzas_movil y activa una vista limpia:
+  - sin buscador superior
+  - sin pestañas Resumen / Tarjetas / Gastos / Pagos / Estadística / Simulación
+  - sin menú inferior
+  - sin resumen financiero
+  - solo tarjetas activas
+  - botones Ingreso y Egreso por tarjeta
+  - Detalles por tarjeta con datos e historiales
+- La vista completa de Finanzas móvil se conserva para usuarios con permiso finanzas normal.
+- No se modificaron tablas ni backend financiero.

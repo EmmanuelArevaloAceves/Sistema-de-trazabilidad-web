@@ -1,0 +1,22 @@
+V281 - Corrección scanner de cámara global
+
+Cambios:
+1. El scanner de cámara ya no aparece desplegado por defecto.
+2. La vista de cámara solo se muestra al presionar Abrir/Iniciar cámara.
+3. Al cerrar cámara se detienen los tracks, se limpia el video y se oculta nuevamente el panel.
+4. Se corrigió el scanner de cámara del POS normal:
+   - Escáner general.
+   - Scanner/QR de productos rápidos.
+5. Se corrigió el scanner de cámara del carrito temporal en pedidos.
+6. Se agregó scanner de cámara funcional al POS móvil para crear pedidos.
+7. Se agregó scanner de cámara funcional al carrito temporal móvil.
+8. Se agregó lectura desde imagen QR en móvil para crear pedido y para carrito temporal.
+
+Archivos modificados:
+- frontend/pos.html
+- frontend/js/app.js
+- frontend/js/phone-pos.js
+- frontend/css/styles.css
+
+Validación:
+- Sintaxis JS frontend y backend verificada sin errores.

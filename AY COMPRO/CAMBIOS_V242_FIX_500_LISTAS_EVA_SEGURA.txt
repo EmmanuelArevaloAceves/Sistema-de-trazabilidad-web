@@ -1,0 +1,16 @@
+V242 - Fix 500 en Pedidos en proceso por EVA
+
+Corrección:
+- Se corrigió el error 500 en /api/factory/orders/lists.
+- La versión anterior intentaba leer columnas de EVA directamente en SQL:
+  hex_value, color_hex, hex.
+  Si alguna no existía en tu tabla, rompía toda la consulta.
+- Ahora el backend:
+  1. carga los pasos como antes,
+  2. obtiene las EVAs con SELECT *,
+  3. arma nombre, SKU y HEX en JavaScript de forma segura.
+- Mantiene el render correcto de EVA en En proceso sin tirar la API.
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivos modificados:
+- backend/src/services/factoryService.js

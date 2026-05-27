@@ -1,0 +1,11 @@
+V155 - WhatsApp sin descargas automáticas
+
+Cambios realizados:
+- El botón de WhatsApp ya no descarga la factura PDF ni la cuenta JPG al equipo.
+- Ahora intenta usar navigator.share con archivos reales: primero factura PDF, luego cuenta JPG y texto corto.
+- Si el navegador/dispositivo soporta compartir archivos, se abre el menú de compartir para elegir WhatsApp.
+- Si el navegador no soporta adjuntar archivos sin descarga, abre WhatsApp con el texto corto al número del cliente y muestra aviso claro.
+- El texto del mensaje se conserva corto y termina en la línea Envío:.
+
+Nota técnica:
+WhatsApp Web/wa.me no permite adjuntar archivos automáticamente por URL por seguridad del navegador. La única forma sin descarga desde frontend es Web Share API en dispositivos compatibles.

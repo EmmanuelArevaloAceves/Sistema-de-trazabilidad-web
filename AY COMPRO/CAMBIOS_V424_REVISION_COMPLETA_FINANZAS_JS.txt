@@ -1,0 +1,34 @@
+V424 Revisión completa y corrección de errores de Finanzas
+
+Correcciones realizadas:
+- Se corrigió el error de consola:
+  Uncaught SyntaxError: Unexpected token '{'
+- La causa final era otra duplicación accidental al cierre de finanzas.js:
+  if(guardFinanceif(guardFinance()){...}
+- Se dejó correctamente como:
+  if(guardFinance()){ bindStatic(); load(); }
+- Se revisó todo el paquete JS con node --check.
+- Se validaron 102 archivos .js del proyecto sin errores de sintaxis.
+- Se escanearon patrones de duplicación accidental:
+  function Xfunction X
+  async function Xasync function X
+  if(Xif(X
+  guardFinanceif
+  renderStatsfunction
+  renderPaymentsScreenasync
+  removeItemasync
+- No quedaron coincidencias.
+- Se mantuvo la edición de gastos, gastos fijos y pagos.
+- Se mantuvo el sistema de permisos móviles dinámicos.
+- Se corrigió también el permiso de backend para permitir uso de /api/finance/* con:
+  finanzas_movil
+  finance_mobile
+- Se agregó finanzas_movil / finance_mobile al guard visual de finanzas.js.
+
+Archivos revisados/modificados:
+- frontend/js/finanzas.js
+- backend/src/routes/financeRoutes.js
+
+Validación:
+- node --check ejecutado sobre todos los archivos .js del proyecto.
+- Resultado: 0 errores de sintaxis.

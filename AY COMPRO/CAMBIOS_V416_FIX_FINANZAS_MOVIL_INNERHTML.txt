@@ -1,0 +1,11 @@
+V416 Fix Finanzas móvil modo limpio
+
+Corrección:
+- Se corrigió el error: Cannot set properties of null (setting 'innerHTML').
+- En modo finanzas_movil ya no intenta renderizar la tabla de administración de cuentas que fue ocultada/eliminada de esa vista limpia.
+- Ahora solo renderiza el contenedor de tarjetas si existe.
+- Se conserva la vista limpia:
+  - sin buscador
+  - sin pestañas
+  - sin menú inferior
+  - solo tarjetas, ingreso, egreso y detalles.

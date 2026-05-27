@@ -1,0 +1,18 @@
+V276 - Buscador del carrito temporal igual al POS
+
+Cambios realizados:
+1. El modal "Agregar producto al pedido" ahora usa búsqueda directa contra /products, igual que el punto de venta normal.
+2. Se agregaron filtros al carrito temporal:
+   - Buscar por nombre, SKU o categoría.
+   - Categoría.
+   - Subcategoría.
+   - Subsubcategoría.
+   - Subsubsubcategoría.
+   - Subsubsubsubcategoría.
+3. El buscador del carrito temporal ya no depende únicamente de los productos que estaban cargados en el POS principal.
+4. Se mantiene la lógica de stock mínimo y llave maestra.
+5. El selector de tallas del producto funciona con los resultados cargados dentro del carrito temporal.
+6. El scanner/QR del carrito temporal conserva su lógica actual.
+
+Archivos modificados:
+- frontend/js/app.js

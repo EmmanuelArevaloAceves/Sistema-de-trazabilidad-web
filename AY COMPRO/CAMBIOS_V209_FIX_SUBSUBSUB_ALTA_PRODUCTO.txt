@@ -1,0 +1,5 @@
+V209 - FIX SUBSUBSUBCATEGORIA EN ALTA DE PRODUCTO
+
+- Corregido add-product.js: faltaba la funcion subsubsubs() para filtrar subsubsubcategorias por subsubcategory_id.
+- La pantalla add-product.html ahora puede cargar correctamente el cuarto nivel de categoria al seleccionar una subsubcategoria.
+- No se agregaron funciones offline ni botones de sincronizacion a esta version online.

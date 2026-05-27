@@ -1,0 +1,9 @@
+V412 Dashboard móvil - limpieza de notificaciones y bottom nav
+
+Cambios:
+- Se eliminó el botón flotante "Activar notificaciones" de la vista móvil.
+- El control de notificaciones sigue disponible dentro de Configuración móvil.
+- Se ajustó el bottom nav del dashboard móvil para que siga el estilo mostrado:
+  Home, POS, Galería y Finanzas.
+- Se quitó Fábrica del bottom nav del dashboard móvil.
+- No se modificó lógica de Finanzas ni backend.

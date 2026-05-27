@@ -1,0 +1,13 @@
+V277 - Precio de mayoristas en carrito momentáneo
+
+Cambios realizados:
+1. Se agregó el botón general "🏷️ Precio de mayoristas" dentro del carrito momentáneo para agregar productos a pedidos ya creados.
+2. El botón aplica la misma lógica del POS normal:
+   - Si la variación tiene wholesale_price / precio mayorista, lo aplica.
+   - Si no tiene precio mayorista, conserva/aplica el precio base.
+   - Recalcula los totales del carrito momentáneo.
+3. Se ajustó la búsqueda interna de variaciones para considerar también los productos cargados en el buscador del carrito momentáneo.
+4. No modifica la lógica de guardado del pedido ni cierra el pedido abierto.
+
+Archivos modificados:
+- frontend/js/app.js

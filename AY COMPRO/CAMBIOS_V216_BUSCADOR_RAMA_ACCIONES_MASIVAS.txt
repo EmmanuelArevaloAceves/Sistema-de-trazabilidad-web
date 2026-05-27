@@ -1,0 +1,6 @@
+CAMBIOS V216 - BUSCADOR AMPLIO DE RAMAS EN ACCIONES MASIVAS
+
+- Se agregó botón "Ver ramas" junto a cada selector de cambio de categoría en Acciones masivas.
+- El botón abre un panel amplio con buscador y rutas completas para categorías con nombres repetidos.
+- Al seleccionar una rama desde el panel, se llena automáticamente el selector correspondiente y se conserva la lógica de ajustar padres.
+- No se modificó base de datos ni endpoints.

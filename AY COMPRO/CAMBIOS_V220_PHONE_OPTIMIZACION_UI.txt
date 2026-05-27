@@ -1,0 +1,38 @@
+V220 - Optimización y rediseño móvil
+
+Objetivo:
+- Hacer que toda la versión de teléfono responda más rápido sin quitar información.
+- Modernizar la estética de las pantallas móviles para que se vean como app actual.
+
+Cambios de rendimiento:
+- Se agregó cache temporal para consultas GET móviles repetidas.
+- Se agregó reutilización de peticiones en curso para evitar llamadas duplicadas.
+- Galería móvil ahora filtra localmente mientras escribes, sin recargar servidor por cada tecla.
+- Galería móvil ahora renderiza por lotes con botón "Cargar más" para evitar bloqueos al pintar muchos productos.
+- Productos móviles reutiliza el agrupado de productos para no recalcular todo en cada filtro.
+- Se agregaron debounces más cortos para que la UI responda rápido sin saturar el navegador.
+- Se aplicó lazy loading/decoding async a imágenes móviles.
+- Se optimizaron imágenes renderizadas después de cargas dinámicas.
+- Se agregó content-visibility en cards de producto para mejorar rendimiento de scroll.
+
+Cambios visuales:
+- Nuevo fondo moderno con degradados suaves.
+- Header móvil con estilo más premium.
+- Cards más limpias, con bordes suaves, sombras modernas y mejor jerarquía.
+- Inputs, selects y buscadores con enfoque visual más claro.
+- Botones principales con diseño moderno, mejor respuesta táctil y mejor separación.
+- Bottom nav estilo app moderna con blur.
+- Cards de productos más estilizadas, compactas y legibles.
+- Estados de stock siguen visibles por color de borde.
+
+Archivos modificados:
+- frontend/js/phone-common.js
+- frontend/js/phone-gallery.js
+- frontend/js/phone-pos.js
+- frontend/js/phone-dashboard.js
+- frontend/js/phone-factory.js
+- frontend/js/phone-scanner.js
+- frontend/css/styles.css
+
+Validación:
+- Se validó sintaxis de JS frontend/backend con node --check.

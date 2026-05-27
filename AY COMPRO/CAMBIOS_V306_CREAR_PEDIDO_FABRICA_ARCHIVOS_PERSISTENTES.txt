@@ -1,0 +1,12 @@
+V306 - Crear pedido de fábrica: archivos persistentes por apartado
+
+Cambios realizados:
+1. En Nuevo pedido de fábrica, los archivos de cada apartado ahora se guardan inmediatamente al seleccionarlos, igual que el creador desde Productos POS.
+2. Al subir foto, DST o DGT en un apartado, se guarda la URL en ese mismo apartado.
+3. Si después subes otro archivo en otro apartado, ya no se borra el archivo anterior.
+4. El render ahora muestra el archivo ya guardado con liga de confirmación.
+5. El DST sigue autollenando nombre de diseño, medidas, puntadas y pasos después de guardarse.
+6. Al confirmar el pedido, las URLs guardadas viajan dentro de sections_json, por lo que se conservan aunque los inputs de archivo se hayan re-renderizado.
+
+Archivo modificado:
+- frontend/js/factory-new-order.js

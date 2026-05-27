@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { summary, opening, close, closeTotal, history, paymentBreakdown, report, createExpense, expenses, closureReport } from "../controllers/cashController.js";
+const router = Router();
+router.get('/summary', summary);
+router.post('/opening', opening);
+router.post('/close', close);
+router.post('/close-total', closeTotal);
+router.get('/closures', history);
+router.get('/closures/:id/report', closureReport);
+router.get('/payments', paymentBreakdown);
+router.get('/report', report);
+router.get('/expenses', expenses);
+router.post('/expenses', createExpense);
+export default router;

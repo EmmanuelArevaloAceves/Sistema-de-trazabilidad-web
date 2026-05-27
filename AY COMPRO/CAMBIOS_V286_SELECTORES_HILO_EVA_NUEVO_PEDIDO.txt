@@ -1,0 +1,15 @@
+CAMBIOS V286 - SELECTORES HILO / EVA EN NUEVO PEDIDO
+
+1. En la pantalla de Nuevo pedido de fábrica se actualizaron los pasos de hilo y EVA.
+2. Los selectores de Hilo/color y EVA ahora usan la misma interfaz visual del creador de pedidos desde Productos POS > Crear pedido:
+   - Botón tipo tarjeta.
+   - Vista de color/HEX.
+   - Nombre y SKU visibles.
+   - Menú desplegable moderno.
+   - Opción para Sin hilo y Sin EVA.
+3. Se conserva la captura de puntadas por paso.
+4. Se conserva la lectura de DST para autollenar nombre, medidas, puntadas y pasos.
+5. Se mantiene la información en sections_json para que el backend reciba los mismos datos.
+
+Archivo principal modificado:
+- frontend/js/factory-new-order.js

@@ -1,0 +1,7 @@
+V341
+- Agrega checkbox por pedido y selector masivo de pedidos visibles.
+- Agrega barra masiva para mover varios pedidos de estatus.
+- Agrega acción “Regresar inventario y forzar” para pedidos seleccionados.
+- Backend nuevo: POST /api/orders/bulk-status.
+- Backend nuevo: POST /api/orders/bulk-return-inventory-force.
+- La acción de regresar inventario devuelve a product_variations lo que estaba descontado, deja stock_discounted=0 y marca forced_with_master_key=1.

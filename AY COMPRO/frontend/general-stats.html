@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#0b1c72"/>
+  <title>Ay Compro | Estadísticas generales</title>
+  <link href="css/styles.css" rel="stylesheet"/>
+  <style>
+    body.prehome.stats-page{min-height:100vh;background:linear-gradient(135deg,#071a6b 0%,#0a238d 34%,#eaf2ff 34%,#f7fbff 100%);display:block;padding:28px}.stats-shell{width:min(1280px,100%);margin:0 auto}.stats-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;color:#fff}.stats-brand{display:flex;align-items:center;gap:14px}.stats-brand img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:20px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.18)}.stats-brand h1{margin:0;font-size:clamp(26px,3vw,42px);letter-spacing:-.04em}.stats-brand p{margin:4px 0 0;color:#dbeafe;font-weight:800}.stats-back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#fff;color:#08216f;border-radius:18px;padding:12px 16px;font-weight:1000;box-shadow:0 12px 30px rgba(0,0,0,.12)}.stats-panel{background:rgba(255,255,255,.96);border:1px solid #d8e6ff;border-radius:34px;padding:28px;box-shadow:0 35px 90px rgba(8,23,76,.22);backdrop-filter:blur(14px)}@media(max-width:900px){body.prehome.stats-page{padding:14px}.stats-top{align-items:flex-start;flex-direction:column}.stats-panel{padding:16px;border-radius:24px}}
+  </style>
+  <script type="module" src="js/auth-guard.js"></script>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body class="prehome stats-page">
+  <div class="stats-shell">
+    <div class="stats-top">
+      <div class="stats-brand"><img src="assets/logo.png" alt="Ay Compro"><div><h1>Estadísticas generales</h1><p>Auditoría unificada POS + Fábrica</p></div></div>
+      <a class="stats-back" href="home.html">← Volver al home</a>
+    </div>
+    <section class="stats-panel home-general-stats-card" id="homeGeneralStatsCard">
+      <div class="pre-hero hgs-hero">
+        <div><span class="pre-pill">AUDITORÍA</span><h2>Estadísticas generales</h2><p>Resumen unificado de POS y fábrica con filtros por fecha, gráficas operativas, finanzas con permiso, producción, paqueterías y clientes.</p></div>
+        <div class="hgs-actions"><button id="hgsRefresh" class="btn" type="button">Actualizar</button><button id="hgsDownloadAudit" class="btn yellow" type="button">Descargar auditoría PDF</button></div>
+      </div>
+      <div class="hgs-filters">
+        <label>Fecha inicial<input id="hgsFrom" type="date"></label>
+        <label>Fecha final<input id="hgsTo" type="date"></label>
+        <div class="hgs-periods"><button type="button" data-hgs-period="week">Semana</button><button type="button" data-hgs-period="month">Mes</button><button type="button" data-hgs-period="6m">6 meses</button><button type="button" data-hgs-period="year">Anual</button></div>
+        <label class="hgs-check"><input id="hgsOnlyPos" type="checkbox" checked> Ver Punto de venta</label>
+        <label class="hgs-check"><input id="hgsOnlyFactory" type="checkbox" checked> Ver fábrica</label>
+      </div>
+      <div id="homeGeneralStatsBody" class="hgs-body"><div class="hgs-loading">Preparando estadísticas…</div></div>
+    </section>
+  </div>
+  <div class="ay-watermark">AY COMPRO.COM.MX</div>
+  <script type="module" src="js/home-general-stats.js"></script>
+  <script type="module" src="js/product-image-preview.js"></script>
+<script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

@@ -1,0 +1,17 @@
+V408 - Fix Finanzas: error Unexpected reserved word
+
+Problema corregido:
+- En frontend/js/finanzas.js la función renderExpensesScreen usaba await sin estar declarada como async.
+- En navegador, al cargarse como módulo/script moderno, eso provocaba: Uncaught SyntaxError: Unexpected reserved word.
+
+Corrección aplicada:
+- renderExpensesScreen ahora es async.
+- renderTables ahora es async y espera correctamente:
+  - renderExpensesScreen
+  - renderPaymentsScreen
+  - renderSimulationScreen
+
+Se conserva:
+- Switch tipo Apple para activar/desactivar cuentas.
+- Si is_active = 1 la cuenta se renderiza en resumen, gastos, pagos, estadísticas y simulación.
+- Si is_active = 0 queda oculta de operación, pero visible en Crear / editar tarjetas para poder reactivarla.

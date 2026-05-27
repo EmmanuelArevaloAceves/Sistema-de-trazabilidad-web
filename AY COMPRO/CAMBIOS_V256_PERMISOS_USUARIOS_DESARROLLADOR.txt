@@ -1,0 +1,48 @@
+V256 - Administrador de usuarios, permisos por módulo y modo desarrollador
+
+Cambios:
+- Se actualizó el catálogo de permisos con descripción funcional:
+  - Dashboard
+  - Punto de venta
+  - Pedidos
+  - Productos
+  - Clientes
+  - Choferes
+  - Facturación
+  - Movimientos
+  - Usuarios y permisos
+  - Bordado
+  - Costura
+  - Correos por movimientos
+  - Clave maestra
+  - Desarrollador
+- Se agregó el permiso developer/desarrollador.
+- En Home, si el usuario tiene developer aparece botón superior derecho "Modo desarrollador".
+- Ese botón abre: https://aycompro-pos-web-production.up.railway.app/home.html
+- La sesión/token se conserva por localStorage si está en el mismo dominio.
+- Si el usuario tiene todos los permisos operativos excepto developer, puede usar toda la plataforma, pero no ve el botón de desarrollador.
+- Si el usuario solo tiene Pedidos:
+  - se manda directo a phone-pos.html?tab=orders
+  - no se renderiza la navegación inferior del teléfono
+  - no se renderizan botones para cambiar a Crear pedido, Clientes o Productos
+  - puede operar el apartado de pedidos desde teléfono.
+- Bordado conserva su comportamiento especial existente.
+- Costura permite operar la versión teléfono.
+- Correos por movimientos permite entrar al administrador para ver historial de correos, sin mostrar creación/edición de usuarios si no tiene users.
+- Usuarios y permisos permite administrar usuarios y otorgar permisos.
+- POS oculta opciones de menú según permisos.
+- Home oculta cards a los que el usuario no tiene acceso.
+- Se agregaron descripciones debajo de cada permiso en el administrador.
+
+Archivos modificados:
+- backend/src/services/userService.js
+- frontend/js/auth-guard.js
+- frontend/js/login.js
+- frontend/js/phone-common.js
+- frontend/js/phone-pos.js
+- frontend/js/home-sessions.js
+- frontend/js/home-permissions.js
+- frontend/js/app.js
+- frontend/home.html
+- frontend/pre-index.html
+- frontend/css/styles.css

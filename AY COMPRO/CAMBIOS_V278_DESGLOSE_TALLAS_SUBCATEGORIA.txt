@@ -1,0 +1,12 @@
+V278 - Desglose de piezas por subcategoría con tallas
+
+Cambios realizados:
+1. En el detalle de cada pedido, el bloque "Desglose por subcategoría" ahora muestra además el desglose por talla.
+2. Cada subcategoría conserva su total general de piezas.
+3. Debajo de cada subcategoría se muestran chips por talla, por ejemplo: CH 10 pzs, M 8 pzs, G 6 pzs.
+4. Si una variación no tiene talla registrada, se agrupa como "Sin talla".
+5. El diseño se mantiene limpio y compatible con la vista actual del POS.
+
+Archivos modificados:
+- frontend/js/app.js
+- frontend/css/styles.css

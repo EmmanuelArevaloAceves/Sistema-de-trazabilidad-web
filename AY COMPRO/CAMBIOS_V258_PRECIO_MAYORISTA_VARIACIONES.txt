@@ -1,0 +1,27 @@
+V258 - Precio mayorista por variación
+
+Cambios:
+- Se agregó columna automática en DB: product_variations.wholesale_price DECIMAL(10,2) NULL.
+- La API ya devuelve wholesale_price en listados de productos.
+- Crear producto/agregar variaciones permite capturar precio mayorista.
+- Editar producto permite modificar precio mayorista por variación.
+- Acciones masivas ahora incluyen botón Cambiar precio mayorista.
+- Nuevo endpoint: POST /api/products/bulk-wholesale-price.
+- Vista de productos y acciones masivas muestran precio base y precio mayorista.
+- En Punto de Venta se agregó botón Precio de mayoristas.
+  - Aplica precio mayorista a los productos del carrito que sí lo tengan.
+  - Los que no tienen precio mayorista regresan/mantienen precio base.
+- En modal de producto POS se agregó botón Usar precio mayorista para esa variación.
+- Importación Excel reconoce columnas: precio_mayorista, precio_mayoreo, mayoreo, wholesale_price, wholesale.
+
+Archivos modificados:
+- backend/src/services/setupService.js
+- backend/src/services/productService.js
+- backend/src/controllers/productController.js
+- backend/src/routes/productRoutes.js
+- frontend/add-product.html
+- frontend/product.html
+- frontend/js/add-product.js
+- frontend/js/product.js
+- frontend/pos.html
+- frontend/js/app.js

@@ -1,0 +1,16 @@
+V240 - Archivos guardados inmediatamente al seleccionarlos
+
+Correcciones:
+- En Producto POS → Fábrica, al seleccionar foto/DST/DGT ahora se sube de inmediato al servidor.
+- Ya no espera hasta presionar "Enviar a procesando".
+- Al terminar la subida, el apartado muestra "Guardado" con liga al archivo.
+- Si el modal se reconstruye, conserva la posición donde estabas.
+- El DST se sube primero y después se lee para autollenar nombre, medidas, puntadas y pasos.
+- Al enviar a procesando, ya no depende de que el input file siga vivo; usa las URLs ya guardadas en el apartado.
+- Los archivos se guardan con su nombre original mediante /assets/upload usando filename=file.name.
+- Se mantienen también las mejoras anteriores para copiar el primer apartado como archivos principales del pedido.
+- No se modificó estructura de base de datos ni endpoints.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

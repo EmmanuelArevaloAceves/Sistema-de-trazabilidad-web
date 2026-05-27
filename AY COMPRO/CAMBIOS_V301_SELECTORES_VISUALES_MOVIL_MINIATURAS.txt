@@ -1,0 +1,17 @@
+V301 - Selectores visuales móviles con miniaturas estilo POS
+
+Cambios realizados:
+1. En Crear pedido móvil, los selectores principales ahora son visuales y más bonitos.
+2. Se actualizaron estos selectores para que usen el mismo lenguaje visual entre sí:
+   - Sucursal
+   - Chofer
+   - Método de envío
+   - Cuenta de pago
+3. Cada selector ahora renderiza miniaturas agradables (imagen real si existe o miniatura visual con icono e iniciales).
+4. Los desplegables ahora muestran tarjetas redondeadas, sombra suave y mejor lectura de nombre + detalles.
+5. Las sugerencias de cliente también se mejoraron con miniatura visual.
+6. Se mantuvo la lógica de mayoreo y sucursal activa en 0 del pedido móvil.
+
+Archivos modificados:
+- frontend/js/phone-pos.js
+- frontend/css/styles.css

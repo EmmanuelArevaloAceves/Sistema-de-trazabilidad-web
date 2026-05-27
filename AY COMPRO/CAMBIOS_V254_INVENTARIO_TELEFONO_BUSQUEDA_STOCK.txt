@@ -1,0 +1,13 @@
+V254 - Inventario teléfono: productos con inventario visibles
+
+Corrección:
+- El inventario móvil ahora carga /factory/inventory/processes, igual que la vista completa.
+- Esto devuelve area_stock real: Almacén, Fábrica, Seguimiento, Terminado, Venta y Merma.
+- Antes teléfono usaba /factory/inventory, que podía regresar current_qty y no las áreas reales.
+- Se ordenan los cards por inventario total descendente, para que los productos con inventario salgan primero.
+- Se muestran hasta 80 cards en móvil en vez de 30 para no ocultar los que sí tienen stock.
+- El endpoint /factory/inventory ahora también reutiliza la lógica de inventario por procesos para regresar datos consistentes.
+
+Archivos modificados:
+- backend/src/services/factoryService.js
+- frontend/js/phone-factory.js

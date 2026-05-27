@@ -1,0 +1,34 @@
+V252 - Card de bloqueo Shopify restaurado
+
+Cambios:
+- Se restauró el card especial de sincronización Shopify, separado del loader global.
+- Cuando una sincronización Shopify está activa y se intenta usar una acción que puede afectar inventario/productos/pedidos/categorías, se bloquea con el card.
+- El texto principal aparece grande y en rojo:
+  NO UTILIZABLE POR EL MOMENTO
+- El card muestra:
+  - barra de porcentaje
+  - porcentaje de avance
+  - productos procesados
+  - productos faltantes
+  - errores
+  - tiempo estimado restante en formato 00:00:00
+  - último producto
+- Se agregó botón rojo "Detener sincronización".
+- Al pulsarlo abre confirmación:
+  "¿Seguro que deseas detener la sincronización de Shopify?"
+  - Sí: cancela la sincronización
+  - No: regresa al card
+- Se bloquean durante sincronización:
+  - nuevas sincronizaciones Shopify
+  - programaciones Shopify
+  - cambios de estado Shopify
+  - productos y acciones masivas de productos
+  - pedidos/POS por posible afectación de inventario
+  - catálogos
+  - fábrica/inventario/catálogos de fábrica
+- Cancelar sincronización queda permitido como salida de emergencia.
+- No se modificó base de datos.
+
+Archivo modificado:
+- frontend/js/api.js
+- frontend/css/styles.css

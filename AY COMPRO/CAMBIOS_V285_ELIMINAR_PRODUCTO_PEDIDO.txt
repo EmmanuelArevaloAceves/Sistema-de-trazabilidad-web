@@ -1,0 +1,19 @@
+V285 - Eliminar productos de pedidos
+
+Cambios:
+1. Se agregó botón "Eliminar" a cada producto dentro del detalle del pedido en POS escritorio.
+2. Se agregó botón "Eliminar" a cada producto dentro del detalle del pedido en POS móvil/teléfono.
+3. Se agregó endpoint DELETE /orders/:id/items/:itemId.
+4. Al eliminar un producto del pedido:
+   - Si ese producto había descontado inventario, se regresa la cantidad a su variación original.
+   - Si fue agregado con llave maestra/forzado y no descontó inventario, no regresa stock para evitar inflar inventario.
+   - Se recalculan subtotal, descuento, total y total pagado.
+   - Se registra movimiento en historial.
+5. En pedidos de sucursal, si aplica, también se descuenta del inventario de sucursal para mantener coherencia.
+
+Archivos modificados:
+- backend/src/services/orderService.js
+- backend/src/controllers/orderController.js
+- backend/src/routes/orderRoutes.js
+- frontend/js/app.js
+- frontend/js/phone-pos.js

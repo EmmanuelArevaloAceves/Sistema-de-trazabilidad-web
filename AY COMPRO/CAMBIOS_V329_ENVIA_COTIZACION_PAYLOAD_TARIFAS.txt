@@ -1,0 +1,16 @@
+V329 - Corrección de cotización Envia.com
+
+Cambios realizados:
+1. El payload enviado a Envia ahora incluye `shipment` con `type` y `carrier`, requerido por Envia.
+2. Las dimensiones de la caja ahora se mandan en `packages[].dimensions` con `weightUnit: KG` y `lengthUnit: CM`.
+3. La cotización ya no depende únicamente de la paquetería del pedido. Primero intenta la paquetería detectada y después prueba carriers configurados.
+4. Se agregó soporte para variable opcional ENVIA_CARRIERS, ejemplo:
+   ENVIA_CARRIERS=dhl,fedex,estafeta,paquetexpress,redpack,sendex
+5. El modal ahora muestra tarjetas seleccionables de tarifas devueltas por Envia.
+6. Para generar guía, primero debes seleccionar una tarifa cotizada; se manda carrier + service reales a Envia.
+7. Si una paquetería falla, se muestra en un detalle de errores, pero si otra devuelve tarifa se puede continuar.
+
+Archivos modificados:
+- backend/src/services/enviaService.js
+- frontend/js/app.js
+- frontend/css/styles.css

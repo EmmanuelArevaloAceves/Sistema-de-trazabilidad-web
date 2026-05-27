@@ -1,0 +1,10 @@
+CAMBIOS V196 - QR PRODUCTOS 24MM x 16MM
+
+- Se ajustó la ventana de impresión de QR de productos para usar tamaño físico exacto de etiqueta: 24mm de ancho x 16mm de alto.
+- La página de impresión ahora usa @page size: 24mm 16mm y margen 0 para impresora de etiquetas.
+- Cada copia de QR se imprime como una etiqueta separada de 24mm x 16mm.
+- Se eliminó el formato anterior grande tipo hoja con tarjetas de 190px.
+- El QR se mantiene centrado y contenido dentro del área 24x16 para evitar deformar o cortar el código.
+
+Archivo modificado:
+- frontend/js/product-qr.js

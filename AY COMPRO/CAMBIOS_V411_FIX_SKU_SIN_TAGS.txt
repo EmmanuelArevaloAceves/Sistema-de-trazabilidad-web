@@ -1,0 +1,17 @@
+V411 - FIX SKU SIN TAGS / RESPETA REGLA AY COMPRO
+
+Cambios:
+1. SKU base ahora se genera solo con iniciales del nombre + color.
+   Ejemplo: PRUEBA SKU + Red = PS-Red
+2. SKU de variación ahora se genera solo con SKU base + talla.
+   Ejemplo: PS-Red-CH, PS-Red-M, PS-Red-G, PS-Red-XL, PS-Red-XXL
+3. Se eliminaron tags/categoría/tipo de la composición del SKU.
+4. El color ya no se fuerza a mayúsculas; conserva la escritura del color.
+5. La talla sí se normaliza a mayúsculas para conservar CH, M, G, XL, XXL.
+6. QR sigue usando el SKU generado por la regla original de backend: buildQrText(sku, qty).
+
+Archivos modificados:
+- backend/src/utils/sku.js
+- backend/src/services/productService.js (solo mensaje de conflicto de SKU)
+
+No se tocaron POS, pedidos, inventario, Shopify, Railway, login ni buscador visual.

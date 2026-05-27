@@ -1,0 +1,13 @@
+V162 - Fix selector categorías Shopify
+
+Correcciones:
+1. El selector de categorías Shopify ya no usa solamente el catálogo cargado en memoria del navegador.
+2. Se agregó endpoint backend /api/shopify/filter-options para traer únicamente categorías que realmente tienen productos asociados.
+3. Se agregó conteo de productos por categoría/subcategoría/subsubcategoría/subsubsubcategoría.
+4. Al seleccionar una categoría, las subcategorías se llenan desde productos reales.
+5. Al seleccionar filtros, la pantalla muestra cuántos productos reconoce antes de sincronizar.
+6. Se conserva el historial de errores abajo.
+
+Endpoints agregados:
+GET /api/shopify/filter-options
+POST /api/shopify/filter-count

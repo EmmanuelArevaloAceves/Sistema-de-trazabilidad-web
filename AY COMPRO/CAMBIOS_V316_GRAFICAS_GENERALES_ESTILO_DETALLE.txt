@@ -1,0 +1,16 @@
+V316 - Estadísticas generales: gráficas corregidas con detalle por punto
+
+Cambios realizados:
+1. Se corrigió el render visual de las gráficas por puntos para evitar cortes, etiquetas fuera de lugar y proporciones raras.
+2. Se ajustó el SVG con márgenes reales, labels de eje Y, labels de eje X y valores sobre cada punto.
+3. Las gráficas ahora se ven más parecidas al Dashboard POS/Fábrica.
+4. Cada punto ahora es clickeable.
+5. Al tocar un punto se abre/cierra un desplegable debajo de la gráfica con detalle real:
+   - En gráficas POS: pedidos incluidos, cliente, estado, piezas, total y deuda.
+   - En gráficas de fábrica: pedidos de fábrica, producto/diseño, estado, piezas y fecha.
+6. Los pedidos POS dentro del desglose son clickeables y abren el pedido real en POS > Pedidos.
+7. Se mantiene el permiso Finanzas/estadísticas para ocultar o mostrar gráficas financieras.
+
+Archivos modificados:
+- frontend/js/home-general-stats.js
+- frontend/css/styles.css

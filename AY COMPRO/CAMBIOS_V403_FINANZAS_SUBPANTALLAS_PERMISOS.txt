@@ -1,0 +1,37 @@
+V403 - Finanzas por subpantallas y permiso obligatorio
+
+Qué se corrigió sobre V402:
+1. La pantalla Finanzas ya no queda como una sola vista corrida.
+2. Se dividió en subpantallas internas/tabs:
+   - Resumen
+   - Crear / editar tarjetas
+   - Gastos
+   - Pagos
+   - Estadística
+3. Se mantuvo la estructura visual con sidebar y topbar igual al patrón de ventas/fábrica.
+4. Se agregó permiso nuevo en catálogo de usuarios:
+   - finanzas
+5. El botón Finanzas del home solo se renderiza si el usuario tiene permiso finanzas, finance o finance_accounts, o si es administrador legacy sin permisos separados.
+6. Si un usuario intenta entrar directo a /finanzas.html sin permiso, la pantalla muestra bloqueo y no renderiza el módulo.
+7. Las rutas backend /api/finance/* ahora también quedan protegidas por permiso, no solo por login.
+8. Se agregó tabla nueva payment_account_payments para registrar pagos hechos a una tarjeta/cuenta.
+9. Los pagos se descuentan de la deuda proyectada del periodo.
+10. Se agregaron endpoints:
+   - POST /api/finance/payments
+   - PATCH /api/finance/payments/:id
+   - DELETE /api/finance/payments/:id
+
+Archivos tocados:
+- backend/src/middleware/permissions.js
+- backend/src/routes/financeRoutes.js
+- backend/src/controllers/financeController.js
+- backend/src/services/financeService.js
+- backend/src/services/setupService.js
+- backend/src/services/userService.js
+- frontend/home.html
+- frontend/js/home-permissions.js
+- frontend/finanzas.html
+- frontend/js/finanzas.js
+
+Validación:
+- node --check ejecutado correctamente en backend y frontend modificados.

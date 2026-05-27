@@ -1,0 +1,29 @@
+V309 - Dashboard POS / Pedidos: filtros y resumen por periodo
+
+Cambios realizados:
+1. En la sección Pedidos del Dashboard POS se agregaron filtros:
+   - Pagado / No pagado / Todos
+   - Fecha inicial
+   - Fecha final
+   - Mes
+   - 6 meses
+   - Anual
+   - Semana
+   - Cliente
+   - Deuda mínima
+   - Deuda máxima
+2. Arriba del listado de pedidos se agregó un resumen del periodo filtrado:
+   - Total de pedidos filtrados
+   - Total de piezas
+   - Venta cobrada del periodo
+   - Deuda pendiente
+3. Se agregó desglose de piezas por categoría/subcategoría y talla.
+4. La venta cobrada se calcula así:
+   - Si el pedido tiene deuda, se toma total a pagar menos deuda.
+   - Si no tiene deuda, se toma el total a pagar.
+5. Los pedidos ahora muestran tag de PAGADO / NO PAGADO y su deuda dentro de la lista.
+
+Archivos modificados:
+- frontend/dashboard-pedidos.html
+- frontend/js/pedidos.js
+- frontend/css/styles.css

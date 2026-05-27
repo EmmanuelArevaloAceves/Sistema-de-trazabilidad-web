@@ -1,0 +1,24 @@
+V431 Fix ajuste de corte no aplicaba aunque estuviera en mayo
+
+Problemas corregidos:
+1. El modal estaba poniendo por defecto el próximo corte, por ejemplo 10 de junio, cuando para cuadrar el saldo a pagar actual debe usarse el último corte cerrado, por ejemplo 10 de mayo.
+2. Aunque el usuario moviera manualmente el ajuste a mayo, el backend podía no aplicarlo porque MySQL puede devolver DATE como objeto Date, y la comparación anterior hacía:
+   String(fecha).slice(0,10)
+   Esto no siempre genera YYYY-MM-DD cuando la fecha viene como objeto Date.
+3. Por eso el ajuste sí aparecía en la tabla, pero no se sumaba al ciclo correspondiente.
+
+Correcciones:
+- Se agregó dateKey() en backend para normalizar fechas DATE/DATETIME/STRING a YYYY-MM-DD.
+- adjustmentsForCycle() ahora compara dateKey(a.cycle_cutoff_date) contra dateKey(cycle.cutoff_date).
+- Los SELECT de ajustes ahora devuelven cycle_cutoff_date y adjustment_date formateados con DATE_FORMAT.
+- El modal web y móvil ahora usan como default el último corte cerrado:
+  si el ciclo actual inicia 11 de mayo, el ajuste se coloca en 10 de mayo.
+- Se agregó last_cutoff_date / last_statement_cutoff_date al resumen de cuenta.
+
+Qué debes hacer con el ajuste ya creado:
+- Si existe con corte 10 de junio, editarlo y moverlo a 10 de mayo.
+- Si ya lo moviste a 10 de mayo, con esta versión ahora sí debe aplicarse al pago para no generar intereses.
+
+Validación:
+- node --check en todos los JS.
+- Resultado: 0 errores.

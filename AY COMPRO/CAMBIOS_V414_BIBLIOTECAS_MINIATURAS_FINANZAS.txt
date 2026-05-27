@@ -1,0 +1,20 @@
+V414 Bibliotecas de miniaturas para Finanzas
+
+Cambios principales:
+- Se integró la biblioteca existente de miniaturas de cuentas (account_logo_library) dentro del modal Crear / editar tarjetas en Finanzas.
+- Ahora puedes seleccionar una miniatura ya existente para el logo de la cuenta sin volver a subir archivo.
+- Se agregó una nueva biblioteca para miniaturas de tarjetas: finance_card_library.
+- Ahora puedes seleccionar una imagen de tarjeta ya guardada para usarla como imagen visual del desplegable.
+- Se agregó administración básica de ambas bibliotecas desde Finanzas:
+  - crear miniaturas
+  - editar miniaturas
+  - borrar miniaturas
+  - seleccionar miniaturas para una payment account
+- Se muestran cajas de “miniatura seleccionada” y “tarjeta seleccionada” dentro del modal de payment_accounts.
+- Se añadió soporte backend para la nueva tabla finance_card_library:
+  - creación automática de tabla desde setupService
+  - inclusión en /catalogs
+  - alta / edición / borrado por /catalogs
+
+Notas:
+- Para que la nueva tabla exista en producción, el backend debe arrancar esta versión para que setupService la cree automáticamente.

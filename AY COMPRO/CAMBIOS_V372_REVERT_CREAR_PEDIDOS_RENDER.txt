@@ -1,0 +1,1 @@
+V372: reversión segura a la base V370 antes de los cambios de rutas/render de crear pedido. Se conserva PWA, iconos e instalación, y se revierte la renderización de productos de crear pedidos a la versión donde mostraba 4 productos. Solo se actualiza la versión del service worker para limpiar caché.

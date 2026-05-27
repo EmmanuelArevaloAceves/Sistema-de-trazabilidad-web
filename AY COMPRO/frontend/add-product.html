@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=370">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0b1c72">
+  <title>Agregar producto · Factory POS</title>
+  <link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/auth-guard.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=370">
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=370">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/app-icon-152.png?v=370">
+  <link rel="apple-touch-icon" sizes="120x120" href="assets/app-icon-128.png?v=370">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ay Compro">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="application-name" content="Ay Compro">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"><img class="brand-logo-img" src="assets/logo.png" alt="Ay Compro"></div><div><h1>Factory POS</h1><p>Alta de productos</p></div></div>
+    <div class="nav-title">PRODUCTO</div>
+    <a class="nav-link active" href="add-product.html">➕ Nuevo producto</a>
+    <a class="nav-link" href="pos.html#products">📦 Listado de productos</a>
+    <a class="nav-link" href="pos.html#pos">🛒 Punto de venta</a>
+    <a class="nav-link" href="pos.html">← Volver al dashboard</a>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="master"><input disabled placeholder="Alta de producto y variaciones"></div>
+      <span id="apiStatus" class="status">Verificando API...</span>
+    </header>
+    <section class="content">
+      <div class="hero">
+        <span class="pill">ALTA DE PRODUCTO</span>
+        <h2>Nuevo producto / producto existente</h2>
+        <p class="muted">El color es del producto; las variaciones manejan talla, stock y precio.</p>
+      </div>
+
+      <form id="productForm" enctype="multipart/form-data">
+        <div class="grid grid2">
+          <div class="card">
+            <div class="products-head"><h3>1. Tipo de alta</h3></div>
+            <div class="grid grid2">
+              <div class="field"><label>Modo de captura</label><select id="productMode"><option value="new">Producto nuevo</option><option value="existing">Producto existente</option></select></div>
+              <div class="field hidden" id="existingProductWrap"><label>Producto existente</label><select id="existingProduct"></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Color del producto</h3>
+            <p class="muted">Este color se aplicará a todas las variaciones nuevas.</p>
+            <div class="field"><label>Color</label><select id="productColor" required></select></div>
+            <div id="productColorPreview" class="color-preview muted">Selecciona un color.</div>
+          </div>
+        </div>
+
+        <div id="newProductFields" class="card">
+          <div class="products-head"><h3>2. Datos del producto nuevo</h3></div>
+          <div class="grid grid3">
+            <div class="field" style="grid-column:span 3"><label>Nombre del producto</label><input type="text" id="productName" placeholder="Ej. Gorra placa gamuza negra"></div>
+            <div class="field" style="grid-column:span 3"><label>Descripción</label><textarea id="productDescription" rows="4" placeholder="Material, bordado, notas de fábrica..."></textarea></div>
+            <div class="field"><label>Precio base</label><input type="number" step="0.01" id="productBasePrice" value="0"></div>
+            <div class="field"><label>Tags</label><input type="text" id="productTags" placeholder="gorra, placa, premium"></div>
+            <div class="field"><label>Marca</label><select id="productBrand"></select></div><div class="field"><label>Galería de fotos</label><input type="file" id="productGallery" multiple accept="image/*"></div>
+            <div class="field"><label>Categoría</label><select id="productCategory"></select></div>
+            <div class="field"><label>Subcategoría</label><select id="productSubcategory"></select></div>
+            <div class="field"><label>Subsubcategoría</label><select id="productSubsubcategory"></select></div><div class="field"><label>Subsubsubcategoría</label><select id="productSubsubsubcategory"></select></div><div class="field"><label>Subsubsubsubcategoría</label><select id="productSubsubsubsubcategory"></select></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="products-head"><div><h3>3. Variaciones</h3><p class="muted">SKU automático: producto + color + talla. El QR puede incluir cantidad.</p></div><button type="button" id="addVariationBtn" class="btn green">+ Agregar a lista</button></div>
+          <div class="variation-form">
+            <div class="grid grid3">
+              <div class="field"><label>Tag talla</label><select id="variationSizeTag"></select></div>
+              <div class="field"><label>Talla</label><select id="variationSize"></select></div>
+              <div class="field"><label>Subtalla</label><select id="variationSubSize"></select></div>
+              <div class="field"><label>Cantidad inicial</label><input type="number" id="variationQty" value="0"></div>
+              <div class="field"><label>Precio de esta talla</label><input type="number" step="0.01" id="variationPrice" value="0"></div>
+              <div class="field"><label>Precio mayorista</label><input type="number" step="0.01" id="variationWholesalePrice" placeholder="Opcional" value=""></div>
+            </div>
+          </div>
+          <div id="variationList" class="table-wrap"></div>
+        </div>
+        <div class="card sticky-actions-row">
+          <button type="submit" class="btn">Guardar producto / variaciones</button>
+          <button type="reset" class="btn dark">Limpiar pantalla</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h3>Variaciones existentes del producto seleccionado</h3>
+        <div id="existingVariations" class="table-wrap muted">Selecciona un producto existente para revisar sus variaciones.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toastContainer" class="toastbox"></div>
+<script type="module" src="js/add-product.js"></script>
+<script>document.querySelectorAll('.brand').forEach(b=>b.addEventListener('click',()=>{const app=document.querySelector('.app'); const side=document.querySelector('.sidebar'); if(app) app.classList.toggle('sidebar-collapsed'); if(side) side.classList.toggle('collapsed');}));</script><div class="ay-watermark">AY COMPRO.COM.MX</div><script type="module" src="js/product-image-preview.js"></script><script type="module" src="js/pwa-register.js"></script><script type="module" src="js/session-ui.js"></script></body>
+</html>

@@ -1,0 +1,13 @@
+V369 - Corrección del cuadro Instalar app móvil
+
+Cambios:
+- El cuadro blanco de instalación queda dentro del ancho real de la pantalla móvil.
+- Se evita que se salga por la izquierda/derecha.
+- En pantallas angostas se oculta el logo dentro del card para dar espacio al texto, botón Instalar y botón cerrar.
+- Se mantiene arriba del low bar.
+- Se actualiza cache/service worker a V369.
+
+Archivos modificados:
+- frontend/css/styles.css
+- frontend/js/pwa-register.js
+- frontend/service-worker.js

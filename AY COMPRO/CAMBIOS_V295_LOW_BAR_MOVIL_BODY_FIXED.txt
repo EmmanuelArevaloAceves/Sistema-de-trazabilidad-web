@@ -1,0 +1,12 @@
+V295 - Low bar móvil realmente fijo en pantalla
+
+Corrección aplicada:
+1. La barra inferior de teléfono ahora se mueve automáticamente al <body> después de renderizarse.
+2. Ya no queda dentro de phoneApp/phone-shell ni dentro del contenedor scrolleable.
+3. Se fuerza position: fixed directamente desde JS y CSS.
+4. Se agregaron reintentos con requestAnimationFrame y setTimeout para asegurar que quede fija aunque el render del módulo tarde.
+5. Se mantiene oculta para usuarios solo Bordado u Orders.
+
+Archivos modificados:
+- frontend/js/phone-common.js
+- frontend/css/styles.css

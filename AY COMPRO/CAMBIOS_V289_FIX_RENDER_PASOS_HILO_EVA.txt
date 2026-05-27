@@ -1,0 +1,17 @@
+V289 - Corrección render pasos hilo/EVA en editor de pedidos en proceso
+
+Cambios realizados:
+1. Se corrigió el layout de los pasos de hilo/EVA dentro del editor de pedidos en proceso.
+2. Cada paso ahora se muestra como una fila amplia y ordenada:
+   - Número de paso
+   - Selector de hilo
+   - Puntadas
+   - Selector de EVA
+3. Se evita que los textos de "Cambiar hilo" y "Cambiar EVA" se partan o se encimen.
+4. Se evita que los selectores queden aplastados.
+5. Se conserva la lógica de cambio de hilos y EVAs desde catálogo.
+6. Se conserva el guardado de nombre, SKU, HEX e ID de hilo/EVA.
+
+Archivos modificados:
+- frontend/js/factory-order-list.js
+- frontend/css/styles.css

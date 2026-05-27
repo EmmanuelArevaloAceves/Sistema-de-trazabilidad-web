@@ -1,0 +1,8 @@
+V156 - Miniaturas de cuentas bancarias y selectores
+
+Cambios realizados:
+1. La miniatura de cuentas registradas ahora se adapta mejor a imágenes anchas (por ejemplo logos de 512 px de ancho).
+2. La miniatura de la cuenta ya no se recorta agresivamente: ahora usa object-fit: contain.
+3. En los selectores inteligentes de 'Cuenta de pago' ahora se muestran las miniaturas/logo de la cuenta en lugar del cuadro azul con emoji.
+4. Las miniaturas también se muestran dentro del desplegable y en la opción seleccionada del POS/pedidos.
+5. Si una cuenta no tiene logo, se mantiene un fallback con iniciales.

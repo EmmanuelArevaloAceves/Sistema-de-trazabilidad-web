@@ -1,0 +1,20 @@
+V396 - Fix clasificador visual manga corta / gorras
+
+Problema corregido:
+- Una imagen de manga corta podía clasificarse como gorra porque la regla de gorra se activaba con una zona cromática tipo visera.
+- También se estaba usando texto del nombre de archivo de WhatsApp como fechas (2026-05-15, 2026-05-11), contaminando el filtro de texto.
+
+Cambios:
+1. Se filtraron fechas/números del nombre del archivo antes de usarlos como texto.
+2. Se agregó ayVisualExplicitTypeFromText() para que el texto manual/OCR pueda indicar tipo sin confundir categorías.
+3. Se ajustó ayVisualTypeScores():
+   - gorra requiere forma compacta + score de gorra;
+   - manga corta gana cuando la prenda tiene forma alta/torso y no hay manga larga clara;
+   - jersey se separa por contraste/estampado deportivo;
+   - manga larga conserva su lógica previa.
+4. Se ajustó ayVisualResolveQueryMode():
+   - primero respeta texto explícito si existe;
+   - luego clasifica con compuertas estrictas;
+   - gorra ya no se activa solo por color/visera si la imagen parece prenda.
+
+No se tocó backend, Railway, package.json, base de datos, pedidos, inventario, bucket ni sincronizaciones.

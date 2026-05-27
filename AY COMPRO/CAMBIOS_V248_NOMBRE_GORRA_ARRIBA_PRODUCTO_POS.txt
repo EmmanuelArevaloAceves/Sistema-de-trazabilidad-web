@@ -1,0 +1,12 @@
+V248 - Nombre de la gorra arriba en creador Producto POS → Fábrica
+
+Cambios:
+- En el modal de Producto POS → Fábrica, el campo "Nombre de la gorra" ahora está arriba, a un lado de "SKU pedido".
+- Se llena automáticamente con el nombre del producto POS.
+- Ya no aparece abajo dentro de cada apartado.
+- Al guardar/enviar, ese nombre se copia automáticamente a los apartados como cap_display_name.
+- Si el draft ya existía sin ese campo, se autocompleta con el nombre del producto.
+- No se modificó base de datos ni endpoints.
+
+Archivo modificado:
+- frontend/js/factory-new-order.js

@@ -1,0 +1,17 @@
+V271 - Modal WhatsApp con adjuntos removibles
+
+Cambios:
+- Se mantiene el modal actual y el texto editable.
+- Se agregaron recuadros de adjuntos abajo/izquierda:
+  - Factura PDF con ícono PDF.
+  - Cuenta bancaria con miniatura.
+- Cada adjunto tiene una X roja arriba a la derecha.
+- Si presionas la X:
+  - el recuadro se marca como NO SE ENVIARÁ.
+  - ese archivo ya no se incluye en el envío/compartir.
+- El texto del mensaje se sigue enviando igual.
+- No se agregó plantilla ni API automática; se mantiene la lógica del modal actual.
+
+Archivo modificado:
+- frontend/js/app.js
+- frontend/css/styles.css

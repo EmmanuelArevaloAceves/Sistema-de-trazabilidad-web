@@ -1,0 +1,9 @@
+V418 Modal centrado + fecha/hora vacía
+
+Correcciones:
+- Los modales de Ingreso y Egreso en Finanzas móvil ahora se abren centrados en la pantalla.
+- Ya no se pegan arriba ni abajo del HTML.
+- El modal usa altura máxima con scroll interno si el formulario es largo.
+- La fecha/hora de gasto queda vacía al abrir el formulario.
+- La fecha/hora de pago queda vacía al abrir el formulario.
+- Si el usuario deja fecha/hora vacía, el backend tomará la fecha del momento de creación según la lógica existente.

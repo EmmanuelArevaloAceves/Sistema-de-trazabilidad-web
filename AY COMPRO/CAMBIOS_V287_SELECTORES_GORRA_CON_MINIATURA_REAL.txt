@@ -1,0 +1,13 @@
+V287 - Selectores visuales de gorra con miniatura real
+
+Cambios realizados:
+1. En Nuevo pedido de fábrica, el selector de Gorra general ahora usa selector visual tipo rich-select.
+2. En Producto POS > Crear pedido de fábrica, el selector de Gorra general ahora usa el mismo selector visual.
+3. En ambos selectores, la miniatura ya no usa un color/hex renderizado; ahora muestra la foto real de la gorra cuando existe.
+4. Si la gorra no tiene foto, se muestra un placeholder con ícono de gorra.
+5. Se conserva la lógica de selección, guardado y persistencia de la gorra general.
+6. Se cerrarán los desplegables al dar click fuera de ellos.
+
+Archivos modificados:
+- frontend/js/factory-new-order.js
+- frontend/css/styles.css

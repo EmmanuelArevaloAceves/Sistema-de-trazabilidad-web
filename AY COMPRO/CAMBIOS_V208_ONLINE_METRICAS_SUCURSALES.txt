@@ -1,0 +1,19 @@
+V208 ONLINE - Métricas de sucursales sin módulos offline visibles
+
+Esta versión es para subir al POS ONLINE/RAILWAY.
+No agrega local-pos.html, ni pantalla de sincronización offline, ni botones de importar/exportar offline en el online.
+
+Incluye solamente lo necesario del lado principal:
+- Página Sucursales actualizada con métricas por sucursal.
+- Métricas unificadas de POS en línea + ventas exportadas desde sucursales.
+- Ventas semanales unificadas.
+- Top productos vendidos en sucursales.
+- Inventario actual por sucursal.
+- Endpoint GET /api/branches/metrics/summary?days=180.
+- Soporte de estado PAGADO en orders para pedidos exportados desde POS offline.
+
+Flujo esperado:
+1. Subir esta versión al sistema online.
+2. Mantener el POS offline con la versión anterior que ya usas localmente.
+3. Desde el POS offline presionar Exportar inventario a sucursal.
+4. En el online entrar a Sucursales para ver inventario y métricas.

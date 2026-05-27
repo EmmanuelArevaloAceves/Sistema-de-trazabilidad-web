@@ -1,0 +1,14 @@
+V264 - Fix Unknown column pi.image_width
+
+Corrección:
+- Se corrigió el error:
+  Unknown column 'pi.image_width' in 'field list'
+- Ahora el backend asegura/crea las columnas:
+  product_images.image_width
+  product_images.image_height
+  antes de listar productos, resumir productos, ver detalle y exportar imágenes.
+- Se mantiene el filtro por medida de imagen principal.
+- Se mantiene el botón Compartir producto.
+
+Archivos modificados:
+- backend/src/services/productService.js

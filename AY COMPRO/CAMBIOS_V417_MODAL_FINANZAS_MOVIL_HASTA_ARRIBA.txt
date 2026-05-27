@@ -1,0 +1,8 @@
+V417 Modal Finanzas móvil hasta arriba
+
+Corrección:
+- Los modales de ingresos y egresos en Finanzas móvil ya no salen pegados al fondo cuando la página está desplazada.
+- Ahora el modal se abre desde arriba y ocupa la altura visible, con scroll interno.
+- El encabezado del modal queda sticky para mantener visible el botón Cerrar.
+- Al abrir un modal se resetea el scroll del modal y de su contenido al inicio.
+- Se conserva el comportamiento del modo finanzas_movil limpio.

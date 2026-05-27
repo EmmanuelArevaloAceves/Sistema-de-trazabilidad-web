@@ -1,0 +1,12 @@
+V269 - Nombres de imágenes exportadas
+
+Cambio:
+- Al exportar fotos filtradas en ZIP, las imágenes ahora se nombran con el nombre del producto.
+- Formato:
+  NOMBRE DEL PRODUCTO.jpg
+  NOMBRE DEL PRODUCTO 2.jpg
+  NOMBRE DEL PRODUCTO 3.jpg
+- Si dos productos tienen exactamente el mismo nombre, se agrega identificador para evitar reemplazar archivos dentro del ZIP.
+
+Archivo modificado:
+- backend/src/services/productService.js
